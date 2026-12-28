@@ -1,11 +1,11 @@
-# 忽略所有檔案
 *
-
-# 但保留目錄結構（否則 Git 無法進入子目錄）
 !*/
-
-# 只允許以下檔案類型被追蹤
 !.gitignore
-!*.cls
 !*.tex
-!*.pdf
+!*.cls
+!*.bib
+!*.bst
+!*.sty
+!fonts/**
+!common/covers/**
+!main.pdf

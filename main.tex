@@ -2,186 +2,88 @@
 %! TEX encoding = UTF-8 Unicode
 
 \documentclass[internationalmaster]{hquThesis}
+
+% --- Thesis cover metadata (override defaults in hquThesis.cls as needed) ---
+\titleZh{基于有限元--无网格最优约束比混合离散格式的 Mindlin 板自由振动与线性屈曲分析}
+\titleEn{Free Vibration and Linear Buckling Analysis of Mindlin Plates Based on Hybrid FEM--Meshfree Optimal Constraint Ratio Formulation}
+\authorZh{何祖彦}
+\id{24633086156}
+\supervisorZh{吴俊超}{副教授}
+\major{土木工程}
+\fieldZh{结构体系创新与工程应用}
+\departmentZh{土木工程学院}
+\coverdate{二〇二六年十二月}
+
+% --- Packages (compatible with both old template and v8 tables/figures) ---
 \usepackage{lineno}
-\usepackage{amsmath,amsfonts,amssymb,textcomp,ulem}
-\usepackage{booktabs,tabularray,float}
-\usepackage{listings}
-\graphicspath{{figures/}}
-
-
-
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black}
-
-\begin{document}
-\makecover
-% NOTE: 正式文档请取消下面两行注释
-% \include{decision}
-% \include{declaration}
-
-\frontmatter{
-    \include{abstract}
-    \tableofcontents
+\usepackage{textcomp,ulem}
+\usepackage{booktabs,float}
+\usepackage{array,multirow,tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\newcommand{\fitwidth}[1]{%
+  \sbox0{#1}%
+  \ifdim\wd0>\textwidth
+    \resizebox{\textwidth}{!}{\usebox0}%
+  \else
+    \usebox0%
+  \fi
 }
 
-\mainmatter
-\chapter{前期准备}
-\section{封面关键字设置}
-\section{Git相关}
-\begin{enumerate}
-    \item 通过fork建仓，具体步骤可参考\href{https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository}{这里}。
-    \item 设置 .gitignore 文件(已配置)。
-\item 设置临时文件(.aux、.bbl等)和编译文件(.pdf)位置，具体可参考\href{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile#latex-tools}{LaTeX-Workshop帮助文档}(设置\%TMPDIR\%、\%OUTDIR\%)。
-\end{enumerate}
+\definecolor{primary}{RGB}{24, 62, 114}
+\definecolor{digitred}{RGB}{204, 0, 0}
+\definecolor{accent}{RGB}{185, 58, 38}
+\definecolor{softbg}{RGB}{242, 246, 252}
+\newcommand{\mred}[1]{\textcolor{digitred}{#1}}
+\newcommand{\hit}[1]{\textcolor{red}{#1}}
 
-\section{VS code配置}
-\subsection*{配置Latex}
-\href{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile#latex-tools}{LaTeX-Workshop配置}
-\subsection*{LaTeX workshop: }
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\raggedbottom
 
-正向搜索(forward research)从代码处定位至PDF文档处：Ctrl+alt+j
+% Preserve original \includegraphics for \makecover
+\let\origIncludeGraphics\includegraphics
 
-反向搜索(inverse research)从PDF文档准确定位至LaTeX代码处：Ctrl+鼠标左键
+\makeatletter\providecommand{\FloatBarrier}{\ifx\@deferlist\@empty\else\clearpage\fi}\makeatother
 
-正反向搜索具体教程可参考\href{https://github.com/James-Yu/LaTeX-Workshop/wiki/View#synctex}{这里}。
-\subsection*{Git Graph}
-点击左侧源代码管理插件-点击左上角View Git Graph(git log)-查看修改记录
+% Preview fallback only for un-downloaded older square_* figures
+\renewcommand{\includegraphics}[2][]{%
+  \IfFileExists{#2}{\origIncludeGraphics[#1]{#2}}{%
+    \fbox{\parbox{0.42\linewidth}{\centering\vspace{0.8cm}\scriptsize\color{gray}[已有方板原圖（本地編譯自動顯示）]\\\texttt{\detokenize{#2}}\vspace{0.8cm}}}%
+  }%
+}
 
-\subsection*{Todo Tree}
-帮助管理项目中的TODO注释和其他标记，\href{https://blog.csdn.net/m0_37586991/article/details/104239568}{Todo Tree安装步骤}。
+\begin{document}
 
-\subsection*{Zotero LaTeX}
-Zotero管理参考文献
-\section{文件、label 命名规则}
-Latex路径中文件只允许以英文命名
+% ==================== Cover ====================
+{\let\includegraphics\origIncludeGraphics\makecover}
 
-\subsection*{公式}
-\begin{lstlisting}[language=TeX]
-    \label{CH_name}{formula_name}
-\end{lstlisting}
+% \include{frontmatter/decision}
+% \include{frontmatter/declaration}
 
-\subsection*{图}
-\begin{lstlisting}
-    \label{CH_name}{fig_name}
-\end{lstlisting}
-
-\subsection*{表}
-\begin{lstlisting}
-    \label{CH_name}{table_name}
-\end{lstlisting}
-
-
-
-\chapter{剪切自锁问题}
-
-\section{剪切自锁现象的物理机制}
-
-核心要点：从总势能泛函出发，揭示厚跨比变薄时横向剪切能量项退化为"罚函数"导致结构刚度被高估的数学本质。
-
-% TODO: 补充剪切自锁物理机制的详细推导与论述
-
-\section{传统有限元免剪切自锁的方案}
-
-核心要点：概述传统有限元通过数值积分或多变量变分手段，合理放宽虚假剪切约束的三大主流技术演进路线。
-
-\subsection{减缩积分方案}
-
-核心要点：剖析降低剪切刚度矩阵数值积分阶次、释放奇异值以软化数值刚度的积分阶次效应。
-
-% TODO: 补充减缩积分方案的原理与算例
-
-\subsection{应变空间重构方案}
-
-核心要点：说明利用特定几何采样点进行剪切应变重构，从而完全消除寄生剪切力的基本原理。引入独立插值场的多变量变分原理，放宽位移场与剪切约束耦合度的解锁机制。
-
-% TODO: 补充应变空间重构方案（ANS、MITC等）的详细论述
-
-\section{LBB 稳定性条件的最优约束比}
-
-核心要点：归纳上述解锁策略"合理放宽约束"的变分共性，作为构建本文混合离散格式的理论基础。推导混合离散 LBB 不等式，阐明其在完全消除自锁（免锁死）与抑制虚假零能模态（沙漏模态）之间的代数平衡机制。
-
-% TODO: 补充 LBB 条件与约束比的数学推导
-
-\section{小结}
-
-% TODO: 第二章小结
-
-\chapter{自由振动剪切自锁有限元无网格混合离散分析}
-
-\input{chapters/ch3_vibration_derivation}
-\input{examples/square_plate_vibration}
-\section{小结}
-
-% TODO: 第三章小结
-
-\chapter{屈曲分析剪切自锁有限元无网格混合离散分析}
-
-\input{chapters/ch4_buckling_derivation}
-\input{examples/square_plate_buckling}
-\section{小结}
-
-% TODO: 第四章小结
-
-% NOTE 毕业论文致谢部分
-% \include{acknowledgments}
-\appendix
-\chapter{附录}
-附录章节前需添加以下下代码
-\begin{lstlisting}
-    \appendix
-\end{lstlisting}
-
-
-\chapter{参考格式}
-\begin{lstlisting}
-
-\documentclass[internationalmaster]{hquThesis}-hquThesis是模板文件,包含文本格式,字体设置,文献格式.....
-\usepackage{amsmath,amsfonts,amssymb,textcomp}-公式所需
-\usepackage{booktabs,multirow,tabularx,float}-表格所需
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black}-设置超链接格式
-\titleZh{XXX}-中文标题
-\titleEn{XXX}-英文标题
-\id{}-学号
-\authorZh{何祖彦}-作者姓名
-\supervisorZh{吴俊超}{副教授}-指导教师+职称
-\cosupervisorZh{XXX}{XXX}-合作教师+职称
-\practicevisorZh{XXX}{XXX}-实践教师+职称
-\departmentZh{土木工程学院}
-\fieldZh{结构体系创新与工程应用}
-\majortype{工程硕士}
-\major{土木水利}
-\coverdate{二〇二四年三月XX日}
--封面设置
-\begin{document}-正文开始
-
-\makecover
-\include{decision}-答辩委员会
-\include{declaration}-独创性说明
+% ==================== Frontmatter ====================
 \frontmatter
-\include{abstract}-摘要
+\include{frontmatter/abstract}
 \tableofcontents
+
+% ==================== Mainmatter ====================
 \mainmatter
-\include{Introduction}-正文章节
-\include{XXX}
-\include{XXXX}
-\backmatter-页眉另起设置
-\bibliography{references}-引用参考文献条目(.bib)
-\include{acknowledgments}-致谢
-\appendix-附录部分
-\include{appendixA}-附录章节
-\include{appendixB}-附录章节
-\include{cv}-个人简历
 
-\end{document}-结束正文
-\end{lstlisting}
+\input{ch01_introduction/ch01_introduction}
+\input{ch02_theory_and_methodology/ch02_theory_and_methodology}
+\input{ch03_free_vibration/ch03_free_vibration}
+\input{ch04_buckling_analysis/ch04_buckling_analysis}
+\input{ch05_conclusions/ch05_conclusions}
 
+% \include{frontmatter/acknowledgments}
 
+% ==================== Appendix ====================
+\appendix
+\input{appendix/appendix_strain_expansion}
+
+% ==================== Backmatter ====================
 \backmatter
-
-
 \bibliography{references}
-
-% NOTE 毕业论文个人简历部分
-\include{cv}
-\include{ai}
+\include{backmatter/cv}
+\include{backmatter/ai}
 
 \end{document}

@@ -1,0 +1,410 @@
+\chapter{Mindlin 板剪切自锁与有限元--无网格混合离散方法}
+\label{ch:ch2_formulas}
+
+本章基于 Mindlin 板理论，分析传统低阶位移有限元在薄板极限下产生剪切自锁的机理，并评述常用免剪切自锁方案的局限性。随后，基于四场 Hellinger--Reissner 变分原理，建立中厚板问题的等效积分弱形式，采用双线性算子与线性算子给出规范的变分表述，并结合双 LBB 稳定性条件与最优约束比准则确定免剪切自锁的节点配置方案。最后，采用有限元--再生核无网格混合离散方法对四场弱形式进行离散，推导得到分块鞍点控制方程及横向剪力反演表达式，为后续自由振动与屈曲分析奠定理论基础。
+
+\section{Mindlin 板运动学与本构关系}
+\label{sec:ch2_kinematics}
+
+考虑厚度为 $h$、中面域为 $\Omega$、边界为 $\Gamma$ 的 Mindlin 中厚板。在 Mindlin 板假设下，板内任意一点的三维位移场 $\bar{u}_i(x_1,x_2,x_3)$ 可表示为：
+\begin{equation}
+\begin{cases}
+\bar{u}_\alpha(x_1,x_2,x_3) = u_\alpha(x_1,x_2) - x_3\varphi_\alpha(x_1,x_2), & \alpha = 1,2, \\
+\bar{u}_3(x_1,x_2,x_3) = w(x_1,x_2),
+\end{cases}
+\label{eq:mindlin-displacement}
+\end{equation}
+式中，$u_\alpha$ 为中面面内位移，$w$ 为中面横向挠度，$\varphi_\alpha$ 为中面法线转角，$i,j=1,2,3$，$\alpha,\beta=1,2$，采用爱因斯坦求和约定。在小变形假设下，忽略面内拉伸变形，即令 $u_\alpha = 0$，相应的面内弯曲应变与横向剪切应变分别为：
+\begin{equation}
+\varepsilon_{\alpha\beta} = \frac{1}{2}(\bar{u}_{\alpha,\beta}+\bar{u}_{\beta,\alpha})
+= -\frac{x_3}{2}(\varphi_{\alpha,\beta}+\varphi_{\beta,\alpha})
+\equiv -x_3 \kappa_{\alpha\beta},
+\label{eq:inplane-strain}
+\end{equation}
+\begin{equation}
+\gamma_\alpha \equiv 2\varepsilon_{\alpha 3} = \bar{u}_{\alpha,3}+\bar{u}_{3,\alpha}
+= w_{,\alpha} - \varphi_\alpha,
+\label{eq:transverse-shear-strain}
+\end{equation}
+式中，$\kappa_{\alpha\beta} = \frac{1}{2}(\varphi_{\alpha,\beta}+\varphi_{\beta,\alpha})$ 为中面曲率张量分量。采用 Voigt 记号，将曲率向量与横向剪应变向量分别记为 $\boldsymbol{\kappa}=(\kappa_{11},\,\kappa_{22},\,2\kappa_{12})^{\mathrm{T}} = (\varphi_{1,1},\,\varphi_{2,2},\,\varphi_{1,2}+\varphi_{2,1})^{\mathrm{T}}$ 和 $\boldsymbol{\gamma}=(\gamma_1,\,\gamma_2)^{\mathrm{T}} = \nabla w - \boldsymbol{\varphi}$，其中 $\boldsymbol{\varphi}=(\varphi_1,\,\varphi_2)^{\mathrm{T}}$。
+
+假设板处于平面应力状态（$\sigma_{33}=0$），且材料为各向同性线弹性。面内应力与应变满足本构关系 $\sigma_{\alpha\beta}=C_{\alpha\beta\gamma\delta}\varepsilon_{\gamma\delta}$，其中四阶弹性张量 $C_{\alpha\beta\gamma\delta}$ 具有如下形式：
+\begin{equation}
+C_{\alpha\beta\gamma\delta} = \frac{E}{1-\nu^2}\left[\nu\delta_{\alpha\beta}\delta_{\gamma\delta} + \frac{1-\nu}{2}(\delta_{\alpha\gamma}\delta_{\beta\delta}+\delta_{\alpha\delta}\delta_{\beta\gamma})\right],
+\label{eq:elastic-tensor}
+\end{equation}
+横向剪应力与横向剪应变满足：
+\begin{equation}
+\sigma_{\alpha 3} = \kappa_s G \gamma_\alpha, \qquad G = \frac{E}{2(1+\nu)},
+\label{eq:shear-constitutive}
+\end{equation}
+式中，$E$ 为杨氏模量，$\nu$ 为泊松比，$G$ 为剪切模量，$\kappa_s$ 为横向剪切修正系数，本文取 $\kappa_s = 5/6$。将应力沿板厚 $[-h/2,\,h/2]$ 积分，可得弯矩 $\mathbf{M}=(M_{11},M_{22},M_{12})^{\mathrm{T}}$ 与横向剪力 $\mathbf{Q}=(Q_1,Q_2)^{\mathrm{T}}$：
+\begin{equation}
+M_{\alpha\beta} = -\int_{-h/2}^{h/2} x_3 \sigma_{\alpha\beta}\,\mathrm{d}x_3,
+\qquad
+Q_\alpha = \int_{-h/2}^{h/2} \sigma_{\alpha 3}\,\mathrm{d}x_3.
+\label{eq:ch2_resultants}
+\end{equation}
+将式~\eqref{eq:inplane-strain}--\eqref{eq:shear-constitutive} 代入式~\eqref{eq:ch2_resultants}，内力--应变本构关系的矩阵形式为 $\mathbf{M}=\mathbf{D}^b\boldsymbol{\kappa}$ 和 $\mathbf{Q}=\mathbf{D}^s\boldsymbol{\gamma}$，其中抗弯刚度矩阵 $\mathbf{D}^b$ 与抗剪刚度矩阵 $\mathbf{D}^s$ 分别为：
+\begin{equation}
+\mathbf{D}^b = D_b
+\begin{bmatrix}
+1 & \nu & 0 \\
+\nu & 1 & 0 \\
+0 & 0 & \frac{1-\nu}{2}
+\end{bmatrix}, \quad
+D_b = \frac{Eh^3}{12(1-\nu^2)}, \qquad
+\mathbf{D}^s = D_s\mathbf{I}_2, \quad D_s = \kappa_s G h.
+\label{eq:ch2_constitutive_matrices}
+\end{equation}
+
+\section{剪切自锁与传统免自锁方案}
+\label{sec:ch2_locking_scaling}
+
+\subsection{剪切自锁机理}
+\label{sec:ch2_locking_mechanism}
+
+在 Mindlin 板理论中，横向挠度 $w$ 与转角 $\boldsymbol{\varphi}$ 作为独立场变量参与插值。板的总弹性应变能 $\Pi_{\mathrm{int}}$ 由弯曲应变能 $U_b$ 和横向剪切应变能 $U_s$ 两部分组成：
+\begin{equation}
+\Pi_{\mathrm{int}}(w,\boldsymbol{\varphi}) = U_b(\boldsymbol{\varphi}) + U_s(w,\boldsymbol{\varphi})
+= \frac{1}{2}\int_\Omega \boldsymbol{\kappa}^{\mathrm{T}} \mathbf{D}^b \boldsymbol{\kappa}\,\mathrm{d}\Omega
++ \frac{1}{2}\int_\Omega \boldsymbol{\gamma}^{\mathrm{T}} \mathbf{D}^s \boldsymbol{\gamma}\,\mathrm{d}\Omega.
+\label{eq:ch2_energy_split}
+\end{equation}
+考虑承受横向分布荷载 $\bar{p}$ 的 Mindlin 板，对总势能泛函求一阶变分，可得位移形式的伽辽金弱形式，记作如下双线性算子形式：
+\begin{equation}
+a(\delta\boldsymbol{\varphi},\boldsymbol{\varphi}) + a_s(\delta w,\delta\boldsymbol{\varphi};\,w,\boldsymbol{\varphi}) = f(\delta w,\delta\boldsymbol{\varphi}),
+\label{eq:ch2_disp_weakform}
+\end{equation}
+式中，$a$ 与 $a_s$ 分别为弯曲和横向剪切双线性算子，$f$ 为外荷载线性算子，具体形式为：
+\begin{subequations}
+\label{eq:ch2_disp_operators}
+\begin{align}
+a(\delta\boldsymbol{\varphi},\boldsymbol{\varphi}) &= \int_\Omega \delta\boldsymbol{\kappa}^{\mathrm{T}} \mathbf{D}^b \boldsymbol{\kappa}\,\mathrm{d}\Omega, \label{eq:ch2_op_ab} \\
+a_s(\delta w,\delta\boldsymbol{\varphi};\,w,\boldsymbol{\varphi}) &= \int_\Omega \delta\boldsymbol{\gamma}^{\mathrm{T}} \mathbf{D}^s \boldsymbol{\gamma}\,\mathrm{d}\Omega, \label{eq:ch2_op_as} \\
+f(\delta w,\delta\boldsymbol{\varphi}) &= \int_\Omega \delta w\,\bar{p}\,\mathrm{d}\Omega + \int_{\Gamma_Q} \delta w\,\bar{Q}_n\,\mathrm{d}\Gamma + \int_{\Gamma_M} \delta\boldsymbol{\varphi}^{\mathrm{T}} \bar{\mathbf{M}}_n\,\mathrm{d}\Gamma, \label{eq:ch2_op_l}
+\end{align}
+\end{subequations}
+其中，$\Gamma_Q$ 和 $\Gamma_M$ 分别为给定剪力 $\bar{Q}_n$ 和给定弯矩 $\bar{\mathbf{M}}_n$ 的自然边界。
+
+由式~\eqref{eq:ch2_constitutive_matrices} 可知，$D_b$ 与 $h^3$ 成正比，而 $D_s$ 与 $h$ 成正比。对于特征跨度为 $a$ 的板结构，弯曲应变能与剪切应变能的量级之比满足：
+\begin{equation}
+\frac{U_b}{U_s} \sim \left(\frac{h}{a}\right)^2.
+\label{eq:ch2_thickness_scaling}
+\end{equation}
+采用传统位移有限元对弱形式~\eqref{eq:ch2_disp_weakform} 进行离散后，静力平衡方程可写为：
+\begin{equation}
+\big(\mathbf{K}_b + \mathbf{K}_s\big)\mathbf{d} = \mathbf{f},
+\label{eq:ch2_fem_discrete}
+\end{equation}
+式中，$\mathbf{K}_b$ 为弯曲刚度矩阵，$\mathbf{K}_s$ 为剪切刚度矩阵，$\mathbf{d}$ 为节点广义位移向量，$\mathbf{f}$ 为等效节点荷载向量。
+
+当板厚跨比 $h/a \to 0$ 进入薄板极限时，无量纲剪弯刚度比满足 $\frac{D_s a^2}{D_b} = 6\kappa_s(1-\nu)\left(\frac{a}{h}\right)^2 \to \infty$。此时，式~\eqref{eq:ch2_fem_discrete} 中的剪切刚度矩阵 $\mathbf{K}_s$ 相当于罚函数项，迫使板内处处满足零剪切变形条件：
+\begin{equation}
+\boldsymbol{\gamma} = \nabla w - \boldsymbol{\varphi} \longrightarrow \mathbf{0}, \qquad \forall (x_1,x_2)\in\Omega.
+\label{eq:ch2_kirchhoff_limit}
+\end{equation}
+对于三节点线性三角形单元等传统低阶满积分位移有限元，离散后的零剪切约束个数超过可用的弯曲自由度总数，导致过多的位移自由度被剪切约束锁死，计算得到的变形明显偏小、固有频率和屈曲荷载明显偏高，即出现剪切自锁现象。
+
+\subsection{传统免剪切自锁方案}
+\label{sec:ch2_trad_schemes}
+
+针对剪切自锁问题，传统有限元中主要有两类常用方案。第一类是减缩积分方案，其基本思想是减少剪切刚度矩阵 $\mathbf{K}_s$ 的高斯积分点数，从而降低离散剪切约束的数量。采用数值积分计算 $\mathbf{K}_s$ 时有：
+\begin{equation}
+\mathbf{K}_s = \sum_{e=1}^{n_e}\sum_{g=1}^{n_g} w_{eg}\,\mathbf{B}_s^{\mathrm{T}}(\mathbf{x}_{eg})\mathbf{D}^s\mathbf{B}_s(\mathbf{x}_{eg}), \qquad
+\operatorname{rank}(\mathbf{K}_s) \le \min(n_{\mathrm{dof}},\,2\,n_e n_g),
+\label{eq:ch2_ri_rank}
+\end{equation}
+式中，$n_{\mathrm{dof}}$ 为广义位移总自由度数，$n_e$ 为单元数量，$n_g$ 为每个单元中用于剪切项的高斯积分点数，$\mathbf{x}_{eg}$ 和 $w_{eg}$ 分别为积分点位置和权重，$\mathbf{B}_s$ 为剪切应变矩阵。虽然减少 $n_g$ 可以缓解剪切自锁，但 $\mathbf{K}_s$ 的降秩容易引起零能沙漏模态，在自由振动和屈曲特征值计算中会出现虚假的低阶模态，影响计算结果的准确性。
+
+第二类是假定应变或位移--剪力混合离散方案，代表性单元包括离散剪切间隙三角形单元 DSG3、混合插值张量分量四边形单元 MITC4 以及 Hellinger--Reissner 混合有限元等。这类方法通过重构单元内的剪应变场或将剪力作为独立变量引入变分泛函，在不降秩的前提下缓解剪切自锁。但是，传统有限元混合离散通常要求挠度、转角与剪力共用同一套单元网格节点，难以独立调整各场之间的自由度比例。在极薄板极限或非结构化三角形网格下，若节点配置不满足稳定性条件，仍容易出现刚度偏高或剪力场振荡问题。
+
+\section{有限元--无网格混合离散方法}
+\label{sec:ch2_mixed_rk}
+
+\subsection{四场 Hellinger--Reissner 变分弱形式}
+\label{sec:ch2_hr_weak}
+
+考虑承受横向分布荷载 $\bar{p}$ 的 Mindlin 板。本节先就静力情形建立四场混合变分弱形式；在后续第 3 章自由振动分析与第 4 章线性屈曲分析中，外力虚功项 $\delta\Pi_{\mathrm{ext}}^w$ 与 $\delta\Pi_{\mathrm{ext}}^\varphi$ 将分别由平动与转动惯性力虚功项及面内预应力引起的几何等效虚功项替代。引入独立弯矩场 $\mathbf{M}$ 与横向剪力场 $\mathbf{Q}$，结合平衡方程与本构关系~\eqref{eq:ch2_resultants}--\eqref{eq:ch2_constitutive_matrices}，可得四场强形式控制方程：
+\begin{equation}
+\begin{cases}
+\nabla\!\cdot\!\mathbf{M} + \mathbf{Q} = \mathbf{0}, & \text{in }\Omega, \\
+\nabla\!\cdot\!\mathbf{Q} + \bar{p} = 0, & \text{in }\Omega, \\
+\boldsymbol{\kappa}(\boldsymbol{\varphi}) - (\mathbf{D}^b)^{-1}\mathbf{M} = \mathbf{0}, & \text{in }\Omega, \\
+(\nabla w - \boldsymbol{\varphi}) - (\mathbf{D}^s)^{-1}\mathbf{Q} = \mathbf{0}, & \text{in }\Omega,
+\end{cases}
+\label{eq:ch2_strong_form}
+\end{equation}
+相应的本质边界条件与自然边界条件为：
+\begin{equation}
+\begin{cases}
+w = \bar{w}, & \text{on }\Gamma_w, \\
+\boldsymbol{\varphi} = \bar{\boldsymbol{\varphi}}, & \text{on }\Gamma_\varphi, \\
+\mathbf{Q}\!\cdot\!\mathbf{n} = \bar{Q}_n, & \text{on }\Gamma_Q, \\
+\mathbf{M}\mathbf{n} = \bar{\mathbf{M}}_n, & \text{on }\Gamma_M,
+\end{cases}
+\label{eq:ch2_boundary_cond}
+\end{equation}
+式中，$\mathbf{n}=(n_1,n_2)^{\mathrm{T}}$ 为边界外法向单位向量，$\Gamma_w$ 和 $\Gamma_\varphi$ 分别为挠度和转角的本质边界，$\bar{w}$ 和 $\bar{\boldsymbol{\varphi}}$ 分别为对应的边界给定位移值，且边界划分满足 $\Gamma_w\cup\Gamma_Q=\Gamma$、$\Gamma_\varphi\cup\Gamma_M=\Gamma$ 以及 $\Gamma_w\cap\Gamma_Q=\emptyset$、$\Gamma_\varphi\cap\Gamma_M=\emptyset$。
+
+基于 Hellinger--Reissner 变分原理，并以边界内力通量作为拉格朗日乘子弱施加本质边界条件，与强形式~\eqref{eq:ch2_strong_form} 及边界条件~\eqref{eq:ch2_boundary_cond} 对应的四场混合变分泛函具有如下形式：
+\begin{equation}
+\begin{aligned}
+\Pi_{\mathrm{HR}}(w,\boldsymbol{\varphi},\mathbf{M},\mathbf{Q})
+={} & -\frac{1}{2}\int_\Omega \mathbf{M}^{\mathrm{T}} (\mathbf{D}^b)^{-1}\mathbf{M}\,\mathrm{d}\Omega
+      -\frac{1}{2}\int_\Omega \mathbf{Q}^{\mathrm{T}} (\mathbf{D}^s)^{-1}\mathbf{Q}\,\mathrm{d}\Omega \\
+    & +\int_\Omega \mathbf{M}^{\mathrm{T}} \boldsymbol{\kappa}(\boldsymbol{\varphi})\,\mathrm{d}\Omega
+      +\int_\Omega \mathbf{Q}^{\mathrm{T}} (\nabla w - \boldsymbol{\varphi})\,\mathrm{d}\Omega \\
+    & -\int_{\Gamma_\varphi} (\mathbf{M}\mathbf{n})^{\mathrm{T}} (\boldsymbol{\varphi}-\bar{\boldsymbol{\varphi}})\,\mathrm{d}\Gamma
+      -\int_{\Gamma_w} (\mathbf{Q}\!\cdot\!\mathbf{n})(w-\bar{w})\,\mathrm{d}\Gamma \\
+    & +\frac{1}{2}\int_{\Gamma_\varphi} \alpha^\varphi \|\boldsymbol{\varphi}-\bar{\boldsymbol{\varphi}}\|^2\,\mathrm{d}\Gamma
+      +\frac{1}{2}\int_{\Gamma_w} \alpha^w (w-\bar{w})^2\,\mathrm{d}\Gamma
+      -\Pi_{\mathrm{ext}}(w,\boldsymbol{\varphi}),
+\end{aligned}
+\label{eq:ch2_hr_functional}
+\end{equation}
+式中，$\Pi_{\mathrm{ext}}(w,\boldsymbol{\varphi}) = \int_\Omega w\,\bar{p}\,\mathrm{d}\Omega + \int_{\Gamma_Q} w\,\bar{Q}_n\,\mathrm{d}\Gamma + \int_{\Gamma_M} \boldsymbol{\varphi}^{\mathrm{T}} \bar{\mathbf{M}}_n\,\mathrm{d}\Gamma$ 为外荷载势能泛函，$\alpha^w\ge 0$ 与 $\alpha^\varphi\ge 0$ 为可选的本质边界罚参数。式~\eqref{eq:ch2_hr_functional} 中已自然包含本质边界 $\Gamma_\varphi$ 和 $\Gamma_w$ 上的边界通量项；当取 $\alpha^w=\alpha^\varphi=0$ 时，该泛函退化为完全无罚参数的 Hellinger--Reissner 变分泛函。
+
+为在后续混合离散中对挠度场采用再生核无网格近似并避免在域内对无网格位移形函数求导，利用高斯散度定理将式~\eqref{eq:ch2_hr_functional} 中作用在位移场 $w$ 与 $\boldsymbol{\varphi}$ 上的微分算子转移至内力场 $\mathbf{Q}$ 与 $\mathbf{M}$ 上，相应的分部积分恒等式为：
+\begin{subequations}
+\label{eq:ch2_ibp_steps}
+\begin{align}
+\int_\Omega \mathbf{M}^{\mathrm{T}} \boldsymbol{\kappa}(\boldsymbol{\varphi})\,\mathrm{d}\Omega
+&= -\int_\Omega (\nabla\!\cdot\!\mathbf{M})^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Omega
+   +\int_{\Gamma} (\mathbf{M}\,\mathbf{n})^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Gamma, \label{eq:ch2_ibp_m} \\
+\int_\Omega \mathbf{Q}^{\mathrm{T}} \nabla w\,\mathrm{d}\Omega
+&= -\int_\Omega (\nabla\!\cdot\!\mathbf{Q})\,w\,\mathrm{d}\Omega
+   +\int_{\Gamma} (\mathbf{Q}\!\cdot\!\mathbf{n})\,w\,\mathrm{d}\Gamma. \label{eq:ch2_ibp_q}
+\end{align}
+\end{subequations}
+将式~\eqref{eq:ch2_ibp_steps} 代入式~\eqref{eq:ch2_hr_functional}，并结合边界划分 $\Gamma=\Gamma_\varphi\cup\Gamma_M=\Gamma_w\cup\Gamma_Q$ 消去本质边界上的内力--位移耦合项，可将四场变分泛函改写为：
+\begin{equation}
+\begin{aligned}
+\Pi_{\mathrm{HR}}(w,\boldsymbol{\varphi},\mathbf{M},\mathbf{Q})
+={} & -\frac{1}{2}\int_\Omega \mathbf{M}^{\mathrm{T}} (\mathbf{D}^b)^{-1}\mathbf{M}\,\mathrm{d}\Omega
+      -\frac{1}{2}\int_\Omega \mathbf{Q}^{\mathrm{T}} (\mathbf{D}^s)^{-1}\mathbf{Q}\,\mathrm{d}\Omega \\
+    & -\int_\Omega (\nabla\!\cdot\!\mathbf{M})^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Omega
+      -\int_\Omega (\nabla\!\cdot\!\mathbf{Q})\,w\,\mathrm{d}\Omega
+      -\int_\Omega \mathbf{Q}^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Omega \\
+    & +\int_{\Gamma_M} (\mathbf{M}\mathbf{n})^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Gamma
+      +\int_{\Gamma_Q} (\mathbf{Q}\!\cdot\!\mathbf{n})\,w\,\mathrm{d}\Gamma \\
+    & +\int_{\Gamma_\varphi} (\mathbf{M}\mathbf{n})^{\mathrm{T}}\bar{\boldsymbol{\varphi}}\,\mathrm{d}\Gamma
+      +\int_{\Gamma_w} (\mathbf{Q}\!\cdot\!\mathbf{n})\,\bar{w}\,\mathrm{d}\Gamma \\
+    & +\frac{1}{2}\int_{\Gamma_\varphi} \alpha^\varphi \|\boldsymbol{\varphi}-\bar{\boldsymbol{\varphi}}\|^2\,\mathrm{d}\Gamma
+      +\frac{1}{2}\int_{\Gamma_w} \alpha^w (w-\bar{w})^2\,\mathrm{d}\Gamma
+      -\Pi_{\mathrm{ext}}(w,\boldsymbol{\varphi}).
+\end{aligned}
+\label{eq:ch2_hr_functional_ibp}
+\end{equation}
+
+对式~\eqref{eq:ch2_hr_functional_ibp} 中的四个独立场变量 $\mathbf{M}$、$\mathbf{Q}$、$\boldsymbol{\varphi}$ 和 $w$ 分别求一阶变分，令 $\delta\Pi_{\mathrm{HR}}=0$，根据变分项 $\delta\mathbf{M}$、$\delta\mathbf{Q}$、$\delta\boldsymbol{\varphi}$ 和 $\delta w$ 的任意性，整理可得四场 Hellinger--Reissner 等效积分弱形式：
+{\small
+\begin{equation}
+\begin{cases}
+-\displaystyle\int_\Omega \delta\mathbf{M}^{\mathrm{T}} (\mathbf{D}^b)^{-1}\mathbf{M}\,\mathrm{d}\Omega
+ -\int_\Omega (\nabla\!\cdot\!\delta\mathbf{M})^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Omega
+ +\int_{\Gamma_M} (\delta\mathbf{M}\,\mathbf{n})^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Gamma
+ = -\int_{\Gamma_\varphi} (\delta\mathbf{M}\,\mathbf{n})^{\mathrm{T}}\bar{\boldsymbol{\varphi}}\,\mathrm{d}\Gamma, \\[7pt]
+-\displaystyle\int_\Omega \delta\mathbf{Q}^{\mathrm{T}} (\mathbf{D}^s)^{-1}\mathbf{Q}\,\mathrm{d}\Omega
+ -\int_\Omega (\nabla\!\cdot\!\delta\mathbf{Q})\,w\,\mathrm{d}\Omega
+ -\int_\Omega \delta\mathbf{Q}^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Omega
+ +\int_{\Gamma_Q} (\delta\mathbf{Q}\!\cdot\!\mathbf{n})\,w\,\mathrm{d}\Gamma
+ = -\int_{\Gamma_w} (\delta\mathbf{Q}\!\cdot\!\mathbf{n})\,\bar{w}\,\mathrm{d}\Gamma, \\[7pt]
+-\displaystyle\int_\Omega \delta\boldsymbol{\varphi}^{\mathrm{T}}(\nabla\!\cdot\!\mathbf{M})\,\mathrm{d}\Omega
+ -\int_\Omega \delta\boldsymbol{\varphi}^{\mathrm{T}}\mathbf{Q}\,\mathrm{d}\Omega
+ +\int_{\Gamma_M} \delta\boldsymbol{\varphi}^{\mathrm{T}}(\mathbf{M}\,\mathbf{n})\,\mathrm{d}\Gamma
+ +\int_{\Gamma_\varphi} \alpha^\varphi \delta\boldsymbol{\varphi}^{\mathrm{T}}(\boldsymbol{\varphi}-\bar{\boldsymbol{\varphi}})\,\mathrm{d}\Gamma
+ = \delta\Pi_{\mathrm{ext}}^\varphi, \\[7pt]
+-\displaystyle\int_\Omega \delta w\,(\nabla\!\cdot\!\mathbf{Q})\,\mathrm{d}\Omega
+ +\int_{\Gamma_Q} \delta w\,(\mathbf{Q}\!\cdot\!\mathbf{n})\,\mathrm{d}\Gamma
+ +\int_{\Gamma_w} \alpha^w \delta w\,(w-\bar{w})\,\mathrm{d}\Gamma
+ = \delta\Pi_{\mathrm{ext}}^w,
+\end{cases}
+\label{eq:ch2_hr_weakform}
+\end{equation}
+}
+式中，$\delta\Pi_{\mathrm{ext}}^\varphi$ 和 $\delta\Pi_{\mathrm{ext}}^w$ 分别为外荷载在转角虚位移与挠度虚位移上所做的虚功。当取 $\alpha^w=\alpha^\varphi=0$ 时，本质边界条件完全由应力边界通量项弱施加，无需人为选取罚参数。
+
+为便于后文开展稳定性分析并统一后续章节的表述，记内力组合场为 $\boldsymbol{\Sigma}=(\mathbf{M},\mathbf{Q})$、广义位移组合场为 $\mathbf{u}=(w,\boldsymbol{\varphi})$，可将四场弱形式~\eqref{eq:ch2_hr_weakform} 归纳为如下紧凑的双线性算子形式：
+\begin{equation}
+\begin{cases}
+-c(\delta\boldsymbol{\Sigma},\boldsymbol{\Sigma}) + b(\delta\boldsymbol{\Sigma},\mathbf{u}) = f_\Sigma(\delta\boldsymbol{\Sigma}), \\
+b(\boldsymbol{\Sigma},\delta\mathbf{u}) + a_\Gamma(\delta\mathbf{u},\mathbf{u}) = f_u(\delta\mathbf{u}),
+\end{cases}
+\label{eq:ch2_hr_bilinear_summary}
+\end{equation}
+式中，$c$、$b$ 和 $a_\Gamma$ 为双线性算子，$f_\Sigma$ 和 $f_u$ 为线性算子，具体形式为：
+\begin{subequations}
+\label{eq:ch2_hr_operators}
+\begin{align}
+c(\delta\boldsymbol{\Sigma},\boldsymbol{\Sigma})
+&= \int_\Omega \delta\mathbf{M}^{\mathrm{T}} (\mathbf{D}^b)^{-1}\mathbf{M}\,\mathrm{d}\Omega
+ + \int_\Omega \delta\mathbf{Q}^{\mathrm{T}} (\mathbf{D}^s)^{-1}\mathbf{Q}\,\mathrm{d}\Omega, \label{eq:ch2_op_c} \\
+b(\boldsymbol{\Sigma},\mathbf{u})
+&= -\int_\Omega (\nabla\!\cdot\!\mathbf{M})^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Omega
+   +\int_{\Gamma_M} (\mathbf{M}\mathbf{n})^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Gamma \nonumber \\
+&\quad -\int_\Omega (\nabla\!\cdot\!\mathbf{Q})\,w\,\mathrm{d}\Omega
+   +\int_{\Gamma_Q} (\mathbf{Q}\!\cdot\!\mathbf{n})\,w\,\mathrm{d}\Gamma
+   -\int_\Omega \mathbf{Q}^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Omega, \label{eq:ch2_op_b} \\
+a_\Gamma(\delta\mathbf{u},\mathbf{u})
+&= \int_{\Gamma_\varphi} \alpha^\varphi \delta\boldsymbol{\varphi}^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Gamma
+ + \int_{\Gamma_w} \alpha^w \delta w\,w\,\mathrm{d}\Gamma, \label{eq:ch2_op_agamma} \\
+f_\Sigma(\delta\boldsymbol{\Sigma})
+&= -\int_{\Gamma_\varphi} (\delta\mathbf{M}\mathbf{n})^{\mathrm{T}}\bar{\boldsymbol{\varphi}}\,\mathrm{d}\Gamma
+   -\int_{\Gamma_w} (\delta\mathbf{Q}\!\cdot\!\mathbf{n})\,\bar{w}\,\mathrm{d}\Gamma, \label{eq:ch2_op_fsigma} \\
+f_u(\delta\mathbf{u})
+&= \delta\Pi_{\mathrm{ext}}^\varphi + \delta\Pi_{\mathrm{ext}}^w
+ + \int_{\Gamma_\varphi} \alpha^\varphi \delta\boldsymbol{\varphi}^{\mathrm{T}}\bar{\boldsymbol{\varphi}}\,\mathrm{d}\Gamma
+ + \int_{\Gamma_w} \alpha^w \delta w\,\bar{w}\,\mathrm{d}\Gamma. \label{eq:ch2_op_fu}
+\end{align}
+\end{subequations}
+
+\subsection{双 LBB 稳定性条件与最优约束比}
+\label{sec:ch2_dual_lbb_ratio}
+
+在混合离散框架下，为同时避免过约束引起的剪切自锁与欠约束导致的剪力场振荡，离散近似空间必须满足 Ladyzhenskaya--Babu\v{s}ka--Brezzi 稳定性条件，简称 LBB 稳定性条件。将式~\eqref{eq:ch2_hr_weakform} 中的弯矩场在单元级消去后，式~\eqref{eq:ch2_op_b} 中对应薄板极限下剪力与位移耦合的双线性算子可分解为 $b_s(\mathbf{q},\mathbf{u}) = b_w(\mathbf{q},w) + b_\varphi(\mathbf{q},\boldsymbol{\varphi})$，其中双线性算子 $b_w$ 与 $b_\varphi$ 分别为：
+\begin{equation}
+b_w(\mathbf{q},w) = -\int_\Omega (\nabla\!\cdot\!\mathbf{q})\,w\,\mathrm{d}\Omega + \int_{\Gamma_Q} (\mathbf{q}\!\cdot\!\mathbf{n})\,w\,\mathrm{d}\Gamma,
+\qquad
+b_\varphi(\mathbf{q},\boldsymbol{\varphi}) = -\int_\Omega \mathbf{q}^{\mathrm{T}}\boldsymbol{\varphi}\,\mathrm{d}\Omega.
+\label{eq:ch2_bilinear_split}
+\end{equation}
+针对中厚板混合离散中剪力散度与横向剪应变两类约束并存的特点，挠度离散空间 $W_h$、转角离散空间 $\Phi_h$ 与剪力离散空间 $Q_h$ 需同时满足如下两条 LBB 稳定性条件~\cite{xyt2025,wu2026}：
+\begin{subequations}
+\label{eq:ch2_dual_lbb}
+\begin{align}
+&\inf_{w_h\in W_h}\sup_{\mathbf{q}_h\in Q_h} \frac{|b_w(\mathbf{q}_h,w_h)|}{\|w_h\|_W\,\|\mathbf{q}_h\|_Q} \ge \beta_q > 0, \label{eq:ch2_lbb_beta_q} \\[4pt]
+&\inf_{\mathbf{q}_h\in Q_h}\sup_{\mathbf{u}_h\in W_h\times\Phi_h} \frac{|b_s(\mathbf{q}_h,\mathbf{u}_h)|}{\|\mathbf{u}_h\|_{W\times\Phi}\,\|\mathbf{q}_h\|_Q} \ge \beta_\gamma > 0, \label{eq:ch2_lbb_beta_gamma}
+\end{align}
+\end{subequations}
+式中，$\beta_q$ 和 $\beta_\gamma$ 称为 LBB 稳定系数，为与单元尺寸和板厚无关的正常数。其中，式~\eqref{eq:ch2_lbb_beta_q} 对应剪力散度约束，用于保证剪力场的数值稳定性；式~\eqref{eq:ch2_lbb_beta_gamma} 对应横向剪应变约束，用于消除薄板极限下的剪切自锁现象。
+
+直接检验泛函不等式~\eqref{eq:ch2_dual_lbb} 较为困难。文献~\cite{wu2026,xyt2025} 基于完备多项式空间与 LBB 稳定系数的上界估计，推导得到了中厚板混合离散的最优节点配置准则。设挠度、剪力与转角的离散节点数分别为 $n_w$、$n_q$ 和 $n_\varphi$，则满足双 LBB 条件的节点数需满足：
+\begin{subequations}
+\label{eq:ch2_node_inequalities}
+\begin{align}
+n_w &\le \frac{n_o(n_o+1)}{2}, \qquad n_o = \left\lfloor\frac{\sqrt{1+8n_q}-3}{2}\right\rfloor, \label{eq:ch2_ineq_nw} \\
+n_q &\le n_\varphi. \label{eq:ch2_ineq_nq}
+\end{align}
+\end{subequations}
+取式~\eqref{eq:ch2_node_inequalities} 的上界，即可得到中厚板混合离散的最优节点配置：
+\begin{equation}
+n_w^{\mathrm{opt}} = \frac{n_o(n_o+1)}{2}, \qquad n_q^{\mathrm{opt}} = n_\varphi.
+\label{eq:ch2_opt_nodes}
+\end{equation}
+定义广义位移自由度总数 $N_d = n_w + 2n_\varphi$ 与剪力约束自由度总数 $N_c = 2n_q$ 之比为剪切约束比；当取 $n_\varphi = n_q$ 与 $n_w = n_w^{\mathrm{opt}}$ 时，相应的最优约束比满足：
+\begin{equation}
+r = \frac{N_d}{N_c} = \frac{n_w + 2n_\varphi}{2n_q}, \qquad
+r_{\mathrm{opt}} = 1 + \frac{n_w^{\mathrm{opt}}}{2n_q} \xrightarrow{n_q\to\infty} 1.5^-.
+\label{eq:ch2_constraint_ratio}
+\end{equation}
+由式~\eqref{eq:ch2_node_inequalities} 和式~\eqref{eq:ch2_constraint_ratio} 可知，若令挠度、剪力与转角采用相同的节点数（即 $n_w = n_q = n_\varphi$），在有限节点数下会违背剪力约束条件 $n_w \le n_w^{\mathrm{opt}}$，从而容易引起剪力场棋盘格振荡与低能伪模态。在实际计算中，令转角 $\boldsymbol{\varphi}$ 和剪力 $\mathbf{Q}$ 共用同一套背景三角形网格，自动满足 $n_q = n_\varphi$；同时令挠度场 $w$ 独立采用节点数略少于背景网格的离散方案，即在结构化网格中将挠度边分段数取为背景网格边分段数减一，或在非结构化网格中采用节点间距略大于背景网格的独立布点，即可同时满足式~\eqref{eq:ch2_ineq_nw} 和式~\eqref{eq:ch2_ineq_nq}。
+
+\subsection{混合离散与分块鞍点方程}
+\label{sec:ch2_rkpm_saddle}
+
+由于传统有限元各场共用同一套网格，难以自由调节 $n_w$ 与 $n_q$ 的比例，本文采用有限元--再生核无网格混合离散方法。对挠度场 $w^h$，在独立节点集 $\{\mathbf{x}_I\}_{I=1}^{n_w}$ 上构造线性基再生核无网格形函数 $\Psi_I(\mathbf{x})$：
+\begin{equation}
+\Psi_I(\mathbf{x}) = \mathbf{p}^{\mathrm{T}}(\mathbf{x}_I-\mathbf{x})\,\mathbf{c}(\mathbf{x})\,\phi_{s_I}(\mathbf{x}_I-\mathbf{x}),
+\label{eq:ch2_rkpm_shape}
+\end{equation}
+式中，$\mathbf{p}(\mathbf{x})=(1,\,x_1,\,x_2)^{\mathrm{T}}$ 为二维线性多项式基向量，$\phi_{s_I}$ 为支撑域半径取 $s_I$ 的三次 B 样条核函数。由线性多项式一致性条件 $\sum_{I=1}^{n_w}\Psi_I(\mathbf{x})\mathbf{p}(\mathbf{x}_I-\mathbf{x})=\mathbf{p}(\mathbf{0})$，可求得修正系数向量 $\mathbf{c}(\mathbf{x})$ 和矩量矩阵 $\mathbf{A}(\mathbf{x})$：
+\begin{equation}
+\mathbf{c}(\mathbf{x}) = \mathbf{A}^{-1}(\mathbf{x})\mathbf{p}(\mathbf{0}), \qquad
+\mathbf{A}(\mathbf{x}) = \sum_{I=1}^{n_w} \mathbf{p}(\mathbf{x}_I-\mathbf{x})\mathbf{p}^{\mathrm{T}}(\mathbf{x}_I-\mathbf{x})\,\phi_{s_I}(\mathbf{x}_I-\mathbf{x}).
+\label{eq:ch2_rkpm_moment}
+\end{equation}
+转角场 $\boldsymbol{\varphi}^h$ 和剪力场 $\mathbf{Q}^h$ 在满足 $n_\varphi = n_q$ 的背景三节点三角形网格上采用连续线性有限元插值，形函数矩阵分别为 $\mathbf{N}_J^\varphi = N_J\mathbf{I}_2$ 和 $\mathbf{N}_K^Q = N_K\mathbf{I}_2$，其中 $N_J$、$N_K$ 为标量线性有限元形函数。弯矩场 $\mathbf{M}^h$ 在单元内部采用不连续线性多项式基 $\mathbf{P}_L = P_L\mathbf{I}_3$，弯矩基函数总数为 $n_m = 3n_e$（对应 $3n_m = 9n_e$ 个弯矩自由度）。由此，四个场变量的近似表达式为：
+\begin{equation}
+\begin{aligned}
+w^h(\mathbf{x}) &= \sum_{I=1}^{n_w} \Psi_I(\mathbf{x})\,w_I, &
+\boldsymbol{\varphi}^h(\mathbf{x}) &= \sum_{J=1}^{n_\varphi} \mathbf{N}_J^\varphi(\mathbf{x})\,\boldsymbol{\varphi}_J, \\
+\mathbf{Q}^h(\mathbf{x}) &= \sum_{K=1}^{n_q} \mathbf{N}_K^Q(\mathbf{x})\,\mathbf{Q}_K, &
+\mathbf{M}^h(\mathbf{x}) &= \sum_{L=1}^{n_m} \mathbf{P}_L(\mathbf{x})\,\mathbf{M}_L.
+\end{aligned}
+\label{eq:ch2_field_discretization}
+\end{equation}
+
+将式~\eqref{eq:ch2_field_discretization} 代入四场弱形式~\eqref{eq:ch2_hr_weakform} 中，根据变分项 $\delta\mathbf{M}_L$、$\delta\mathbf{Q}_K$、$\delta\boldsymbol{\varphi}_J$ 和 $\delta w_I$ 的任意性，消去节点变分系数后可得如下分块鞍点离散控制方程：
+\begin{equation}
+\begin{bmatrix}
+-\mathbf{K}^{mm} & \mathbf{0} & \mathbf{K}^{m\varphi} & \mathbf{0} \\
+\mathbf{0} & -\mathbf{K}^{ss} & -\mathbf{K}^{s\varphi} & \mathbf{K}^{sw} \\
+(\mathbf{K}^{m\varphi})^{\mathrm{T}} & -(\mathbf{K}^{s\varphi})^{\mathrm{T}} & \mathbf{K}^{\varphi\varphi} & \mathbf{0} \\
+\mathbf{0} & (\mathbf{K}^{sw})^{\mathrm{T}} & \mathbf{0} & \mathbf{K}^{ww}
+\end{bmatrix}
+\begin{bmatrix}
+\mathbf{d}_M \\ \mathbf{d}_Q \\ \mathbf{d}_\varphi \\ \mathbf{d}_w
+\end{bmatrix}
+=
+\begin{bmatrix}
+\mathbf{f}_M \\ \mathbf{f}_Q \\ \mathbf{f}_\varphi \\ \mathbf{f}_w
+\end{bmatrix},
+\label{eq:ch2_saddle_system}
+\end{equation}
+式中，$\mathbf{d}_M$、$\mathbf{d}_Q$、$\mathbf{d}_\varphi$ 和 $\mathbf{d}_w$ 分别为弯矩、剪力、转角和挠度的节点未知量向量，左侧各子块矩阵的积分表达式分别为：
+\begin{subequations}
+\label{eq:ch2_stiffness_blocks}
+\begin{align}
+\mathbf{K}^{mm}_{LM} &= \int_\Omega \mathbf{P}_L^{\mathrm{T}} (\mathbf{D}^b)^{-1} \mathbf{P}_M\,\mathrm{d}\Omega, \qquad
+\mathbf{K}^{ss}_{KL} = \int_\Omega (\mathbf{N}_K^Q)^{\mathrm{T}} (\mathbf{D}^s)^{-1} \mathbf{N}_L^Q\,\mathrm{d}\Omega, \label{eq:ch2_k_mm_ss} \\
+\mathbf{K}^{m\varphi}_{LJ} &= -\sum_{e=1}^{n_e}\int_{\Omega_e} (\mathbf{L}_b^{\mathrm{T}} \mathbf{P}_L)^{\mathrm{T}} \mathbf{N}_J^\varphi\,\mathrm{d}\Omega
+ + \sum_{e=1}^{n_e}\int_{\partial\Omega_e\setminus\Gamma_\varphi} (\mathbf{N}_n^{\mathrm{T}} \mathbf{P}_L)^{\mathrm{T}} \mathbf{N}_J^\varphi\,\mathrm{d}\Gamma, \label{eq:ch2_k_mphi} \\
+\mathbf{K}^{sw}_{KI} &= -\int_\Omega (\mathbf{L}_s^{\mathrm{T}} \mathbf{N}_K^Q)^{\mathrm{T}} \Psi_I\,\mathrm{d}\Omega
+ + \int_{\Gamma_Q} (\mathbf{n}^{\mathrm{T}} \mathbf{N}_K^Q)^{\mathrm{T}} \Psi_I\,\mathrm{d}\Gamma, \label{eq:ch2_k_sw} \\
+\mathbf{K}^{s\varphi}_{KJ} &= \int_\Omega (\mathbf{N}_K^Q)^{\mathrm{T}} \mathbf{N}_J^\varphi\,\mathrm{d}\Omega, \label{eq:ch2_k_sphi} \\
+\mathbf{K}^{\varphi\varphi}_{IJ} &= \int_{\Gamma_\varphi} \alpha^\varphi (\mathbf{N}_I^\varphi)^{\mathrm{T}} \mathbf{N}_J^\varphi\,\mathrm{d}\Gamma, \qquad
+\mathbf{K}^{ww}_{IJ} = \int_{\Gamma_w} \alpha^w \Psi_I \Psi_J\,\mathrm{d}\Gamma, \label{eq:ch2_k_penalty}
+\end{align}
+\end{subequations}
+其中式~\eqref{eq:ch2_k_mphi} 计入了单元间不连续弯矩场在内部单元边界上的通量贡献（程序实现时先沿全部单元边界组集，再于本质边界 $\Gamma_\varphi$ 上扣除对应项）。右侧荷载与边界通量向量的分量分别为：
+\begin{subequations}
+\label{eq:ch2_force_blocks}
+\begin{align}
+\mathbf{f}_{M,L} &= -\int_{\Gamma_\varphi} (\mathbf{N}_n^{\mathrm{T}} \mathbf{P}_L)^{\mathrm{T}} \bar{\boldsymbol{\varphi}}\,\mathrm{d}\Gamma, &
+\mathbf{f}_{Q,K} &= -\int_{\Gamma_w} (\mathbf{n}^{\mathrm{T}} \mathbf{N}_K^Q)^{\mathrm{T}} \bar{w}\,\mathrm{d}\Gamma, \label{eq:ch2_f_mq} \\
+\mathbf{f}_{\varphi,J} &= \mathbf{f}_{\mathrm{ext},J}^\varphi + \int_{\Gamma_\varphi} \alpha^\varphi (\mathbf{N}_J^\varphi)^{\mathrm{T}} \bar{\boldsymbol{\varphi}}\,\mathrm{d}\Gamma, &
+\mathbf{f}_{w,I} &= f_{\mathrm{ext},I}^w + \int_{\Gamma_w} \alpha^w \Psi_I \bar{w}\,\mathrm{d}\Gamma, \label{eq:ch2_f_phiw}
+\end{align}
+\end{subequations}
+其中微分算子矩阵 $\mathbf{L}_b$、$\mathbf{L}_s$ 和边界外法向矩阵 $\mathbf{N}_n$ 分别为：
+\begin{equation}
+\mathbf{L}_b =
+\begin{bmatrix}
+\partial/\partial x_1 & 0 \\
+0 & \partial/\partial x_2 \\
+\partial/\partial x_2 & \partial/\partial x_1
+\end{bmatrix},
+\qquad
+\mathbf{L}_s =
+\begin{bmatrix}
+\partial/\partial x_1 \\
+\partial/\partial x_2
+\end{bmatrix},
+\qquad
+\mathbf{N}_n =
+\begin{bmatrix}
+n_1 & 0 \\
+0 & n_2 \\
+n_2 & n_1
+\end{bmatrix}.
+\label{eq:ch2_diff_normal_matrices}
+\end{equation}
+
+由式~\eqref{eq:ch2_saddle_system} 中的第二行方程，可直接由求得的位移向量反算节点横向剪力场：
+\begin{equation}
+\mathbf{d}_Q = (\mathbf{K}^{ss})^{-1}\big(\mathbf{K}^{sw}\mathbf{d}_w - \mathbf{K}^{s\varphi}\mathbf{d}_\varphi - \mathbf{f}_Q\big).
+\label{eq:ch2_shear_recovery}
+\end{equation}
+此外，为保证背景网格数值积分的精度以及式~\eqref{eq:ch2_rkpm_moment} 中矩量矩阵 $\mathbf{A}(\mathbf{x})$ 可逆，挠度节点数与支撑域半径需满足：
+\begin{equation}
+n_w \le N_G = n_{\mathrm{gp}}\,n_e, \qquad
+s_I = c_{\mathrm{supp}}\sqrt{2\bar{A}_I},
+\label{eq:ch2_rank_and_supp}
+\end{equation}
+式中，$N_G$ 为背景网格的高斯积分点总数，$n_{\mathrm{gp}}$ 为单个三角形背景单元上的高斯积分点数，本文取 $n_{\mathrm{gp}}\ge 6$，$\bar{A}_I$ 为节点 $I$ 相邻三角形单元的平均面积，$c_{\mathrm{supp}}$ 为无量纲支撑半径系数。
+
+\section{小结}
+\label{sec:ch2_summary}
+
+本章阐述了 Mindlin 中厚板的剪切自锁机理及免自锁有限元--无网格混合离散方法。首先，从 Mindlin 板的位移假设和本构关系出发，结合弯曲与剪切应变能随厚跨比的变化规律，分析了传统低阶位移有限元在薄板极限下产生剪切自锁的原因，并讨论了减缩积分和传统混合有限元方案存在的不足。随后，基于四场 Hellinger--Reissner 变分原理，通过分部积分并以双线性算子与线性算子形式推导了中厚板问题的等效积分弱形式，实现了本质边界条件的无罚参数施加。在此基础上，结合双 LBB 稳定性条件与最优约束比准则，给出了避免剪切自锁和剪力振荡的节点配置方案。最后，采用再生核无网格形函数独立离散挠度场，得到了分块鞍点控制方程、横向剪力反算公式以及支撑域半径取值准则，为后续第 3 章自由振动分析与第 4 章线性屈曲分析奠定了基础。

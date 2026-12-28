@@ -7,29 +7,29 @@
 %---------------------------------------------------------------------------%
 \DeclareOption{doctor}{
     \def\degree{博士}
-    \def\coverfig{covers/doctor.png}
+    \def\coverfig{common/covers/doctor.jpg}
 }
 \DeclareOption{internationaldoctor}{
     \def\degree{博士}
-    \def\coverfig{covers/international_doctor.png}
+    \def\coverfig{common/covers/international_doctor.jpg}
 }
 \DeclareOption{master}{
     \def\degree{硕士}
-    \def\coverfig{covers/master.png}
+    \def\coverfig{common/covers/master.jpg}
 }
 \DeclareOption{engineeringmaster}{
     \def\degree{硕士}
     \def\majortype{专硕}
-    \def\coverfig{covers/engineering_master.png}
+    \def\coverfig{common/covers/engineering_master.jpg}
 }
 \DeclareOption{internationalmaster}{
     \def\degree{硕士}
-    \def\coverfig{covers/international_master.png}
+    \def\coverfig{common/covers/international_master.jpg}
 }
 \DeclareOption{internationalengineeringmaster}{
     \def\degree{硕士}
     \def\majortype{专硕}
-    \def\coverfig{covers/international_engineering_master.png}
+    \def\coverfig{common/covers/international_engineering_master.jpg}
 }
 \ProcessOptions\relax
 
@@ -57,7 +57,15 @@
 \RequirePackage{geometry}
 \RequirePackage{graphicx}
 \RequirePackage{fancyhdr}
-\RequirePackage{xeCJK,lmodern}
+\RequirePackage{iftex}
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\ifXeTeX
+    \RequirePackage{xeCJK}
+\else
+    \RequirePackage[english]{babel}
+    \babelprovide[import, main]{chinese-simplified}
+\fi
 \RequirePackage{caption,subcaption}
 \RequirePackage{indentfirst}
 \RequirePackage{setspace}
@@ -73,19 +81,57 @@
 %---------------------------------------------------------------------------%
 %->> Fonts, geometry, fancyhdr, gbt7714
 %---------------------------------------------------------------------------%
-\setmainfont{Times New Roman}
-\setsansfont{Times New Roman}
-\setCJKmainfont{simsun.ttc}[Path=./fonts/, AutoFakeSlant, AutoFakeBold={5}]
-\setCJKsansfont{simhei.ttf}[Path=./fonts/, AutoFakeSlant, AutoFakeBold={5}]
-\setCJKmonofont{Kaiti_GB2312.ttf}[Path=./fonts/, AutoFakeSlant, AutoFakeBold={5}]
-\newCJKfontfamily\declarationfont{simfang.ttf}[Path=./fonts/, AutoFakeSlant, AutoFakeBold={5}]
+% English text & ALL math formulas in Times New Roman (per advisor requirement)
+\IfFontExistsTF{Times New Roman}{%
+    \setmainfont{Times New Roman}%
+    \setsansfont{Times New Roman}%
+}{%
+    \setmainfont{TeX Gyre Termes}%
+    \setsansfont{TeX Gyre Termes}%
+}
+\IfFontExistsTF{TeX Gyre Termes Math}{%
+    \setmathfont{TeX Gyre Termes Math}%
+}{%
+    \setmathfont{texgyretermes-math.otf}%
+}
+\IfFontExistsTF{Times New Roman}{%
+    \setmathfont[range=up/{num,latin,Latin,greek,Greek}]{Times New Roman}%
+    \setmathfont[range=it/{latin,Latin,greek,Greek}]{Times New Roman Italic}%
+    \setmathfont[range=bfup/{num,latin,Latin,greek,Greek}]{Times New Roman Bold}%
+    \setmathfont[range=bfit/{latin,Latin,greek,Greek}]{Times New Roman Bold Italic}%
+}{}
+\ifXeTeX
+    \IfFileExists{./fonts/simsun.ttc}{%
+        \setCJKmainfont{simsun.ttc}[Path=./fonts/, AutoFakeSlant, AutoFakeBold={5}]%
+        \setCJKsansfont{simhei.ttf}[Path=./fonts/, AutoFakeSlant, AutoFakeBold={5}]%
+        \setCJKmonofont{Kaiti_GB2312.ttf}[Path=./fonts/, AutoFakeSlant, AutoFakeBold={5}]%
+        \newCJKfontfamily\declarationfont{simfang.ttf}[Path=./fonts/, AutoFakeSlant, AutoFakeBold={5}]%
+    }{%
+        \IfFontExistsTF{simsun.ttc}{%
+            \setCJKmainfont{SimSun}[AutoFakeSlant, AutoFakeBold={5}]%
+            \setCJKsansfont{SimHei}[AutoFakeSlant, AutoFakeBold={5}]%
+            \setCJKmonofont{KaiTi}[AutoFakeSlant, AutoFakeBold={5}]%
+            \newCJKfontfamily\declarationfont{FangSong}[AutoFakeSlant, AutoFakeBold={5}]%
+        }{%
+            \setCJKmainfont{Noto Serif CJK SC}[AutoFakeSlant, AutoFakeBold={5}]%
+            \setCJKsansfont{Noto Sans CJK SC}[AutoFakeSlant, AutoFakeBold={5}]%
+            \setCJKmonofont{Noto Serif CJK SC}[AutoFakeSlant, AutoFakeBold={5}]%
+            \newCJKfontfamily\declarationfont{Noto Serif CJK SC}[AutoFakeSlant, AutoFakeBold={5}]%
+        }%
+    }
+\else
+    \babelfont[chinese-simplified]{rm}{Noto Serif CJK SC}
+    \babelfont[chinese-simplified]{sf}{Noto Sans CJK SC}
+    \babelfont[chinese-simplified]{tt}{Noto Serif CJK SC}
+    \newcommand{\declarationfont}{\rmfamily}
+\fi
 \geometry{a4paper,top=3.8cm,bottom=3.8cm,left=3.2cm,right=3.2cm,bindingoffset=0cm,voffset=0.3cm,footskip=1cm,headheight=14pt}
 \sloppy
 \pagestyle{empty}
 \fancyhf{}
 \fancyhead[CO]{\rmfamily\fontsize{10.5pt}{\baselineskip}\selectfont \leftmark}
 \fancyhead[CE]{\rmfamily\fontsize{10.5pt}{\baselineskip}\selectfont 华侨大学\degree 学位论文}
-\bibliographystyle{gbt7714-numerical}
+\bibliographystyle{gbt7714-2005-numeric}
 \setlength{\parindent}{24pt}
 
 %---------------------------------------------------------------------------%
@@ -349,7 +395,9 @@
 \renewcommand\tablename{表}
 \renewcommand\bibname{参考文献}
 \DeclareCaptionFont{captionfont}{\rmfamily\fontsize{11pt}{\baselineskip}\selectfont}
-\captionsetup{font=captionfont,labelsep=quad,skip=6pt,subrefformat=parens}
+% 图题/表题标签格式跟师兄写法「图3.1」「表3.1」：标签与编号之间无空格，题名前半角空格（2026-10-06 使用者指令）
+\DeclareCaptionLabelFormat{cnlabel}{#1#2}
+\captionsetup{font=captionfont,labelformat=cnlabel,labelsep=space,skip=6pt,subrefformat=parens}
 \setlength{\cftparskip}{0pt}
 \setcounter{tocdepth}{2}
 \setcounter{secnumdepth}{3}
