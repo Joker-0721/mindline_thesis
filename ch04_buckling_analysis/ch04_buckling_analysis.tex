@@ -208,125 +208,23 @@ k_r = \frac{N_{\mathrm{cr}} R^2}{D_b},
 \subsubsection{四边固支方板（CCCC）}
 \label{sec:buck_cccc}
 
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图}\par\vspace{4pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
 \toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
 \midrule
-$8\times 8$ & \mred{10.}6873 & $5.80\times 10^{-7}$ & $6.72\times 10^{8}$ & $3.17\times 10^{10}$ \\
-$16\times 16$ & \mred{10.}3174 & $3.52\times 10^{-6}$ & $4.08\times 10^{7}$ & $9.51\times 10^{9}$ \\
-$32\times 32$ & \mred{10.}1561 & $1.51\times 10^{-5}$ & $2.58\times 10^{6}$ & $2.61\times 10^{9}$ \\
-$64\times 64$ & \mred{10.}1030 & $3.68\times 10^{-5}$ & $1.63\times 10^{5}$ & $6.76\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{10.0739}} \\
+Mode 1 & \textbf{10.0739} & \mred{10.}1030 & $3.68\times 10^{-5}$ & $1.63\times 10^{5}$ & $6.76\times 10^{8}$ \\
+Mode 2 & \textbf{11.6101} & \mred{11.61}30 & $7.11\times 10^{-5}$ & $2.14\times 10^{5}$ & $7.53\times 10^{8}$ \\
+Mode 3 & \textbf{19.4650} & \mred{19.}5143 & $9.62\times 10^{-4}$ & $4.77\times 10^{5}$ & $1.21\times 10^{9}$ \\
+Mode 4 & \textbf{24.8906} & \mred{24.}9269 & $2.76\times 10^{-3}$ & $6.95\times 10^{5}$ & $1.50\times 10^{9}$ \\
+Mode 5 & \textbf{26.3732} & \mred{26.}4919 & $9.35\times 10^{-3}$ & $7.34\times 10^{5}$ & $1.76\times 10^{9}$ \\
+Mode 6 & \textbf{26.8326} & \mred{26.}9600 & 0.0249 & $7.73\times 10^{5}$ & $1.87\times 10^{9}$ \\
 \bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{11.}7382 & $1.03\times 10^{-4}$ & $1.08\times 10^{9}$ & $4.10\times 10^{10}$ \\
-$16\times 16$ & \mred{11.}8017 & $7.60\times 10^{-5}$ & $5.75\times 10^{7}$ & $1.13\times 10^{10}$ \\
-$32\times 32$ & \mred{11.6}524 & $4.55\times 10^{-5}$ & $3.46\times 10^{6}$ & $2.95\times 10^{9}$ \\
-$64\times 64$ & \mred{11.61}30 & $7.11\times 10^{-5}$ & $2.14\times 10^{5}$ & $7.53\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{11.6101}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 17.5328 & 0.1498 & $3.11\times 10^{9}$ & $6.87\times 10^{10}$ \\
-$16\times 16$ & 20.0492 & 0.0244 & $1.37\times 10^{8}$ & $1.85\times 10^{10}$ \\
-$32\times 32$ & \mred{19.}6523 & $3.94\times 10^{-3}$ & $7.81\times 10^{6}$ & $4.77\times 10^{9}$ \\
-$64\times 64$ & \mred{19.}5143 & $9.62\times 10^{-4}$ & $4.77\times 10^{5}$ & $1.21\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{19.4650}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
+\end{tabular}}
+\end{center}
 
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 22.0098 & 0.9686 & $4.02\times 10^{9}$ & $7.70\times 10^{10}$ \\
-$16\times 16$ & 25.7240 & 0.1712 & $1.92\times 10^{8}$ & $2.28\times 10^{10}$ \\
-$32\times 32$ & 25.0959 & 0.0212 & $1.15\times 10^{7}$ & $5.92\times 10^{9}$ \\
-$64\times 64$ & \mred{24.}9269 & $2.76\times 10^{-3}$ & $6.95\times 10^{5}$ & $1.50\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{24.8906}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{26.}0882 & 1.1819 & $4.49\times 10^{9}$ & $7.86\times 10^{10}$ \\
-$16\times 16$ & 27.5342 & 0.6798 & $2.02\times 10^{8}$ & $2.48\times 10^{10}$ \\
-$32\times 32$ & \mred{26.}7709 & 0.0822 & $1.17\times 10^{7}$ & $6.73\times 10^{9}$ \\
-$64\times 64$ & \mred{26.}4919 & $9.35\times 10^{-3}$ & $7.34\times 10^{5}$ & $1.76\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{26.3732}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{26.}2601 & 4.1787 & $6.17\times 10^{9}$ & $9.27\times 10^{10}$ \\
-$16\times 16$ & 28.1858 & 0.8045 & $2.27\times 10^{8}$ & $2.58\times 10^{10}$ \\
-$32\times 32$ & 27.2804 & 0.2436 & $1.26\times 10^{7}$ & $7.19\times 10^{9}$ \\
-$64\times 64$ & \mred{26.}9600 & 0.0249 & $7.73\times 10^{5}$ & $1.87\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{26.8326}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -355,125 +253,23 @@ $64\times 64$ & \mred{26.}9600 & 0.0249 & $7.73\times 10^{5}$ & $1.87\times 10^{
 \subsubsection{四边简支方板（SSSS）}
 \label{sec:buck_ssss}
 
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图}\par\vspace{4pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
 \toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
 \midrule
-$8\times 8$ & \mred{4.0}408 & $4.44\times 10^{-7}$ & 13.2334 & $1.01\times 10^{10}$ \\
-$16\times 16$ & \mred{4.0}172 & $3.20\times 10^{-6}$ & 12.2902 & $3.65\times 10^{9}$ \\
-$32\times 32$ & \mred{4.00}57 & $1.47\times 10^{-5}$ & 12.0644 & $1.09\times 10^{9}$ \\
-$64\times 64$ & \mred{4.00}19 & $3.62\times 10^{-5}$ & 11.9298 & $2.98\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{4.0000}} \\
+Mode 1 & \textbf{4.0000} & \mred{4.00}19 & $3.62\times 10^{-5}$ & 11.9298 & $2.98\times 10^{8}$ \\
+Mode 2 & \textbf{6.2500} & \mred{6.2}459 & $6.17\times 10^{-5}$ & 12.0088 & $4.22\times 10^{8}$ \\
+Mode 3 & \textbf{11.1111} & \mred{11.1}348 & $5.72\times 10^{-4}$ & 48.0507 & $6.77\times 10^{8}$ \\
+Mode 4 & \textbf{16.0000} & 15.9973 & $1.69\times 10^{-3}$ & 48.3054 & $9.81\times 10^{8}$ \\
+Mode 5 & \textbf{18.0625} & \mred{18.}1062 & $6.02\times 10^{-3}$ & 108.9624 & $1.19\times 10^{9}$ \\
+Mode 6 & \textbf{18.7778} & \mred{18.}8276 & 0.0170 & 109.5694 & $1.33\times 10^{9}$ \\
 \bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 6.3042 & $8.06\times 10^{-5}$ & 13.3291 & $1.71\times 10^{10}$ \\
-$16\times 16$ & \mred{6.2}699 & $6.36\times 10^{-5}$ & 12.3140 & $5.53\times 10^{9}$ \\
-$32\times 32$ & \mred{6.2}491 & $3.77\times 10^{-5}$ & 12.0769 & $1.59\times 10^{9}$ \\
-$64\times 64$ & \mred{6.2}459 & $6.17\times 10^{-5}$ & 12.0088 & $4.22\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{6.2500}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{11.}4549 & 0.0994 & 76.7589 & $2.60\times 10^{10}$ \\
-$16\times 16$ & \mred{11.}3306 & 0.0153 & 53.2906 & $8.74\times 10^{9}$ \\
-$32\times 32$ & \mred{11.1}854 & $2.37\times 10^{-3}$ & 49.2158 & $2.57\times 10^{9}$ \\
-$64\times 64$ & \mred{11.1}348 & $5.72\times 10^{-4}$ & 48.0507 & $6.77\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{11.1111}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
+\end{tabular}}
+\end{center}
 
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{16.}2105 & 0.6747 & 77.7730 & $3.51\times 10^{10}$ \\
-$16\times 16$ & \mred{16.}1310 & 0.1195 & 53.4015 & $1.15\times 10^{10}$ \\
-$32\times 32$ & \mred{16.0}252 & 0.0136 & 49.2593 & $3.62\times 10^{9}$ \\
-$64\times 64$ & 15.9973 & $1.69\times 10^{-3}$ & 48.3054 & $9.81\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{16.0000}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{18.}3099 & 0.8941 & 430.7436 & $3.89\times 10^{10}$ \\
-$16\times 16$ & \mred{18.}4926 & 0.4993 & 138.6115 & $1.37\times 10^{10}$ \\
-$32\times 32$ & \mred{18.}2187 & 0.0575 & 114.4487 & $4.26\times 10^{9}$ \\
-$64\times 64$ & \mred{18.}1062 & $6.02\times 10^{-3}$ & 108.9624 & $1.19\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{18.0625}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 19.2974 & 3.3265 & 453.1601 & $4.71\times 10^{10}$ \\
-$16\times 16$ & 19.2569 & 0.6935 & 138.9546 & $1.49\times 10^{10}$ \\
-$32\times 32$ & \mred{18.}9390 & 0.1832 & 114.5590 & $4.75\times 10^{9}$ \\
-$64\times 64$ & \mred{18.}8276 & 0.0170 & 109.5694 & $1.33\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{18.7778}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -501,125 +297,23 @@ $64\times 64$ & \mred{18.}8276 & 0.0170 & 109.5694 & $1.33\times 10^{9}$ \\
 \FloatBarrier
 \subsubsection{对边简支对边固支方板（CSCS）}
 \label{sec:buck_cscs}
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图}\par\vspace{4pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
 \toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
 \midrule
-$8\times 8$ & 7.8099 & $5.21\times 10^{-7}$ & $4.87\times 10^{7}$ & $2.14\times 10^{10}$ \\
-$16\times 16$ & 7.7515 & $3.38\times 10^{-6}$ & $1.42\times 10^{6}$ & $7.63\times 10^{9}$ \\
-$32\times 32$ & 7.7027 & $1.49\times 10^{-5}$ & $4.32\times 10^{4}$ & $2.07\times 10^{9}$ \\
-$64\times 64$ & \mred{7.6}899 & $3.65\times 10^{-5}$ & 3004.3 & $5.36\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{7.6913}} \\
+Mode 1 & \textbf{7.6913} & \mred{7.6}899 & $3.65\times 10^{-5}$ & 3004.3 & $5.36\times 10^{8}$ \\
+Mode 2 & \textbf{8.6045} & \mred{8.6}142 & $6.65\times 10^{-5}$ & $1.14\times 10^{4}$ & $6.09\times 10^{8}$ \\
+Mode 3 & \textbf{11.9178} & \mred{11.9}469 & $7.67\times 10^{-4}$ & $3.73\times 10^{4}$ & $7.65\times 10^{8}$ \\
+Mode 4 & \textbf{18.6186} & \mred{18.6}676 & $2.23\times 10^{-3}$ & $5.68\times 10^{4}$ & $1.08\times 10^{9}$ \\
+Mode 5 & \textbf{22.4224} & \mred{22.}5013 & $7.70\times 10^{-3}$ & $9.65\times 10^{4}$ & $1.47\times 10^{9}$ \\
+Mode 6 & \textbf{22.9608} & \mred{22.9}806 & 0.0210 & $9.82\times 10^{4}$ & $1.66\times 10^{9}$ \\
 \bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 8.7227 & $9.10\times 10^{-5}$ & $2.92\times 10^{8}$ & $2.65\times 10^{10}$ \\
-$16\times 16$ & \mred{8.6}969 & $6.96\times 10^{-5}$ & $9.91\times 10^{6}$ & $7.69\times 10^{9}$ \\
-$32\times 32$ & \mred{8.6}365 & $4.16\times 10^{-5}$ & $3.11\times 10^{5}$ & $2.29\times 10^{9}$ \\
-$64\times 64$ & \mred{8.6}142 & $6.65\times 10^{-5}$ & $1.14\times 10^{4}$ & $6.09\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{8.6045}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 12.4032 & 0.1255 & $3.31\times 10^{8}$ & $4.16\times 10^{10}$ \\
-$16\times 16$ & 12.1882 & 0.0199 & $1.56\times 10^{7}$ & $1.13\times 10^{10}$ \\
-$32\times 32$ & 12.0097 & $3.16\times 10^{-3}$ & $9.15\times 10^{5}$ & $2.98\times 10^{9}$ \\
-$64\times 64$ & \mred{11.9}469 & $7.67\times 10^{-4}$ & $3.73\times 10^{4}$ & $7.65\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{11.9178}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
+\end{tabular}}
+\end{center}
 
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 19.1249 & 0.8666 & $4.55\times 10^{8}$ & $5.45\times 10^{10}$ \\
-$16\times 16$ & 19.1085 & 0.1457 & $2.22\times 10^{7}$ & $1.61\times 10^{10}$ \\
-$32\times 32$ & \mred{18.}7930 & 0.0174 & $1.04\times 10^{6}$ & $4.24\times 10^{9}$ \\
-$64\times 64$ & \mred{18.6}676 & $2.23\times 10^{-3}$ & $5.68\times 10^{4}$ & $1.08\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{18.6186}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{22.}6457 & 1.0447 & $1.15\times 10^{9}$ & $6.39\times 10^{10}$ \\
-$16\times 16$ & 23.1131 & 0.6039 & $4.30\times 10^{7}$ & $2.02\times 10^{10}$ \\
-$32\times 32$ & \mred{22.}6754 & 0.0701 & $1.76\times 10^{6}$ & $5.68\times 10^{9}$ \\
-$64\times 64$ & \mred{22.}5013 & $7.70\times 10^{-3}$ & $9.65\times 10^{4}$ & $1.47\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{22.4224}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{22.}8099 & 3.8963 & $1.55\times 10^{9}$ & $6.66\times 10^{10}$ \\
-$16\times 16$ & 23.2986 & 0.7501 & $6.14\times 10^{7}$ & $2.24\times 10^{10}$ \\
-$32\times 32$ & 23.0728 & 0.2140 & $2.78\times 10^{6}$ & $6.19\times 10^{9}$ \\
-$64\times 64$ & \mred{22.9}806 & 0.0210 & $9.82\times 10^{4}$ & $1.66\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{22.9608}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -647,125 +341,23 @@ $64\times 64$ & \mred{22.9}806 & 0.0210 & $9.82\times 10^{4}$ & $1.66\times 10^{
 \FloatBarrier
 \subsubsection{一边自由一边固支两边简支方板（FSCS）}
 \label{sec:buck_fscs}
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图}\par\vspace{4pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
 \toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
 \midrule
-$8\times 8$ & \mred{1.6}840 & 0.1192 & 19.8601 & $7.50\times 10^{9}$ \\
-$16\times 16$ & \mred{1.6}630 & 0.0197 & 72.4962 & $2.06\times 10^{9}$ \\
-$32\times 32$ & \mred{1.65}58 & $3.35\times 10^{-3}$ & 199.4821 & $5.42\times 10^{8}$ \\
-$64\times 64$ & \mred{1.65}36 & $9.52\times 10^{-4}$ & 538.1981 & $1.39\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{1.6525}} \\
+Mode 1 & \textbf{1.6525} & \mred{1.65}36 & $9.52\times 10^{-4}$ & 538.1981 & $1.39\times 10^{8}$ \\
+Mode 2 & \textbf{4.4633} & \mred{4.46}16 & $6.52\times 10^{-3}$ & 557.1099 & $2.83\times 10^{8}$ \\
+Mode 3 & \textbf{9.3653} & \mred{9.3}886 & 0.0416 & 675.4456 & $5.12\times 10^{8}$ \\
+Mode 4 & \textbf{10.1912} & \mred{10.19}08 & 0.1713 & 703.6295 & $7.78\times 10^{8}$ \\
+Mode 5 & \textbf{11.2238} & \mred{11.2}329 & 0.5256 & 826.8661 & $8.52\times 10^{8}$ \\
+Mode 6 & \textbf{14.2820} & \mred{14.}3233 & 0.6376 & 865.3277 & $9.99\times 10^{8}$ \\
 \bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 4.5503 & 0.6020 & 24.6116 & $1.70\times 10^{10}$ \\
-$16\times 16$ & \mred{4.4}909 & 0.3687 & 77.0515 & $4.41\times 10^{9}$ \\
-$32\times 32$ & \mred{4.46}66 & 0.0517 & 212.2972 & $1.13\times 10^{9}$ \\
-$64\times 64$ & \mred{4.46}16 & $6.52\times 10^{-3}$ & 557.1099 & $2.83\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{4.4633}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 9.7490 & 1.4811 & 51.1886 & $3.09\times 10^{10}$ \\
-$16\times 16$ & 9.5824 & 0.6267 & 92.2360 & $7.99\times 10^{9}$ \\
-$32\times 32$ & 9.4385 & 0.3685 & 274.1315 & $2.03\times 10^{9}$ \\
-$64\times 64$ & \mred{9.3}886 & 0.0416 & 675.4456 & $5.12\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{9.3653}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
+\end{tabular}}
+\end{center}
 
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{10.}4439 & 1.7325 & 103.5392 & $3.93\times 10^{10}$ \\
-$16\times 16$ & \mred{10.}2971 & 1.6703 & 104.3612 & $1.18\times 10^{10}$ \\
-$32\times 32$ & \mred{10.}2121 & 0.6326 & 289.3065 & $3.07\times 10^{9}$ \\
-$64\times 64$ & \mred{10.19}08 & 0.1713 & 703.6295 & $7.78\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{10.1912}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{11.2}618 & 2.8569 & 247.8604 & $4.75\times 10^{10}$ \\
-$16\times 16$ & \mred{11.}3008 & 2.1171 & 164.1851 & $1.27\times 10^{10}$ \\
-$32\times 32$ & \mred{11.2}525 & 1.4651 & 341.2645 & $3.33\times 10^{9}$ \\
-$64\times 64$ & \mred{11.2}329 & 0.5256 & 826.8661 & $8.52\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{11.2238}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 15.0835 & 4.2364 & 531.8849 & $5.22\times 10^{10}$ \\
-$16\times 16$ & \mred{14.}6856 & 2.6809 & 244.1080 & $1.40\times 10^{10}$ \\
-$32\times 32$ & \mred{14.}4152 & 1.6570 & 365.2963 & $3.83\times 10^{9}$ \\
-$64\times 64$ & \mred{14.}3233 & 0.6376 & 865.3277 & $9.99\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{14.2820}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -793,125 +385,23 @@ $64\times 64$ & \mred{14.}3233 & 0.6376 & 865.3277 & $9.99\times 10^{8}$ \\
 \FloatBarrier
 \subsubsection{一边自由三边简支方板（FSSS）}
 \label{sec:buck_fsss}
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图}\par\vspace{4pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
 \toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
 \midrule
-$8\times 8$ & \mred{1.4}241 & 0.1124 & 9.4059 & $5.70\times 10^{9}$ \\
-$16\times 16$ & \mred{1.40}89 & 0.0176 & 11.0796 & $1.63\times 10^{9}$ \\
-$32\times 32$ & \mred{1.40}39 & $2.81\times 10^{-3}$ & 11.5274 & $4.39\times 10^{8}$ \\
-$64\times 64$ & \mred{1.40}24 & $7.59\times 10^{-4}$ & 11.6949 & $1.14\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{1.4016}} \\
+Mode 1 & \textbf{1.4016} & \mred{1.40}24 & $7.59\times 10^{-4}$ & 11.6949 & $1.14\times 10^{8}$ \\
+Mode 2 & \textbf{4.3558} & \mred{4.35}38 & $5.39\times 10^{-3}$ & 11.9961 & $2.61\times 10^{8}$ \\
+Mode 3 & \textbf{7.9091} & \mred{7.9}132 & 0.0355 & 46.9797 & $4.85\times 10^{8}$ \\
+Mode 4 & \textbf{8.9538} & \mred{8.95}10 & 0.1507 & 48.0782 & $6.84\times 10^{8}$ \\
+Mode 5 & \textbf{9.2999} & 9.3225 & 0.4748 & 104.2684 & $7.54\times 10^{8}$ \\
+Mode 6 & \textbf{13.5320} & \mred{13.5}678 & 0.6285 & 106.5431 & $8.47\times 10^{8}$ \\
 \bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 4.4308 & 0.5341 & 10.8052 & $1.44\times 10^{10}$ \\
-$16\times 16$ & \mred{4.3}790 & 0.3328 & 11.9583 & $4.02\times 10^{9}$ \\
-$32\times 32$ & \mred{4.35}79 & 0.0448 & 12.0207 & $1.04\times 10^{9}$ \\
-$64\times 64$ & \mred{4.35}38 & $5.39\times 10^{-3}$ & 11.9961 & $2.61\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{4.3558}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & \mred{7.9}691 & 1.4070 & 19.8127 & $2.38\times 10^{10}$ \\
-$16\times 16$ & \mred{7.9}458 & 0.5933 & 35.7551 & $7.09\times 10^{9}$ \\
-$32\times 32$ & \mred{7.9}217 & 0.3305 & 45.3229 & $1.90\times 10^{9}$ \\
-$64\times 64$ & \mred{7.9}132 & 0.0355 & 46.9797 & $4.85\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{7.9091}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
+\end{tabular}}
+\end{center}
 
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 9.1321 & 1.4694 & 31.9621 & $2.97\times 10^{10}$ \\
-$16\times 16$ & 9.0200 & 1.4167 & 43.9354 & $9.27\times 10^{9}$ \\
-$32\times 32$ & \mred{8.9}636 & 0.6144 & 47.3406 & $2.57\times 10^{9}$ \\
-$64\times 64$ & \mred{8.95}10 & 0.1507 & 48.0782 & $6.84\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{8.9538}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 9.6985 & 2.6195 & 46.3849 & $3.70\times 10^{10}$ \\
-$16\times 16$ & 9.5144 & 1.9836 & 62.7418 & $1.03\times 10^{10}$ \\
-$32\times 32$ & 9.3710 & 1.3635 & 87.2048 & $2.92\times 10^{9}$ \\
-$64\times 64$ & 9.3225 & 0.4748 & 104.2684 & $7.54\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{9.2999}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 14.1860 & 4.0835 & 60.1001 & $4.45\times 10^{10}$ \\
-$16\times 16$ & \mred{13.}8835 & 2.5734 & 81.4090 & $1.18\times 10^{10}$ \\
-$32\times 32$ & \mred{13.}6474 & 1.4055 & 97.7349 & $3.24\times 10^{9}$ \\
-$64\times 64$ & \mred{13.5}678 & 0.6285 & 106.5431 & $8.47\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{13.5320}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -943,7 +433,7 @@ $64\times 64$ & \mred{13.5}678 & 0.6285 & 106.5431 & $8.47\times 10^{8}$ \\
 \subsubsection{四边固支斜板（CCCC，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15}
 
-本节进一步考察斜角 $\beta=15^\circ$ 之四边全固支（CCCC：$w=\varphi_x=\varphi_y=0$）各向同性菱形斜板在 $x$ 向均匀单轴预压荷载（单位压应力幅值 $\sigma_{11}=1,\ \sigma_{22}=\sigma_{12}=0$，对应式~\eqref{eq:buck-global-eigen} 中 $\bar{\sigma}_{11}=-1$）作用下的线性分岔屈曲问题。几何、材料与网格参数与 $\beta=30^\circ$ 算例保持一致（$a=b=1$、$E=1$、$\nu=0.3$、$\kappa_s=5/6$、$\alpha^w=\alpha^\varphi=0$，单向 Left 网格 $n=8,16,32,64$，如图~\ref{fig:skew_b15_CCCC_buck_model} 所示）。无量纲临界屈曲系数定义为 $k_j = N_{\mathrm{cr},j} a^2 / (\pi^2 D_b)$，前 6 阶薄板极限基准解由 $N=16$ 阶 Pb-2 Rayleigh--Ritz 法给出（首阶 $k_1 = 10.8347$，第 10 阶 $k_{10} = 51.7523$）。本节聚焦呈现极薄板极限 $h/a=10^{-6}$ 之收敛数据与屈曲模态云图，并由图~\ref{fig:skew_b15_CCCC_buck_cross_h} 展示跨厚度（$h/a=10^{-3}\to 10^{-6}$）之误差演变趋势。
+本节进一步考察斜角 $\beta=15^\circ$ 之四边全固支（CCCC：$w=\varphi_x=\varphi_y=0$）各向同性菱形斜板在 $x$ 向均匀单轴预压荷载（单位压应力幅值 $\sigma_{11}=1,\ \sigma_{22}=\sigma_{12}=0$，对应式~\eqref{eq:buck-global-eigen} 中 $\bar{\sigma}_{11}=-1$）作用下的线性分岔屈曲问题。几何、材料与网格参数与 $\beta=30^\circ$ 算例保持一致（$a=b=1$、$E=1$、$\nu=0.3$、$\kappa_s=5/6$、$\alpha^w=\alpha^\varphi=0$，单向 Left 网格 $n=8,16,32,64$，如图~\ref{fig:skew_b15_CCCC_buck_model} 所示）。无量纲临界屈曲系数定义为 $k_j = N_{\mathrm{cr},j} a^2 / (\pi^2 D_b)$，前 6 阶薄板极限基准解由 $N=16$ 阶 Pb-2 Rayleigh--Ritz 法给出（首阶 $k_1 = 10.8347$，第 10 阶 $k_{10} = 51.7523$）。本节聚焦呈现极薄板极限 $h/a=10^{-6}$ 之收敛数据与屈曲模态云图，并由图~\ref{fig:ch4_sk_CCCC_b15_conv2x3} 展示跨厚度（$h/a=10^{-3}\to 10^{-6}$）之误差演变趋势。
 
 \begin{figure}[htbp]
   \centering
@@ -953,135 +443,24 @@ $64\times 64$ & \mred{13.5}678 & 0.6285 & 106.5431 & $8.47\times 10^{8}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{10.8347} & \mred{10.8}578 & 0.3186 & $1.77\times 10^{5}$ & $6.63\times 10^{8}$ \\
+Mode 2 & \textbf{12.4007} & \mred{12.40}80 & 0.3198 & $2.32\times 10^{5}$ & $7.40\times 10^{8}$ \\
+Mode 3 & \textbf{20.6076} & \mred{20.6}470 & 0.8592 & $5.17\times 10^{5}$ & $1.21\times 10^{9}$ \\
+Mode 4 & \textbf{25.9411} & 26.0174 & 3.3064 & $7.55\times 10^{5}$ & $1.46\times 10^{9}$ \\
+Mode 5 & \textbf{27.0335} & \mred{27.0}929 & 4.7815 & $8.02\times 10^{5}$ & $1.71\times 10^{9}$ \\
+Mode 6 & \textbf{30.4202} & 30.5450 & 4.7849 & $8.41\times 10^{5}$ & $1.86\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_CCCC/conv_h1e-6_m1to6.jpg}
-  \caption{四边固支斜板（$\beta=15^\circ$，单向 Left 网格，$n=8\text{--}64$）单向受压屈曲（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b15_CCCC_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 11.3818 & 0.0071 & $9.94\times 10^{8}$ & $4.40\times 10^{10}$ \\
-$16\times16$ & 11.0427 & 0.0406 & $4.96\times 10^{7}$ & $1.07\times 10^{10}$ \\
-$32\times32$ & 10.9028 & 0.1275 & $2.90\times 10^{6}$ & $2.66\times 10^{9}$ \\
-$64\times64$ & \mred{10.8}578 & 0.3186 & $1.77\times 10^{5}$ & $6.63\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{10.8347}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 12.5989 & 0.0100 & $1.54\times 10^{9}$ & $5.10\times 10^{10}$ \\
-$16\times16$ & 12.5937 & 0.0438 & $6.77\times 10^{7}$ & $1.21\times 10^{10}$ \\
-$32\times32$ & \mred{12.4}481 & 0.1295 & $3.83\times 10^{6}$ & $2.97\times 10^{9}$ \\
-$64\times64$ & \mred{12.40}80 & 0.3198 & $2.32\times 10^{5}$ & $7.40\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{12.4007}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 19.1068 & 1.0915 & $4.46\times 10^{9}$ & $8.86\times 10^{10}$ \\
-$16\times16$ & 21.0951 & 0.9502 & $1.63\times 10^{8}$ & $2.00\times 10^{10}$ \\
-$32\times32$ & 20.7601 & 0.8868 & $8.68\times 10^{6}$ & $4.86\times 10^{9}$ \\
-$64\times64$ & \mred{20.6}470 & 0.8592 & $5.17\times 10^{5}$ & $1.21\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{20.6076}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 23.3673 & 1.7152 & $5.72\times 10^{9}$ & $1.08\times 10^{11}$ \\
-$16\times16$ & 26.7911 & 3.2162 & $2.41\times 10^{8}$ & $2.43\times 10^{10}$ \\
-$32\times32$ & 26.2143 & 3.4314 & $1.28\times 10^{7}$ & $5.88\times 10^{9}$ \\
-$64\times64$ & 26.0174 & 3.3064 & $7.55\times 10^{5}$ & $1.46\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{25.9411}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 28.1598 & 2.4558 & $6.63\times 10^{9}$ & $1.20\times 10^{11}$ \\
-$16\times16$ & 27.9435 & 3.4741 & $2.44\times 10^{8}$ & $2.80\times 10^{10}$ \\
-$32\times32$ & 27.2833 & 4.2751 & $1.33\times 10^{7}$ & $6.87\times 10^{9}$ \\
-$64\times64$ & \mred{27.0}929 & 4.7815 & $8.02\times 10^{5}$ & $1.71\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{27.0335}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 28.8886 & 3.9070 & $1.02\times 10^{10}$ & $1.39\times 10^{11}$ \\
-$16\times16$ & 31.7596 & 3.7119 & $2.70\times 10^{8}$ & $3.10\times 10^{10}$ \\
-$32\times32$ & 30.8612 & 4.2849 & $1.40\times 10^{7}$ & $7.50\times 10^{9}$ \\
-$64\times64$ & 30.5450 & 4.7849 & $8.41\times 10^{5}$ & $1.86\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{30.4202}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -1117,7 +496,7 @@ $64\times64$ & 30.5450 & 4.7849 & $8.41\times 10^{5}$ & $1.86\times 10^{9}$ \\
 
 \vspace{6pt}\noindent{\sffamily\bfseries 计算模型与不同厚跨比下的收敛特性对比}\par\vspace{4pt}
 
-图~\ref{fig:skew_b30_CCCC_buck_model} 给出了四边固支菱形斜板单向受压屈曲计算模型及单向 Left 网格离散示意；图~\ref{fig:skew_b30_CCCC_buck_cross_h} 给出了 $n=64$ 时四种方法第 1 阶与第 10 阶无量纲屈曲系数相对误差随厚跨比由 $h/a=10^{-3}$ 减薄至 $10^{-6}$ 之演变曲线。由于屈曲临界载荷系数 $k_j \propto \lambda_j$（不像自由振动频率取平方根），剪切自锁在单向网格屈曲问题中呈现更剧烈的 $\mathcal{O}(1/h^2)$ 发散；与此同时，几何刚度矩阵放大了等阶混合法之 LBB 不稳定性，使得 $\mathrm{RK3}(1{:}1{:}1)$ 在全部四级网格与全部厚度下均被低能伪模态彻底淹没。
+图~\ref{fig:skew_b30_CCCC_buck_model} 给出了四边固支菱形斜板单向受压屈曲计算模型及单向 Left 网格离散示意；图~\ref{fig:ch4_sk_CCCC_b30_conv2x3} 给出了 $n=64$ 时四种方法第 1 阶与第 10 阶无量纲屈曲系数相对误差随厚跨比由 $h/a=10^{-3}$ 减薄至 $10^{-6}$ 之演变曲线。由于屈曲临界载荷系数 $k_j \propto \lambda_j$（不像自由振动频率取平方根），剪切自锁在单向网格屈曲问题中呈现更剧烈的 $\mathcal{O}(1/h^2)$ 发散；与此同时，几何刚度矩阵放大了等阶混合法之 LBB 不稳定性，使得 $\mathrm{RK3}(1{:}1{:}1)$ 在全部四级网格与全部厚度下均被低能伪模态彻底淹没。
 
 \begin{figure}[htbp]
   \centering
@@ -1127,135 +506,24 @@ $64\times64$ & 30.5450 & 4.7849 & $8.41\times 10^{5}$ & $1.86\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{13.5380} & \mred{13.5}614 & 1.2870 & $2.20\times 10^{5}$ & $7.24\times 10^{8}$ \\
+Mode 2 & \textbf{15.2062} & \mred{15.2}255 & 1.2918 & $2.88\times 10^{5}$ & $8.13\times 10^{8}$ \\
+Mode 3 & \textbf{24.8472} & 24.9061 & 1.3433 & $6.42\times 10^{5}$ & $1.33\times 10^{9}$ \\
+Mode 4 & \textbf{28.8080} & \mred{28.8}904 & 5.0977 & $9.37\times 10^{5}$ & $1.54\times 10^{9}$ \\
+Mode 5 & \textbf{34.2100} & 34.3137 & 9.1895 & $9.97\times 10^{5}$ & $1.83\times 10^{9}$ \\
+Mode 6 & \textbf{38.5785} & 38.7287 & 9.2061 & $1.04\times 10^{6}$ & $2.07\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_CCCC/conv_h1e-6_m1to6.jpg}
-  \caption{四边固支斜板（$\beta=30^\circ$，单向 Left 网格，$n=8\text{--}64$）单向受压屈曲（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b30_CCCC_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize Mode 1}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 14.2327 & 0.0638 & $1.22\times 10^{9}$ & $4.83\times 10^{10}$ \\
-$16\times 16$ & 13.7927 & 0.2276 & $6.14\times 10^{7}$ & $1.17\times 10^{10}$ \\
-$32\times 32$ & 13.6152 & 0.5857 & $3.60\times 10^{6}$ & $2.90\times 10^{9}$ \\
-$64\times 64$ & \mred{13.5}614 & 1.2870 & $2.20\times 10^{5}$ & $7.24\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Ritz\_Ref} & \multicolumn{4}{c}{\textbf{13.5380}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize Mode 2}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 15.8232 & 0.0645 & $1.87\times 10^{9}$ & $5.63\times 10^{10}$ \\
-$16\times 16$ & 15.5137 & 0.2411 & $8.35\times 10^{7}$ & $1.33\times 10^{10}$ \\
-$32\times 32$ & \mred{15.2}892 & 0.5885 & $4.74\times 10^{6}$ & $3.27\times 10^{9}$ \\
-$64\times 64$ & \mred{15.2}255 & 1.2918 & $2.88\times 10^{5}$ & $8.13\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Ritz\_Ref} & \multicolumn{4}{c}{\textbf{15.2062}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize Mode 3}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 25.1721 & 1.3726 & $5.38\times 10^{9}$ & $9.67\times 10^{10}$ \\
-$16\times 16$ & 25.5905 & 1.3584 & $2.00\times 10^{8}$ & $2.20\times 10^{10}$ \\
-$32\times 32$ & 25.0667 & 1.3462 & $1.07\times 10^{7}$ & $5.36\times 10^{9}$ \\
-$64\times 64$ & 24.9061 & 1.3433 & $6.42\times 10^{5}$ & $1.33\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Ritz\_Ref} & \multicolumn{4}{c}{\textbf{24.8472}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize Mode 4}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 29.0652 & 4.2834 & $7.23\times 10^{9}$ & $1.13\times 10^{11}$ \\
-$16\times 16$ & 29.8790 & 5.0259 & $3.00\times 10^{8}$ & $2.56\times 10^{10}$ \\
-$32\times 32$ & 29.1209 & 5.0801 & $1.58\times 10^{7}$ & $6.22\times 10^{9}$ \\
-$64\times 64$ & \mred{28.8}904 & 5.0977 & $9.37\times 10^{5}$ & $1.54\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Ritz\_Ref} & \multicolumn{4}{c}{\textbf{28.8080}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize Mode 5}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 33.7642 & 4.4459 & $8.24\times 10^{9}$ & $1.32\times 10^{11}$ \\
-$16\times 16$ & 35.5490 & 6.6382 & $3.04\times 10^{8}$ & $3.02\times 10^{10}$ \\
-$32\times 32$ & 34.6032 & 7.9357 & $1.66\times 10^{7}$ & $7.37\times 10^{9}$ \\
-$64\times 64$ & 34.3137 & 9.1895 & $9.97\times 10^{5}$ & $1.83\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Ritz\_Ref} & \multicolumn{4}{c}{\textbf{34.2100}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize Mode 6}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 38.2236 & 5.5848 & $1.20\times 10^{10}$ & $1.56\times 10^{11}$ \\
-$16\times 16$ & 40.3577 & 7.1229 & $3.30\times 10^{8}$ & $3.46\times 10^{10}$ \\
-$32\times 32$ & 39.1279 & 7.9514 & $1.74\times 10^{7}$ & $8.34\times 10^{9}$ \\
-$64\times 64$ & 38.7287 & 9.2061 & $1.04\times 10^{6}$ & $2.07\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Ritz\_Ref} & \multicolumn{4}{c}{\textbf{38.5785}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -1287,7 +555,7 @@ $64\times 64$ & 38.7287 & 9.2061 & $1.04\times 10^{6}$ & $2.07\times 10^{9}$ \\
 \subsubsection{四边固支斜板（CCCC，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60}
 
-本节进一步考察斜角 $\beta=60^\circ$ 之四边全固支（CCCC：$w=\varphi_x=\varphi_y=0$）各向同性菱形斜板在 $x$ 向均匀单轴预压荷载（单位压应力幅值 $\sigma_{11}=1,\ \sigma_{22}=\sigma_{12}=0$，对应式~\eqref{eq:buck-global-eigen} 中 $\bar{\sigma}_{11}=-1$）作用下的线性分岔屈曲问题。几何、材料与网格参数与 $\beta=30^\circ$ 算例保持一致（$a=b=1$、$E=1$、$\nu=0.3$、$\kappa_s=5/6$、$\alpha^w=\alpha^\varphi=0$，单向 Left 网格 $n=8,16,32,64$，如图~\ref{fig:skew_b60_CCCC_buck_model} 所示）。无量纲临界屈曲系数定义为 $k_j = N_{\mathrm{cr},j} a^2 / (\pi^2 D_b)$，前 6 阶薄板极限基准解由 $N=16$ 阶 Pb-2 Rayleigh--Ritz 法给出（首阶 $k_1 = 38.5615$，第 10 阶 $k_{10} = 109.1699$）。本节聚焦呈现极薄板极限 $h/a=10^{-6}$ 之收敛数据与屈曲模态云图，并由图~\ref{fig:skew_b60_CCCC_buck_cross_h} 展示跨厚度（$h/a=10^{-3}\to 10^{-6}$）之误差演变趋势。
+本节进一步考察斜角 $\beta=60^\circ$ 之四边全固支（CCCC：$w=\varphi_x=\varphi_y=0$）各向同性菱形斜板在 $x$ 向均匀单轴预压荷载（单位压应力幅值 $\sigma_{11}=1,\ \sigma_{22}=\sigma_{12}=0$，对应式~\eqref{eq:buck-global-eigen} 中 $\bar{\sigma}_{11}=-1$）作用下的线性分岔屈曲问题。几何、材料与网格参数与 $\beta=30^\circ$ 算例保持一致（$a=b=1$、$E=1$、$\nu=0.3$、$\kappa_s=5/6$、$\alpha^w=\alpha^\varphi=0$，单向 Left 网格 $n=8,16,32,64$，如图~\ref{fig:skew_b60_CCCC_buck_model} 所示）。无量纲临界屈曲系数定义为 $k_j = N_{\mathrm{cr},j} a^2 / (\pi^2 D_b)$，前 6 阶薄板极限基准解由 $N=16$ 阶 Pb-2 Rayleigh--Ritz 法给出（首阶 $k_1 = 38.5615$，第 10 阶 $k_{10} = 109.1699$）。本节聚焦呈现极薄板极限 $h/a=10^{-6}$ 之收敛数据与屈曲模态云图，并由图~\ref{fig:ch4_sk_CCCC_b60_conv2x3} 展示跨厚度（$h/a=10^{-3}\to 10^{-6}$）之误差演变趋势。
 
 \begin{figure}[htbp]
   \centering
@@ -1297,135 +565,24 @@ $64\times 64$ & 38.7287 & 9.2061 & $1.04\times 10^{6}$ & $2.07\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{38.5615} & \mred{38.5}898 & 7.7106 & $6.57\times 10^{5}$ & $1.49\times 10^{9}$ \\
+Mode 2 & \textbf{40.8504} & \mred{40.8}327 & 8.6158 & $8.55\times 10^{5}$ & $1.69\times 10^{9}$ \\
+Mode 3 & \textbf{60.7986} & 60.4895 & 11.4735 & $1.90\times 10^{6}$ & $2.52\times 10^{9}$ \\
+Mode 4 & \textbf{62.6293} & 63.2316 & 11.8775 & $2.78\times 10^{6}$ & $2.70\times 10^{9}$ \\
+Mode 5 & \textbf{81.4055} & 82.0828 & 17.6731 & $2.97\times 10^{6}$ & $3.49\times 10^{9}$ \\
+Mode 6 & \textbf{84.0631} & 83.8603 & 21.2620 & $3.11\times 10^{6}$ & $3.79\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_CCCC/conv_h1e-6_m1to6.jpg}
-  \caption{四边固支斜板（$\beta=60^\circ$，单向 Left 网格，$n=8\text{--}64$）单向受压屈曲（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b60_CCCC_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 28.7176 & 0.6097 & $3.19\times 10^{9}$ & $1.01\times 10^{11}$ \\
-$16\times16$ & 38.3136 & 2.0226 & $1.76\times 10^{8}$ & $2.42\times 10^{10}$ \\
-$32\times32$ & 38.6290 & 5.1552 & $1.06\times 10^{7}$ & $6.00\times 10^{9}$ \\
-$64\times64$ & \mred{38.5}898 & 7.7106 & $6.57\times 10^{5}$ & $1.49\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{38.5615}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 36.5096 & 0.6685 & $4.70\times 10^{9}$ & $1.18\times 10^{11}$ \\
-$16\times16$ & 40.5948 & 2.1722 & $2.36\times 10^{8}$ & $2.76\times 10^{10}$ \\
-$32\times32$ & \mred{40.8}485 & 5.2716 & $1.39\times 10^{7}$ & $6.78\times 10^{9}$ \\
-$64\times64$ & \mred{40.8}327 & 8.6158 & $8.55\times 10^{5}$ & $1.69\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{40.8504}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 45.7980 & 3.7489 & $1.20\times 10^{10}$ & $1.80\times 10^{11}$ \\
-$16\times16$ & 58.1930 & 5.5798 & $5.40\times 10^{8}$ & $4.16\times 10^{10}$ \\
-$32\times32$ & 60.1440 & 7.4186 & $3.11\times 10^{7}$ & $1.01\times 10^{10}$ \\
-$64\times64$ & 60.4895 & 11.4735 & $1.90\times 10^{6}$ & $2.52\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{60.7986}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 68.7989 & 4.8659 & $1.85\times 10^{10}$ & $1.98\times 10^{11}$ \\
-$16\times16$ & 63.5199 & 7.5520 & $8.24\times 10^{8}$ & $4.49\times 10^{10}$ \\
-$32\times32$ & 63.8813 & 8.0881 & $4.58\times 10^{7}$ & $1.09\times 10^{10}$ \\
-$64\times64$ & 63.2316 & 11.8775 & $2.78\times 10^{6}$ & $2.70\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{62.6293}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 69.2570 & 4.8993 & $2.02\times 10^{10}$ & $2.65\times 10^{11}$ \\
-$16\times16$ & 75.4582 & 7.5847 & $8.65\times 10^{8}$ & $5.88\times 10^{10}$ \\
-$32\times32$ & 82.7619 & 12.5957 & $4.89\times 10^{7}$ & $1.41\times 10^{10}$ \\
-$64\times64$ & 82.0828 & 17.6731 & $2.97\times 10^{6}$ & $3.49\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{81.4055}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 86.3800 & 6.2924 & $2.35\times 10^{10}$ & $2.94\times 10^{11}$ \\
-$16\times16$ & 79.6799 & 8.9834 & $8.93\times 10^{8}$ & $6.45\times 10^{10}$ \\
-$32\times32$ & 83.6422 & 12.6079 & $5.10\times 10^{7}$ & $1.54\times 10^{10}$ \\
-$64\times64$ & 83.8603 & 21.2620 & $3.11\times 10^{6}$ & $3.79\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{84.0631}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -1457,7 +614,7 @@ $64\times64$ & 83.8603 & 21.2620 & $3.11\times 10^{6}$ & $3.79\times 10^{9}$ \\
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_SSSS}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_SSSS_buck_model} 与图~\ref{fig:skew_b15_SSSS_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_SSSS_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -1467,135 +624,24 @@ $64\times64$ & 83.8603 & 21.2620 & $3.11\times 10^{6}$ & $3.79\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{4.3925} & \mred{4.39}13 & 0.2682 & 9.5838 & $3.01\times 10^{8}$ \\
+Mode 2 & \textbf{6.7182} & \mred{6.71}43 & 0.2688 & 9.6592 & $4.17\times 10^{8}$ \\
+Mode 3 & \textbf{11.5239} & \mred{11.5}370 & 0.8038 & 38.5597 & $6.67\times 10^{8}$ \\
+Mode 4 & \textbf{17.2681} & \mred{17.2}969 & 3.0952 & 38.8221 & $9.57\times 10^{8}$ \\
+Mode 5 & \textbf{17.8888} & \mred{17.8}901 & 4.3909 & 87.4361 & $1.21\times 10^{9}$ \\
+Mode 6 & \textbf{21.9862} & 22.0347 & 4.6775 & 88.0566 & $1.29\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_SSSS/conv_h1e-6_m1to6.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b15_SSSS_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{4.3}750 & 0.0056 & 10.5268 & $1.92\times 10^{10}$ \\
-$16\times16$ & \mred{4.3}881 & 0.0334 & 9.8545 & $4.80\times 10^{9}$ \\
-$32\times32$ & \mred{4.39}01 & 0.1064 & 9.6897 & $1.20\times 10^{9}$ \\
-$64\times64$ & \mred{4.39}13 & 0.2682 & 9.5838 & $3.01\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{4.3925}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{6.7}577 & 0.0070 & 10.7285 & $2.79\times 10^{10}$ \\
-$16\times16$ & \mred{6.7}326 & 0.0349 & 9.8971 & $6.74\times 10^{9}$ \\
-$32\times32$ & \mred{6.71}63 & 0.1072 & 9.7053 & $1.67\times 10^{9}$ \\
-$64\times64$ & \mred{6.71}43 & 0.2688 & 9.6592 & $4.17\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{6.7182}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 11.7893 & 0.7341 & 60.5128 & $4.68\times 10^{10}$ \\
-$16\times16$ & 11.6769 & 0.7591 & 42.7095 & $1.09\times 10^{10}$ \\
-$32\times32$ & \mred{11.5}715 & 0.7842 & 39.5248 & $2.68\times 10^{9}$ \\
-$64\times64$ & \mred{11.5}370 & 0.8038 & 38.5597 & $6.67\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{11.5239}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 17.6564 & 1.2139 & 62.5241 & $6.96\times 10^{10}$ \\
-$16\times16$ & 17.5623 & 2.2359 & 42.9159 & $1.58\times 10^{10}$ \\
-$32\times32$ & 17.3677 & 3.0279 & 39.5867 & $3.85\times 10^{9}$ \\
-$64\times64$ & \mred{17.2}969 & 3.0952 & 38.8221 & $9.57\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{17.2681}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 17.9583 & 1.8704 & 323.5141 & $8.11\times 10^{10}$ \\
-$16\times16$ & 18.0235 & 2.8632 & 111.0125 & $1.96\times 10^{10}$ \\
-$32\times32$ & 17.9197 & 3.9102 & 91.9111 & $4.85\times 10^{9}$ \\
-$64\times64$ & \mred{17.8}901 & 4.3909 & 87.4361 & $1.21\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{17.8888}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 22.6927 & 3.0859 & 364.3767 & $9.78\times 10^{10}$ \\
-$16\times16$ & 22.5643 & 3.2815 & 111.6732 & $2.16\times 10^{10}$ \\
-$32\times32$ & 22.1654 & 4.1872 & 92.0656 & $5.22\times 10^{9}$ \\
-$64\times64$ & 22.0347 & 4.6775 & 88.0566 & $1.29\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{21.9862}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -1627,7 +673,7 @@ $64\times64$ & 22.0347 & 4.6775 & 88.0566 & $1.29\times 10^{9}$ \\
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_SSSS}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_SSSS_buck_model} 与图~\ref{fig:skew_b30_SSSS_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_SSSS_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -1637,135 +683,24 @@ $64\times64$ & 22.0347 & 4.6775 & 88.0566 & $1.29\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{5.8679} & \mred{5.8}392 & 1.0379 & 10.5784 & $3.11\times 10^{8}$ \\
+Mode 2 & \textbf{8.4051} & 8.3971 & 1.0399 & 10.6830 & $4.48\times 10^{8}$ \\
+Mode 3 & \textbf{13.4565} & \mred{13.4}685 & 1.2308 & 42.5088 & $7.20\times 10^{8}$ \\
+Mode 4 & \textbf{18.6878} & 18.7150 & 4.6598 & 42.9371 & $1.00\times 10^{9}$ \\
+Mode 5 & \textbf{23.9272} & \mred{23.9}155 & 5.8357 & 96.3709 & $1.28\times 10^{9}$ \\
+Mode 6 & \textbf{25.1819} & 25.2178 & 8.1874 & 97.3925 & $1.35\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_SSSS/conv_h1e-6_m1to6.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b30_SSSS_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 5.7191 & 0.0446 & 11.2514 & $1.97\times 10^{10}$ \\
-$16\times16$ & 5.7895 & 0.1787 & 10.8152 & $4.94\times 10^{9}$ \\
-$32\times32$ & \mred{5.8}211 & 0.4661 & 10.6963 & $1.24\times 10^{9}$ \\
-$64\times64$ & \mred{5.8}392 & 1.0379 & 10.5784 & $3.11\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{5.8679}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 8.5267 & 0.0470 & 11.8676 & $3.00\times 10^{10}$ \\
-$16\times16$ & \mred{8.4}350 & 0.1857 & 10.9471 & $7.25\times 10^{9}$ \\
-$32\times32$ & \mred{8.40}19 & 0.4678 & 10.7347 & $1.80\times 10^{9}$ \\
-$64\times64$ & 8.3971 & 1.0399 & 10.6830 & $4.48\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{8.4051}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 13.9365 & 0.9319 & 63.2298 & $5.05\times 10^{10}$ \\
-$16\times16$ & 13.6477 & 1.0576 & 46.8268 & $1.18\times 10^{10}$ \\
-$32\times32$ & 13.5081 & 1.1590 & 43.6208 & $2.89\times 10^{9}$ \\
-$64\times64$ & \mred{13.4}685 & 1.2308 & 42.5088 & $7.20\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{13.4565}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 19.6115 & 2.8463 & 69.1684 & $7.22\times 10^{10}$ \\
-$16\times16$ & 19.0820 & 3.9032 & 47.4697 & $1.65\times 10^{10}$ \\
-$32\times32$ & 18.7972 & 4.3515 & 43.7870 & $4.02\times 10^{9}$ \\
-$64\times64$ & 18.7150 & 4.6598 & 42.9371 & $1.00\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{18.6878}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 24.2172 & 3.3103 & 304.2096 & $8.66\times 10^{10}$ \\
-$16\times16$ & 24.2508 & 4.3896 & 121.4640 & $2.07\times 10^{10}$ \\
-$32\times32$ & \mred{23.9}851 & 5.8153 & 101.4247 & $5.12\times 10^{9}$ \\
-$64\times64$ & \mred{23.9}155 & 5.8357 & 96.3709 & $1.28\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{23.9272}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 26.3866 & 4.9407 & 403.1419 & $1.01\times 10^{11}$ \\
-$16\times16$ & 25.7655 & 5.7900 & 123.5245 & $2.24\times 10^{10}$ \\
-$32\times32$ & 25.3447 & 6.3082 & 101.8352 & $5.43\times 10^{9}$ \\
-$64\times64$ & 25.2178 & 8.1874 & 97.3925 & $1.35\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{25.1819}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -1797,7 +732,7 @@ $64\times64$ & 25.2178 & 8.1874 & 97.3925 & $1.35\times 10^{9}$ \\
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_SSSS}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_SSSS_buck_model} 与图~\ref{fig:skew_b60_SSSS_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_SSSS_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -1807,135 +742,24 @@ $64\times64$ & 25.2178 & 8.1874 & 97.3925 & $1.35\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{22.3056} & 20.4231 & 6.8958 & 64.6787 & $5.63\times 10^{8}$ \\
+Mode 2 & \textbf{24.1644} & 24.0825 & 7.1782 & 66.1226 & $9.32\times 10^{8}$ \\
+Mode 3 & \textbf{36.5649} & \mred{36.5}125 & 7.9811 & 258.9520 & $1.39\times 10^{9}$ \\
+Mode 4 & \textbf{40.0706} & 39.9974 & 8.2379 & 266.3883 & $1.74\times 10^{9}$ \\
+Mode 5 & \textbf{51.3650} & 50.4182 & 15.9429 & 586.3704 & $2.15\times 10^{9}$ \\
+Mode 6 & \textbf{56.5653} & 56.7240 & 15.9584 & 604.7349 & $2.61\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_SSSS/conv_h1e-6_m1to6.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b60_SSSS_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 17.6588 & 0.3655 & 43.6580 & $3.48\times 10^{10}$ \\
-$16\times16$ & 19.8603 & 1.3457 & 56.3850 & $8.83\times 10^{9}$ \\
-$32\times32$ & 20.2317 & 3.5558 & 63.2798 & $2.23\times 10^{9}$ \\
-$64\times64$ & 20.4231 & 6.8958 & 64.6787 & $5.63\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{22.3056}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 22.6246 & 0.3950 & 73.7580 & $6.28\times 10^{10}$ \\
-$16\times16$ & 24.0341 & 1.4194 & 68.0392 & $1.51\times 10^{10}$ \\
-$32\times32$ & 24.0895 & 3.5972 & 66.7051 & $3.73\times 10^{9}$ \\
-$64\times64$ & 24.0825 & 7.1782 & 66.1226 & $9.32\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{24.1644}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 28.3754 & 2.3481 & 247.5244 & $9.64\times 10^{10}$ \\
-$16\times16$ & 36.6466 & 3.7367 & 242.9300 & $2.27\times 10^{10}$ \\
-$32\times32$ & 36.6407 & 5.4448 & 257.4648 & $5.58\times 10^{9}$ \\
-$64\times64$ & \mred{36.5}125 & 7.9811 & 258.9520 & $1.39\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{36.5649}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 37.0884 & 3.9156 & 429.8596 & $1.25\times 10^{11}$ \\
-$16\times16$ & 39.4765 & 5.8853 & 295.0399 & $2.86\times 10^{10}$ \\
-$32\times32$ & 39.9092 & 7.0049 & 272.1373 & $6.98\times 10^{9}$ \\
-$64\times64$ & 39.9974 & 8.2379 & 266.3883 & $1.74\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{40.0706}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 42.5369 & 4.0002 & 1093.8066 & $1.57\times 10^{11}$ \\
-$16\times16$ & 48.5235 & 5.9169 & 623.0874 & $3.56\times 10^{10}$ \\
-$32\times32$ & 49.9956 & 9.5674 & 597.4739 & $8.64\times 10^{9}$ \\
-$64\times64$ & 50.4182 & 15.9429 & 586.3704 & $2.15\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{51.3650}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 50.8026 & 5.1727 & 2505.1985 & $1.97\times 10^{11}$ \\
-$16\times16$ & 56.4388 & 6.8251 & 767.7390 & $4.38\times 10^{10}$ \\
-$32\times32$ & 56.9688 & 9.5764 & 632.9264 & $1.05\times 10^{10}$ \\
-$64\times64$ & 56.7240 & 15.9584 & 604.7349 & $2.61\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{56.5653}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -1967,7 +791,7 @@ $64\times64$ & 56.7240 & 15.9584 & 604.7349 & $2.61\times 10^{9}$ \\
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_CFFF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CFFF_buck_model} 与图~\ref{fig:skew_b15_CFFF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CFFF_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -1977,135 +801,24 @@ $64\times64$ & 56.7240 & 15.9584 & 604.7349 & $2.61\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{0.2512} & \mred{0.251}3 & \mred{0.2512} & \mred{0.2}894 & $1.37\times 10^{7}$ \\
+Mode 2 & \textbf{1.6805} & \mred{1.68}10 & \mred{1.680}6 & 2.5065 & $1.03\times 10^{8}$ \\
+Mode 3 & \textbf{2.5802} & \mred{2.58}29 & \mred{2.58}10 & 3.0177 & $2.18\times 10^{8}$ \\
+Mode 4 & \textbf{3.7195} & \mred{3.7}235 & \mred{3.7}211 & 7.1788 & $2.73\times 10^{8}$ \\
+Mode 5 & \textbf{6.6762} & \mred{6.6}822 & 5.3813 & 9.2073 & $4.00\times 10^{8}$ \\
+Mode 6 & \textbf{7.0236} & \mred{7.0}325 & 6.6818 & 14.1251 & $4.57\times 10^{8}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFFF/conv_h1e-6_m1to6.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=15^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b15_CFFF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{0.25}35 & \mred{0.25}20 & \mred{0.2}878 & $8.79\times 10^{8}$ \\
-$16\times16$ & \mred{0.251}9 & \mred{0.251}4 & \mred{0.2}870 & $2.19\times 10^{8}$ \\
-$32\times32$ & \mred{0.251}4 & \mred{0.251}3 & \mred{0.2}869 & $5.47\times 10^{7}$ \\
-$64\times64$ & \mred{0.251}3 & \mred{0.2512} & \mred{0.2}894 & $1.37\times 10^{7}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{0.2512}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{1.6}999 & \mred{1.6}921 & 2.5766 & $6.70\times 10^{9}$ \\
-$16\times16$ & \mred{1.68}65 & \mred{1.68}38 & 2.5257 & $1.66\times 10^{9}$ \\
-$32\times32$ & \mred{1.68}23 & \mred{1.68}13 & 2.5084 & $4.13\times 10^{8}$ \\
-$64\times64$ & \mred{1.68}10 & \mred{1.680}6 & 2.5065 & $1.03\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{1.6805}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 2.6527 & 2.6314 & 2.9652 & $1.43\times 10^{10}$ \\
-$16\times16$ & 2.6051 & \mred{2.5}956 & 2.9984 & $3.52\times 10^{9}$ \\
-$32\times32$ & \mred{2.58}83 & \mred{2.58}41 & 3.0117 & $8.75\times 10^{8}$ \\
-$64\times64$ & \mred{2.58}29 & \mred{2.58}10 & 3.0177 & $2.18\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{2.5802}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 3.8335 & \mred{3.7}851 & 8.2309 & $1.75\times 10^{10}$ \\
-$16\times16$ & \mred{3.7}581 & \mred{3.7}434 & 7.4490 & $4.37\times 10^{9}$ \\
-$32\times32$ & \mred{3.7}318 & \mred{3.7}261 & 7.2298 & $1.09\times 10^{9}$ \\
-$64\times64$ & \mred{3.7}235 & \mred{3.7}211 & 7.1788 & $2.73\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{3.7195}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 6.9224 & 4.0859 & 8.7267 & $2.69\times 10^{10}$ \\
-$16\times16$ & 6.7686 & 4.5320 & 9.0645 & $6.47\times 10^{9}$ \\
-$32\times32$ & 6.7011 & 4.8833 & 9.1548 & $1.60\times 10^{9}$ \\
-$64\times64$ & \mred{6.6}822 & 5.3813 & 9.2073 & $4.00\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{6.6762}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 7.3858 & 5.9725 & 16.1900 & $3.15\times 10^{10}$ \\
-$16\times16$ & 7.1431 & 6.5609 & 15.2316 & $7.45\times 10^{9}$ \\
-$32\times32$ & \mred{7.0}573 & 6.6986 & 14.3350 & $1.84\times 10^{9}$ \\
-$64\times64$ & \mred{7.0}325 & 6.6818 & 14.1251 & $4.57\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{7.0236}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -2137,7 +850,7 @@ $64\times64$ & \mred{7.0}325 & 6.6818 & 14.1251 & $4.57\times 10^{8}$ \\
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_CFFF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CFFF_buck_model} 与图~\ref{fig:skew_b30_CFFF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CFFF_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -2147,135 +860,24 @@ $64\times64$ & \mred{7.0}325 & 6.6818 & 14.1251 & $4.57\times 10^{8}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{0.2838} & \mred{0.2838} & \mred{0.283}7 & 0.3999 & $1.53\times 10^{7}$ \\
+Mode 2 & \textbf{1.6179} & \mred{1.61}85 & \mred{1.61}80 & 2.1258 & $1.03\times 10^{8}$ \\
+Mode 3 & \textbf{3.5930} & \mred{3.59}62 & \mred{3.59}40 & 4.4124 & $2.25\times 10^{8}$ \\
+Mode 4 & \textbf{3.7325} & \mred{3.73}66 & \mred{3.73}49 & 6.4768 & $2.82\times 10^{8}$ \\
+Mode 5 & \textbf{6.4651} & \mred{6.4}738 & \mred{6.4}701 & 11.2418 & $3.94\times 10^{8}$ \\
+Mode 6 & \textbf{8.4511} & \mred{8.4}632 & \mred{8.4}604 & 14.6185 & $5.12\times 10^{8}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFFF/conv_h1e-6_m1to6.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=30^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b30_CFFF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{0.28}79 & \mred{0.28}53 & 0.4094 & $9.82\times 10^{8}$ \\
-$16\times16$ & \mred{0.28}49 & \mred{0.28}41 & 0.4066 & $2.45\times 10^{8}$ \\
-$32\times32$ & \mred{0.28}40 & \mred{0.2838} & 0.4049 & $6.11\times 10^{7}$ \\
-$64\times64$ & \mred{0.2838} & \mred{0.283}7 & 0.3999 & $1.53\times 10^{7}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{0.2838}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{1.6}427 & \mred{1.6}295 & 2.0994 & $6.68\times 10^{9}$ \\
-$16\times16$ & \mred{1.6}248 & \mred{1.6}211 & 2.1211 & $1.66\times 10^{9}$ \\
-$32\times32$ & \mred{1.61}99 & \mred{1.61}87 & 2.1243 & $4.13\times 10^{8}$ \\
-$64\times64$ & \mred{1.61}85 & \mred{1.61}80 & 2.1258 & $1.03\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{1.6179}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 3.7107 & 3.6616 & 4.6025 & $1.47\times 10^{10}$ \\
-$16\times16$ & 3.6286 & 3.6143 & 4.4587 & $3.62\times 10^{9}$ \\
-$32\times32$ & 3.6037 & \mred{3.59}84 & 4.4227 & $9.00\times 10^{8}$ \\
-$64\times64$ & \mred{3.59}62 & \mred{3.59}40 & 4.4124 & $2.25\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{3.5930}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 3.8563 & 3.8097 & 6.3201 & $1.82\times 10^{10}$ \\
-$16\times16$ & \mred{3.7}730 & \mred{3.7}595 & 6.4416 & $4.52\times 10^{9}$ \\
-$32\times32$ & \mred{3.7}457 & \mred{3.7}410 & 6.4583 & $1.13\times 10^{9}$ \\
-$64\times64$ & \mred{3.73}66 & \mred{3.73}49 & 6.4768 & $2.82\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{3.7325}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 6.7997 & 6.5282 & 12.7907 & $2.63\times 10^{10}$ \\
-$16\times16$ & 6.5639 & 6.5329 & 11.6403 & $6.38\times 10^{9}$ \\
-$32\times32$ & \mred{6.4}945 & \mred{6.4}844 & 11.3193 & $1.58\times 10^{9}$ \\
-$64\times64$ & \mred{6.4}738 & \mred{6.4}701 & 11.2418 & $3.94\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{6.4651}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 9.0082 & 6.6944 & 14.0983 & $3.53\times 10^{10}$ \\
-$16\times16$ & 8.6211 & 7.4307 & 14.6981 & $8.34\times 10^{9}$ \\
-$32\times32$ & \mred{8.4}984 & 8.0797 & 14.6190 & $2.06\times 10^{9}$ \\
-$64\times64$ & \mred{8.4}632 & \mred{8.4}604 & 14.6185 & $5.12\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{8.4511}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -2307,7 +909,7 @@ $64\times64$ & \mred{8.4}632 & \mred{8.4}604 & 14.6185 & $5.12\times 10^{8}$ \\
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_CFFF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CFFF_buck_model} 与图~\ref{fig:skew_b60_CFFF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CFFF_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -2317,135 +919,24 @@ $64\times64$ & \mred{8.4}632 & \mred{8.4}604 & 14.6185 & $5.12\times 10^{8}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{0.4044} & \mred{0.4044} & \mred{0.404}1 & 0.6407 & $2.51\times 10^{7}$ \\
+Mode 2 & \textbf{2.0743} & \mred{2.07}50 & \mred{2.07}27 & 3.3009 & $1.31\times 10^{8}$ \\
+Mode 3 & \textbf{4.7798} & \mred{4.77}04 & \mred{4.77}16 & 7.5795 & $2.91\times 10^{8}$ \\
+Mode 4 & \textbf{8.0863} & \mred{8.0}691 & 7.2331 & 11.5967 & $4.78\times 10^{8}$ \\
+Mode 5 & \textbf{11.2495} & \mred{11.2}665 & 8.0653 & 17.4994 & $6.39\times 10^{8}$ \\
+Mode 6 & \textbf{12.6299} & \mred{12.6}519 & 11.2490 & 26.8860 & $7.67\times 10^{8}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFFF/conv_h1e-6_m1to6.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=60^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b60_CFFF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{0.4}167 & \mred{0.40}83 & 0.6364 & $1.60\times 10^{9}$ \\
-$16\times16$ & \mred{0.40}87 & \mred{0.40}64 & 0.6346 & $4.01\times 10^{8}$ \\
-$32\times32$ & \mred{0.40}56 & \mred{0.404}9 & 0.6449 & $1.00\times 10^{8}$ \\
-$64\times64$ & \mred{0.4044} & \mred{0.404}1 & 0.6407 & $2.51\times 10^{7}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{0.4044}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 2.1308 & \mred{2.07}81 & 3.3417 & $8.46\times 10^{9}$ \\
-$16\times16$ & \mred{2.0}989 & \mred{2.0}802 & 3.3019 & $2.11\times 10^{9}$ \\
-$32\times32$ & \mred{2.0}818 & \mred{2.07}55 & 3.2916 & $5.26\times 10^{8}$ \\
-$64\times64$ & \mred{2.07}50 & \mred{2.07}27 & 3.3009 & $1.31\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{2.0743}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{4.77}40 & \mred{4.7}004 & 7.9070 & $1.90\times 10^{10}$ \\
-$16\times16$ & \mred{4.7}834 & \mred{4.7}652 & 7.6594 & $4.68\times 10^{9}$ \\
-$32\times32$ & \mred{4.77}29 & \mred{4.77}11 & 7.5866 & $1.17\times 10^{9}$ \\
-$64\times64$ & \mred{4.77}04 & \mred{4.77}16 & 7.5795 & $2.91\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{4.7798}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 7.8955 & 6.1056 & 12.3060 & $3.16\times 10^{10}$ \\
-$16\times16$ & \mred{8.0}665 & 6.8644 & 11.7912 & $7.71\times 10^{9}$ \\
-$32\times32$ & \mred{8.0}693 & 7.1013 & 11.6242 & $1.91\times 10^{9}$ \\
-$64\times64$ & \mred{8.0}691 & 7.2331 & 11.5967 & $4.78\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{8.0863}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 11.5784 & 7.7371 & 20.6849 & $4.21\times 10^{10}$ \\
-$16\times16$ & 11.3799 & 8.0040 & 18.3116 & $1.03\times 10^{10}$ \\
-$32\times32$ & \mred{11.2}988 & 8.0532 & 17.6393 & $2.56\times 10^{9}$ \\
-$64\times64$ & \mred{11.2}665 & 8.0653 & 17.4994 & $6.39\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{11.2495}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 12.4685 & 11.0073 & 38.8678 & $5.14\times 10^{10}$ \\
-$16\times16$ & 12.7550 & 11.2531 & 29.3296 & $1.24\times 10^{10}$ \\
-$32\times32$ & \mred{12.6}987 & 11.2543 & 27.3460 & $3.08\times 10^{9}$ \\
-$64\times64$ & \mred{12.6}519 & 11.2490 & 26.8860 & $7.67\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{12.6299}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -2477,7 +968,7 @@ $64\times64$ & \mred{12.6}519 & 11.2490 & 26.8860 & $7.67\times 10^{8}$ \\
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_CFCF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CFCF_buck_model} 与图~\ref{fig:skew_b15_CFCF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CFCF_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -2487,135 +978,24 @@ $64\times64$ & \mred{12.6}519 & 11.2490 & 26.8860 & $7.67\times 10^{8}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{4.2808} & \mred{4.28}86 & 0.8013 & 4.6047 & $2.56\times 10^{8}$ \\
+Mode 2 & \textbf{5.6751} & \mred{5.6}859 & 3.1187 & 9.4334 & $3.54\times 10^{8}$ \\
+Mode 3 & \textbf{9.0493} & \mred{9.0}565 & 4.2838 & 18.4993 & $5.39\times 10^{8}$ \\
+Mode 4 & \textbf{9.4978} & 9.5076 & 5.6793 & 28.0620 & $5.86\times 10^{8}$ \\
+Mode 5 & \textbf{15.5507} & \mred{15.5}673 & 6.5423 & 41.9605 & $8.96\times 10^{8}$ \\
+Mode 6 & \textbf{16.1295} & \mred{16.1}607 & 8.5207 & 56.4548 & $9.88\times 10^{8}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFCF/conv_h1e-6_m1to6.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b15_CFCF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 4.4197 & 0.5376 & 5.1123 & $1.73\times 10^{10}$ \\
-$16\times16$ & 4.3448 & 0.6805 & 4.7158 & $4.15\times 10^{9}$ \\
-$32\times32$ & 4.3030 & 0.7606 & 4.6242 & $1.03\times 10^{9}$ \\
-$64\times64$ & \mred{4.28}86 & 0.8013 & 4.6047 & $2.56\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{4.2808}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 5.8600 & 2.5722 & 11.9585 & $2.36\times 10^{10}$ \\
-$16\times16$ & 5.7635 & 2.8679 & 9.9450 & $5.72\times 10^{9}$ \\
-$32\times32$ & 5.7061 & 3.0234 & 9.5313 & $1.42\times 10^{9}$ \\
-$64\times64$ & \mred{5.6}859 & 3.1187 & 9.4334 & $3.54\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{5.6751}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 9.3012 & 4.4034 & 29.7965 & $3.69\times 10^{10}$ \\
-$16\times16$ & 9.2188 & 4.3245 & 20.4491 & $8.76\times 10^{9}$ \\
-$32\times32$ & \mred{9.0}926 & 4.2929 & 18.8629 & $2.16\times 10^{9}$ \\
-$64\times64$ & \mred{9.0}565 & 4.2838 & 18.4993 & $5.39\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{9.0493}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 9.7335 & 5.7312 & 63.7423 & $4.14\times 10^{10}$ \\
-$16\times16$ & 9.6468 & 5.7307 & 32.8541 & $9.61\times 10^{9}$ \\
-$32\times32$ & 9.5399 & 5.6915 & 28.9210 & $2.36\times 10^{9}$ \\
-$64\times64$ & 9.5076 & 5.6793 & 28.0620 & $5.86\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{9.4978}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 15.4215 & 5.8065 & 173.6667 & $6.42\times 10^{10}$ \\
-$16\times16$ & 15.8040 & 6.5351 & 53.2121 & $1.48\times 10^{10}$ \\
-$32\times32$ & 15.6237 & 6.5207 & 43.8696 & $3.61\times 10^{9}$ \\
-$64\times64$ & \mred{15.5}673 & 6.5423 & 41.9605 & $8.96\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{15.5507}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 16.0620 & 6.3193 & 728.8046 & $7.27\times 10^{10}$ \\
-$16\times16$ & 16.4908 & 7.9510 & 78.7166 & $1.64\times 10^{10}$ \\
-$32\times32$ & 16.2390 & 8.4321 & 59.9839 & $3.98\times 10^{9}$ \\
-$64\times64$ & \mred{16.1}607 & 8.5207 & 56.4548 & $9.88\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{16.1295}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -2647,7 +1027,7 @@ $64\times64$ & \mred{16.1}607 & 8.5207 & 56.4548 & $9.88\times 10^{8}$ \\
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_CFCF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CFCF_buck_model} 与图~\ref{fig:skew_b30_CFCF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CFCF_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -2657,135 +1037,24 @@ $64\times64$ & \mred{16.1}607 & 8.5207 & 56.4548 & $9.88\times 10^{8}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{5.6123} & \mred{5.6}205 & 1.2603 & 7.1200 & $3.08\times 10^{8}$ \\
+Mode 2 & \textbf{6.2316} & \mred{6.2}418 & 4.8660 & 14.5970 & $3.74\times 10^{8}$ \\
+Mode 3 & \textbf{9.7034} & \mred{9.7}186 & 5.6166 & 28.6277 & $5.58\times 10^{8}$ \\
+Mode 4 & \textbf{11.4689} & \mred{11.4}909 & 6.2375 & 43.4275 & $6.60\times 10^{8}$ \\
+Mode 5 & \textbf{17.2735} & 17.3030 & 9.7139 & 64.9365 & $9.78\times 10^{8}$ \\
+Mode 6 & \textbf{17.7534} & \mred{17.7}858 & 9.9703 & 87.3681 & $1.04\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFCF/conv_h1e-6_m1to6.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b30_CFCF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 5.8949 & 0.7478 & 7.9119 & $2.08\times 10^{10}$ \\
-$16\times16$ & 5.7112 & 0.9911 & 7.2979 & $5.00\times 10^{9}$ \\
-$32\times32$ & \mred{5.6}425 & 1.1642 & 7.1564 & $1.24\times 10^{9}$ \\
-$64\times64$ & \mred{5.6}205 & 1.2603 & 7.1200 & $3.08\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{5.6123}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 6.4880 & 3.1212 & 18.5067 & $2.50\times 10^{10}$ \\
-$16\times16$ & 6.3305 & 4.0751 & 15.3907 & $6.05\times 10^{9}$ \\
-$32\times32$ & \mred{6.2}644 & 4.5708 & 14.7505 & $1.50\times 10^{9}$ \\
-$64\times64$ & \mred{6.2}418 & 4.8660 & 14.5970 & $3.74\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{6.2316}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 10.1997 & 5.5714 & 46.1124 & $3.81\times 10^{10}$ \\
-$16\times16$ & 9.8859 & 5.6872 & 31.6465 & $9.06\times 10^{9}$ \\
-$32\times32$ & \mred{9.7}572 & 5.6332 & 29.1914 & $2.24\times 10^{9}$ \\
-$64\times64$ & \mred{9.7}186 & 5.6166 & 28.6277 & $5.58\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{9.7034}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 12.2623 & 5.8373 & 98.6462 & $4.67\times 10^{10}$ \\
-$16\times16$ & 11.7710 & 6.3016 & 50.8442 & $1.08\times 10^{10}$ \\
-$32\times32$ & 11.5563 & 6.2536 & 44.7573 & $2.65\times 10^{9}$ \\
-$64\times64$ & \mred{11.4}909 & 6.2375 & 43.4275 & $6.60\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{11.4689}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 17.9431 & 6.4010 & 268.7628 & $6.95\times 10^{10}$ \\
-$16\times16$ & 17.6787 & 8.6084 & 82.3498 & $1.61\times 10^{10}$ \\
-$32\times32$ & 17.3914 & 9.5716 & 67.8915 & $3.93\times 10^{9}$ \\
-$64\times64$ & 17.3030 & 9.7139 & 64.9365 & $9.78\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{17.2735}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 18.7012 & 7.1153 & 1127.8818 & $7.48\times 10^{10}$ \\
-$16\times16$ & 18.2173 & 9.2005 & 121.8201 & $1.72\times 10^{10}$ \\
-$32\times32$ & 17.8818 & 9.7458 & 92.8297 & $4.18\times 10^{9}$ \\
-$64\times64$ & \mred{17.7}858 & 9.9703 & 87.3681 & $1.04\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{17.7534}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -2817,7 +1086,7 @@ $64\times64$ & \mred{17.7}858 & 9.9703 & 87.3681 & $1.04\times 10^{9}$ \\
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_CFCF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CFCF_buck_model} 与图~\ref{fig:skew_b60_CFCF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CFCF_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -2827,135 +1096,24 @@ $64\times64$ & \mred{17.7}858 & 9.9703 & 87.3681 & $1.04\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{13.5713} & \mred{13.5}558 & 7.3792 & 64.1062 & $6.80\times 10^{8}$ \\
+Mode 2 & \textbf{15.9106} & 15.8793 & 9.9980 & 131.3738 & $7.96\times 10^{8}$ \\
+Mode 3 & \textbf{19.4314} & 19.5217 & 13.5603 & 257.6462 & $9.21\times 10^{8}$ \\
+Mode 4 & \textbf{20.6967} & 20.7451 & 15.9046 & 390.8422 & $1.15\times 10^{9}$ \\
+Mode 5 & \textbf{31.9194} & 32.0333 & 17.1314 & 584.4237 & $1.58\times 10^{9}$ \\
+Mode 6 & \textbf{33.4036} & 33.3957 & 19.4564 & 786.3058 & $1.89\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFCF/conv_h1e-6_m1to6.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b60_CFCF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 13.1806 & 2.8809 & 71.2041 & $4.49\times 10^{10}$ \\
-$16\times16$ & \mred{13.57}48 & 6.2266 & 65.6823 & $1.09\times 10^{10}$ \\
-$32\times32$ & \mred{13.57}47 & 7.4154 & 64.4118 & $2.72\times 10^{9}$ \\
-$64\times64$ & \mred{13.5}558 & 7.3792 & 64.1062 & $6.80\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{13.5713}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 15.3027 & 7.7464 & 166.5601 & $5.37\times 10^{10}$ \\
-$16\times16$ & 15.8422 & 7.5819 & 138.5156 & $1.29\times 10^{10}$ \\
-$32\times32$ & 15.8703 & 8.3369 & 132.7552 & $3.19\times 10^{9}$ \\
-$64\times64$ & 15.8793 & 9.9980 & 131.3738 & $7.96\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{15.9106}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 19.7411 & 12.9830 & 415.0118 & $6.27\times 10^{10}$ \\
-$16\times16$ & 20.0269 & 13.5152 & 284.8191 & $1.50\times 10^{10}$ \\
-$32\times32$ & 19.6931 & 13.5697 & 262.7252 & $3.70\times 10^{9}$ \\
-$64\times64$ & 19.5217 & 13.5603 & 257.6462 & $9.21\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{19.4314}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 20.1121 & 14.5709 & 887.8161 & $8.02\times 10^{10}$ \\
-$16\times16$ & 20.9156 & 15.8539 & 457.5983 & $1.88\times 10^{10}$ \\
-$32\times32$ & 20.8264 & 15.9059 & 402.8168 & $4.62\times 10^{9}$ \\
-$64\times64$ & 20.7451 & 15.9046 & 390.8422 & $1.15\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{20.6967}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 29.3948 & 15.1866 & 2418.8646 & $1.13\times 10^{11}$ \\
-$16\times16$ & 32.6441 & 17.5981 & 741.1488 & $2.60\times 10^{10}$ \\
-$32\times32$ & 32.2549 & 18.1262 & 611.0243 & $6.36\times 10^{9}$ \\
-$64\times64$ & 32.0333 & 17.1314 & 584.4237 & $1.58\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{31.9194}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 35.0777 & 18.4128 & 10150.9356 & $1.41\times 10^{11}$ \\
-$16\times16$ & 33.2944 & 18.8381 & 1096.3812 & $3.16\times 10^{10}$ \\
-$32\times32$ & \mred{33.4}158 & 19.5352 & 835.4676 & $7.64\times 10^{9}$ \\
-$64\times64$ & 33.3957 & 19.4564 & 786.3058 & $1.89\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{33.4036}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -2987,7 +1145,7 @@ $64\times64$ & 33.3957 & 19.4564 & 786.3058 & $1.89\times 10^{9}$ \\
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_SFSF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_SFSF_buck_model} 与图~\ref{fig:skew_b15_SFSF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_SFSF_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -2997,135 +1155,24 @@ $64\times64$ & 33.3957 & 19.4564 & 786.3058 & $1.89\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{1.0674} & \mred{1.067}7 & 0.7844 & 1.1459 & $7.26\times 10^{7}$ \\
+Mode 2 & \textbf{2.5315} & \mred{2.5315} & 1.0693 & 4.6029 & $1.68\times 10^{8}$ \\
+Mode 3 & \textbf{4.8101} & \mred{4.8}074 & 2.5289 & 10.3699 & $2.99\times 10^{8}$ \\
+Mode 4 & \textbf{5.2667} & \mred{5.26}72 & 3.0626 & 14.1901 & $4.09\times 10^{8}$ \\
+Mode 5 & \textbf{9.3304} & \mred{9.33}98 & 4.8082 & 14.6974 & $5.06\times 10^{8}$ \\
+Mode 6 & \textbf{9.9619} & \mred{9.9}818 & 5.2657 & 18.4988 & $6.22\times 10^{8}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_SFSF/conv_h1e-6_m1to6.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b15_SFSF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{1.0}799 & 0.4608 & 1.1508 & $4.70\times 10^{9}$ \\
-$16\times16$ & \mred{1.0}711 & 0.6294 & 1.1394 & $1.17\times 10^{9}$ \\
-$32\times32$ & \mred{1.06}85 & 0.7301 & 1.1403 & $2.91\times 10^{8}$ \\
-$64\times64$ & \mred{1.067}7 & 0.7844 & 1.1459 & $7.26\times 10^{7}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{1.0674}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{2.5}447 & 1.1273 & 5.1087 & $1.10\times 10^{10}$ \\
-$16\times16$ & \mred{2.53}40 & 1.0867 & 4.7154 & $2.70\times 10^{9}$ \\
-$32\times32$ & \mred{2.531}8 & 1.0736 & 4.6246 & $6.73\times 10^{8}$ \\
-$64\times64$ & \mred{2.5315} & 1.0693 & 4.6029 & $1.68\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{2.5315}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{4.8}662 & 2.1204 & 11.9074 & $2.00\times 10^{10}$ \\
-$16\times16$ & \mred{4.8}246 & 2.4836 & 10.9371 & $4.84\times 10^{9}$ \\
-$32\times32$ & \mred{4.8}091 & 2.5224 & 10.4777 & $1.20\times 10^{9}$ \\
-$64\times64$ & \mred{4.8}074 & 2.5289 & 10.3699 & $2.99\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{4.8101}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 5.4003 & 2.5934 & 13.3694 & $2.70\times 10^{10}$ \\
-$16\times16$ & 5.3042 & 2.7059 & 13.3445 & $6.59\times 10^{9}$ \\
-$32\times32$ & \mred{5.2}742 & 2.9231 & 13.8737 & $1.64\times 10^{9}$ \\
-$64\times64$ & \mred{5.26}72 & 3.0626 & 14.1901 & $4.09\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{5.2667}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 9.6835 & 4.7253 & 14.3482 & $3.48\times 10^{10}$ \\
-$16\times16$ & 9.4513 & 4.7958 & 14.7775 & $8.24\times 10^{9}$ \\
-$32\times32$ & \mred{9.3}658 & 4.8050 & 14.7273 & $2.03\times 10^{9}$ \\
-$64\times64$ & \mred{9.33}98 & 4.8082 & 14.6974 & $5.06\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{9.3304}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 10.3740 & 4.8241 & 29.6963 & $4.41\times 10^{10}$ \\
-$16\times16$ & 10.1646 & 5.2269 & 20.4452 & $1.02\times 10^{10}$ \\
-$32\times32$ & 10.0268 & 5.2610 & 18.8623 & $2.50\times 10^{9}$ \\
-$64\times64$ & \mred{9.9}818 & 5.2657 & 18.4988 & $6.22\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{9.9619}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -3157,7 +1204,7 @@ $64\times64$ & \mred{9.9}818 & 5.2657 & 18.4988 & $6.22\times 10^{8}$ \\
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_SFSF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_SFSF_buck_model} 与图~\ref{fig:skew_b30_SFSF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_SFSF_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -3167,135 +1214,24 @@ $64\times64$ & \mred{9.9}818 & 5.2657 & 18.4988 & $6.22\times 10^{8}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{1.5121} & \mred{1.51}14 & 1.2291 & 1.7546 & $8.94\times 10^{7}$ \\
+Mode 2 & \textbf{2.5637} & \mred{2.56}09 & 1.5138 & 7.1215 & $1.78\times 10^{8}$ \\
+Mode 3 & \textbf{5.0330} & \mred{5.03}57 & 2.5590 & 13.3097 & $3.04\times 10^{8}$ \\
+Mode 4 & \textbf{7.1527} & \mred{7.1}437 & 4.7600 & 14.2275 & $4.58\times 10^{8}$ \\
+Mode 5 & \textbf{9.2988} & \mred{9.29}94 & 5.0341 & 16.0436 & $5.36\times 10^{8}$ \\
+Mode 6 & \textbf{11.5151} & \mred{11.5}351 & 7.1396 & 28.6267 & $6.75\times 10^{8}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_SFSF/conv_h1e-6_m1to6.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b30_SFSF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{1.5}207 & 0.6340 & 1.7223 & $5.79\times 10^{9}$ \\
-$16\times16$ & \mred{1.512}2 & 0.9100 & 1.7297 & $1.43\times 10^{9}$ \\
-$32\times32$ & \mred{1.51}12 & 1.1107 & 1.7440 & $3.58\times 10^{8}$ \\
-$64\times64$ & \mred{1.51}14 & 1.2291 & 1.7546 & $8.94\times 10^{7}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{1.5121}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & \mred{2.5}435 & 1.5612 & 7.8665 & $1.16\times 10^{10}$ \\
-$16\times16$ & \mred{2.5}521 & 1.5264 & 7.2931 & $2.86\times 10^{9}$ \\
-$32\times32$ & \mred{2.5}579 & 1.5170 & 7.1561 & $7.13\times 10^{8}$ \\
-$64\times64$ & \mred{2.56}09 & 1.5138 & 7.1215 & $1.78\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{2.5637}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 5.1952 & 2.4854 & 11.1431 & $2.03\times 10^{10}$ \\
-$16\times16$ & \mred{5.0}781 & 2.5365 & 11.9990 & $4.92\times 10^{9}$ \\
-$32\times32$ & \mred{5.0}446 & 2.5523 & 12.7733 & $1.22\times 10^{9}$ \\
-$64\times64$ & \mred{5.03}57 & 2.5590 & 13.3097 & $3.04\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{5.0330}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 7.2951 & 2.6936 & 14.0917 & $3.06\times 10^{10}$ \\
-$16\times16$ & \mred{7.1}695 & 3.7345 & 14.2042 & $7.40\times 10^{9}$ \\
-$32\times32$ & \mred{7.1}434 & 4.3813 & 14.2340 & $1.83\times 10^{9}$ \\
-$64\times64$ & \mred{7.1}437 & 4.7600 & 14.2275 & $4.58\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{7.1527}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 9.5656 & 4.7078 & 20.4507 & $3.64\times 10^{10}$ \\
-$16\times16$ & 9.3724 & 5.0444 & 16.9277 & $8.70\times 10^{9}$ \\
-$32\times32$ & 9.3132 & 5.0369 & 16.2123 & $2.15\times 10^{9}$ \\
-$64\times64$ & \mred{9.29}94 & 5.0341 & 16.0436 & $5.36\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{9.2988}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 12.3430 & 5.1651 & 44.5546 & $4.77\times 10^{10}$ \\
-$16\times16$ & 11.7713 & 7.0980 & 31.5767 & $1.11\times 10^{10}$ \\
-$32\times32$ & \mred{11.5}872 & 7.1263 & 29.1825 & $2.71\times 10^{9}$ \\
-$64\times64$ & \mred{11.5}351 & 7.1396 & 28.6267 & $6.75\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{11.5151}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -3327,7 +1263,7 @@ $64\times64$ & \mred{11.5}351 & 7.1396 & 28.6267 & $6.75\times 10^{8}$ \\
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_SFSF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_SFSF_buck_model} 与图~\ref{fig:skew_b60_SFSF_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_SFSF_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -3337,135 +1273,24 @@ $64\times64$ & \mred{11.5}351 & 7.1396 & 28.6267 & $6.75\times 10^{8}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{4.8792} & \mred{4.8}097 & 4.7944 & 13.8146 & $2.58\times 10^{8}$ \\
+Mode 2 & \textbf{5.6930} & \mred{5.6}487 & \mred{5.6}366 & 46.9428 & $3.35\times 10^{8}$ \\
+Mode 3 & \textbf{9.9024} & 9.8005 & 7.1877 & 64.0802 & $4.99\times 10^{8}$ \\
+Mode 4 & \textbf{10.7880} & \mred{10.7}067 & 9.6206 & 67.7622 & $7.50\times 10^{8}$ \\
+Mode 5 & \textbf{15.4805} & \mred{15.4}151 & 9.7823 & 142.6405 & $1.01\times 10^{9}$ \\
+Mode 6 & \textbf{18.8974} & \mred{18.8}254 & 10.6969 & 199.9266 & $1.25\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_SFSF/conv_h1e-6_m1to6.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b60_SFSF_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 4.4459 & 2.3193 & 9.1997 & $1.67\times 10^{10}$ \\
-$16\times16$ & 4.6755 & 4.6290 & 11.0117 & $4.14\times 10^{9}$ \\
-$32\times32$ & 4.7700 & 4.7372 & 12.6107 & $1.03\times 10^{9}$ \\
-$64\times64$ & \mred{4.8}097 & 4.7944 & 13.8146 & $2.58\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{4.8792}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 5.3971 & 4.3400 & 30.7060 & $2.14\times 10^{10}$ \\
-$16\times16$ & 5.5701 & 5.4045 & 35.3039 & $5.34\times 10^{9}$ \\
-$32\times32$ & \mred{5.6}261 & \mred{5.6}007 & 40.8162 & $1.34\times 10^{9}$ \\
-$64\times64$ & \mred{5.6}487 & \mred{5.6}366 & 46.9428 & $3.35\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{5.6930}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 9.7911 & 5.4099 & 46.0728 & $3.32\times 10^{10}$ \\
-$16\times16$ & 9.7009 & 5.6073 & 60.8813 & $8.06\times 10^{9}$ \\
-$32\times32$ & 9.7607 & 7.0283 & 64.3955 & $2.00\times 10^{9}$ \\
-$64\times64$ & 9.8005 & 7.1877 & 64.0802 & $4.99\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{9.9024}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 10.3106 & 6.2134 & 69.9037 & $5.08\times 10^{10}$ \\
-$16\times16$ & 10.5545 & 6.7811 & 65.5547 & $1.22\times 10^{10}$ \\
-$32\times32$ & 10.6606 & 7.7259 & 66.2498 & $3.01\times 10^{9}$ \\
-$64\times64$ & \mred{10.7}067 & 9.6206 & 67.7622 & $7.50\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{10.7880}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 15.2590 & 9.3937 & 93.5033 & $7.07\times 10^{10}$ \\
-$16\times16$ & 15.3097 & 9.5720 & 132.4375 & $1.66\times 10^{10}$ \\
-$32\times32$ & 15.3765 & 9.7161 & 143.0957 & $4.07\times 10^{9}$ \\
-$64\times64$ & \mred{15.4}151 & 9.7823 & 142.6405 & $1.01\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{15.4805}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 17.8580 & 9.8938 & 112.5644 & $8.73\times 10^{10}$ \\
-$16\times16$ & 18.6697 & 10.4685 & 149.7005 & $2.05\times 10^{10}$ \\
-$32\times32$ & 18.7956 & 10.6293 & 179.4661 & $5.04\times 10^{9}$ \\
-$64\times64$ & \mred{18.8}254 & 10.6969 & 199.9266 & $1.25\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{18.8974}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -3497,7 +1322,7 @@ $64\times64$ & \mred{18.8}254 & 10.6969 & 199.9266 & $1.25\times 10^{9}$ \\
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_CSCS}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CSCS_buck_model} 与图~\ref{fig:skew_b15_CSCS_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CSCS_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -3507,135 +1332,24 @@ $64\times64$ & \mred{18.8}254 & 10.6969 & 199.9266 & $1.25\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{7.3298} & \mred{7.3}419 & 0.2975 & 45675.0448 & $4.65\times 10^{8}$ \\
+Mode 2 & \textbf{11.0155} & \mred{11.0}205 & 0.2985 & 78709.5822 & $6.47\times 10^{8}$ \\
+Mode 3 & \textbf{18.1684} & \mred{18.1}888 & 0.8281 & $1.51\times 10^{5}$ & $1.04\times 10^{9}$ \\
+Mode 4 & \textbf{21.8699} & 21.9204 & 3.1849 & $1.90\times 10^{5}$ & $1.28\times 10^{9}$ \\
+Mode 5 & \textbf{22.3117} & \mred{22.3}583 & 4.7381 & $2.96\times 10^{5}$ & $1.45\times 10^{9}$ \\
+Mode 6 & \textbf{26.5812} & 26.6578 & 4.7415 & $3.17\times 10^{5}$ & $1.52\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_CSCS/conv_h1e-6_m1to6.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b15_CSCS_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 7.5278 & 0.0063 & $2.63\times 10^{8}$ & $3.11\times 10^{10}$ \\
-$16\times16$ & 7.4243 & 0.0373 & $1.30\times 10^{7}$ & $7.53\times 10^{9}$ \\
-$32\times32$ & \mred{7.3}629 & 0.1184 & $7.53\times 10^{5}$ & $1.87\times 10^{9}$ \\
-$64\times64$ & \mred{7.3}419 & 0.2975 & 45675.0448 & $4.65\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{7.3298}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 11.1336 & 0.0086 & $5.36\times 10^{8}$ & $4.51\times 10^{10}$ \\
-$16\times16$ & 11.1639 & 0.0398 & $2.33\times 10^{7}$ & $1.06\times 10^{10}$ \\
-$32\times32$ & \mred{11.0}511 & 0.1200 & $1.31\times 10^{6}$ & $2.60\times 10^{9}$ \\
-$64\times64$ & \mred{11.0}205 & 0.2985 & 78709.5822 & $6.47\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{11.0155}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 17.3893 & 0.8611 & $1.36\times 10^{9}$ & $7.51\times 10^{10}$ \\
-$16\times16$ & 18.5007 & 0.8360 & $4.80\times 10^{7}$ & $1.72\times 10^{10}$ \\
-$32\times32$ & 18.2622 & 0.8283 & $2.54\times 10^{6}$ & $4.19\times 10^{9}$ \\
-$64\times64$ & \mred{18.1}888 & 0.8281 & $1.51\times 10^{5}$ & $1.04\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{18.1684}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 21.7818 & 1.4949 & $1.36\times 10^{9}$ & $9.18\times 10^{10}$ \\
-$16\times16$ & 22.4711 & 2.8496 & $5.87\times 10^{7}$ & $2.12\times 10^{10}$ \\
-$32\times32$ & 22.0465 & 3.1985 & $3.19\times 10^{6}$ & $5.17\times 10^{9}$ \\
-$64\times64$ & 21.9204 & 3.1849 & $1.90\times 10^{5}$ & $1.28\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{21.8699}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 22.0884 & 2.1493 & $2.25\times 10^{9}$ & $1.07\times 10^{11}$ \\
-$16\times16$ & 22.9551 & 3.2109 & $9.40\times 10^{7}$ & $2.41\times 10^{10}$ \\
-$32\times32$ & 22.4981 & 4.2369 & $4.97\times 10^{6}$ & $5.85\times 10^{9}$ \\
-$64\times64$ & \mred{22.3}583 & 4.7381 & $2.96\times 10^{5}$ & $1.45\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{22.3117}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 24.9964 & 3.5194 & $3.45\times 10^{9}$ & $1.13\times 10^{11}$ \\
-$16\times16$ & 27.3436 & 3.3876 & $9.57\times 10^{7}$ & $2.53\times 10^{10}$ \\
-$32\times32$ & 26.8441 & 4.2462 & $5.25\times 10^{6}$ & $6.13\times 10^{9}$ \\
-$64\times64$ & 26.6578 & 4.7415 & $3.17\times 10^{5}$ & $1.52\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{26.5812}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -3667,7 +1381,7 @@ $64\times64$ & 26.6578 & 4.7415 & $3.17\times 10^{5}$ & $1.52\times 10^{9}$ \\
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_CSCS}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CSCS_buck_model} 与图~\ref{fig:skew_b30_CSCS_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CSCS_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -3677,135 +1391,24 @@ $64\times64$ & 26.6578 & 4.7415 & $3.17\times 10^{5}$ & $1.52\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{9.4755} & \mred{9.4}878 & 1.1769 & 56752.7286 & $5.06\times 10^{8}$ \\
+Mode 2 & \textbf{13.2401} & \mred{13.2}550 & 1.1802 & 97692.5369 & $7.08\times 10^{8}$ \\
+Mode 3 & \textbf{20.6315} & \mred{20.6}670 & 1.2695 & $1.87\times 10^{5}$ & $1.10\times 10^{9}$ \\
+Mode 4 & \textbf{24.6267} & \mred{24.6}752 & 4.7947 & $2.36\times 10^{5}$ & $1.32\times 10^{9}$ \\
+Mode 5 & \textbf{29.9483} & 30.0301 & 8.9193 & $3.68\times 10^{5}$ & $1.60\times 10^{9}$ \\
+Mode 6 & \textbf{31.3899} & 31.4767 & 8.9813 & $3.94\times 10^{5}$ & $1.68\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_CSCS/conv_h1e-6_m1to6.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b30_CSCS_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 9.7635 & 0.0553 & $3.24\times 10^{8}$ & $3.40\times 10^{10}$ \\
-$16\times16$ & 9.5963 & 0.2055 & $1.62\times 10^{7}$ & $8.20\times 10^{9}$ \\
-$32\times32$ & 9.5142 & 0.5325 & $9.35\times 10^{5}$ & $2.03\times 10^{9}$ \\
-$64\times64$ & \mred{9.4}878 & 1.1769 & 56752.7286 & $5.06\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{9.4755}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 13.7380 & 0.0561 & $6.55\times 10^{8}$ & $4.94\times 10^{10}$ \\
-$16\times16$ & 13.4793 & 0.2160 & $2.88\times 10^{7}$ & $1.16\times 10^{10}$ \\
-$32\times32$ & 13.3041 & 0.5343 & $1.62\times 10^{6}$ & $2.84\times 10^{9}$ \\
-$64\times64$ & \mred{13.2}550 & 1.1802 & 97692.5369 & $7.08\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{13.2401}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 21.2539 & 1.0729 & $1.69\times 10^{9}$ & $7.88\times 10^{10}$ \\
-$16\times16$ & 21.1236 & 1.1605 & $5.97\times 10^{7}$ & $1.82\times 10^{10}$ \\
-$32\times32$ & 20.7698 & 1.2247 & $3.15\times 10^{6}$ & $4.44\times 10^{9}$ \\
-$64\times64$ & \mred{20.6}670 & 1.2695 & $1.87\times 10^{5}$ & $1.10\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{20.6315}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 25.4920 & 3.6812 & $1.70\times 10^{9}$ & $9.45\times 10^{10}$ \\
-$16\times16$ & 25.3371 & 4.2494 & $7.28\times 10^{7}$ & $2.18\times 10^{10}$ \\
-$32\times32$ & 24.8219 & 4.5819 & $3.95\times 10^{6}$ & $5.31\times 10^{9}$ \\
-$64\times64$ & \mred{24.6}752 & 4.7947 & $2.36\times 10^{5}$ & $1.32\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{24.6267}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 29.3765 & 3.6895 & $2.74\times 10^{9}$ & $1.21\times 10^{11}$ \\
-$16\times16$ & 30.9969 & 5.4829 & $1.16\times 10^{8}$ & $2.68\times 10^{10}$ \\
-$32\times32$ & 30.2593 & 7.3344 & $6.17\times 10^{6}$ & $6.47\times 10^{9}$ \\
-$64\times64$ & 30.0301 & 8.9193 & $3.68\times 10^{5}$ & $1.60\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{29.9483}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 31.9396 & 5.3658 & $4.23\times 10^{9}$ & $1.25\times 10^{11}$ \\
-$16\times16$ & 32.3989 & 7.0210 & $1.19\times 10^{8}$ & $2.80\times 10^{10}$ \\
-$32\times32$ & 31.7024 & 7.8223 & $6.51\times 10^{6}$ & $6.78\times 10^{9}$ \\
-$64\times64$ & 31.4767 & 8.9813 & $3.94\times 10^{5}$ & $1.68\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{31.3899}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -3837,7 +1440,7 @@ $64\times64$ & 31.4767 & 8.9813 & $3.94\times 10^{5}$ & $1.68\times 10^{9}$ \\
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_CSCS}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CSCS_buck_model} 与图~\ref{fig:skew_b60_CSCS_buck_cross_h} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CSCS_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
 \begin{figure}[htbp]
   \centering
@@ -3847,135 +1450,24 @@ $64\times64$ & 31.4767 & 8.9813 & $3.94\times 10^{5}$ & $1.68\times 10^{9}$ \\
 \end{figure}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{30.7142} & 30.6288 & 7.2504 & $1.69\times 10^{5}$ & $1.08\times 10^{9}$ \\
+Mode 2 & \textbf{33.5230} & \mred{33.52}46 & 7.4280 & $2.90\times 10^{5}$ & $1.45\times 10^{9}$ \\
+Mode 3 & \textbf{48.7980} & 48.8239 & 8.9039 & $5.57\times 10^{5}$ & $1.97\times 10^{9}$ \\
+Mode 4 & \textbf{51.9777} & 52.2663 & 9.1968 & $7.02\times 10^{5}$ & $2.25\times 10^{9}$ \\
+Mode 5 & \textbf{66.9679} & 67.0594 & 17.1224 & $1.10\times 10^{6}$ & $2.91\times 10^{9}$ \\
+Mode 6 & \textbf{71.7615} & 71.6254 & 17.9572 & $1.17\times 10^{6}$ & $3.28\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_CSCS/conv_h1e-6_m1to6.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$，单向 Left 网格，$n=8\text{--}64$）（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:skew_b60_CSCS_buck_cross_h}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 26.2860 & 0.4472 & $8.81\times 10^{8}$ & $7.34\times 10^{10}$ \\
-$16\times16$ & 30.6304 & 1.5398 & $4.66\times 10^{7}$ & $1.75\times 10^{10}$ \\
-$32\times32$ & 30.6733 & 3.9954 & $2.76\times 10^{6}$ & $4.34\times 10^{9}$ \\
-$64\times64$ & 30.6288 & 7.2504 & $1.69\times 10^{5}$ & $1.08\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{30.7142}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 30.0052 & 0.4931 & $1.69\times 10^{9}$ & $1.01\times 10^{11}$ \\
-$16\times16$ & 33.3687 & 1.6443 & $8.17\times 10^{7}$ & $2.37\times 10^{10}$ \\
-$32\times32$ & \mred{33.5}382 & 4.0615 & $4.75\times 10^{6}$ & $5.83\times 10^{9}$ \\
-$64\times64$ & \mred{33.52}46 & 7.4280 & $2.90\times 10^{5}$ & $1.45\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{33.5230}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 35.0656 & 2.7472 & $4.35\times 10^{9}$ & $1.40\times 10^{11}$ \\
-$16\times16$ & 47.8257 & 4.1780 & $1.70\times 10^{8}$ & $3.25\times 10^{10}$ \\
-$32\times32$ & \mred{48.7}899 & 5.8826 & $9.28\times 10^{6}$ & $7.94\times 10^{9}$ \\
-$64\times64$ & 48.8239 & 8.9039 & $5.57\times 10^{5}$ & $1.97\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{48.7980}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 52.5181 & 4.1850 & $4.52\times 10^{9}$ & $1.65\times 10^{11}$ \\
-$16\times16$ & 52.4512 & 6.5303 & $2.08\times 10^{8}$ & $3.73\times 10^{10}$ \\
-$32\times32$ & 52.5649 & 7.4974 & $1.16\times 10^{7}$ & $9.08\times 10^{9}$ \\
-$64\times64$ & 52.2663 & 9.1968 & $7.02\times 10^{5}$ & $2.25\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{51.9777}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 63.5044 & 4.3094 & $6.72\times 10^{9}$ & $2.23\times 10^{11}$ \\
-$16\times16$ & 66.0305 & 6.5923 & $3.28\times 10^{8}$ & $4.90\times 10^{10}$ \\
-$32\times32$ & 67.1799 & 10.7274 & $1.82\times 10^{7}$ & $1.18\times 10^{10}$ \\
-$64\times64$ & 67.0594 & 17.1224 & $1.10\times 10^{6}$ & $2.91\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{66.9679}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{crrrr}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times8$ & 64.4089 & 5.7977 & $9.59\times 10^{9}$ & $2.51\times 10^{11}$ \\
-$16\times16$ & 68.8568 & 7.8328 & $3.35\times 10^{8}$ & $5.54\times 10^{10}$ \\
-$32\times32$ & 71.4551 & 10.7443 & $1.91\times 10^{7}$ & $1.33\times 10^{10}$ \\
-$64\times64$ & 71.6254 & 17.9572 & $1.17\times 10^{6}$ & $3.28\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{Pb-2 Ritz} & \multicolumn{4}{c}{\textbf{71.7615}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -4011,126 +1503,24 @@ $64\times64$ & 71.6254 & 17.9572 & $1.17\times 10^{6}$ & $3.28\times 10^{9}$ \\
 
 本节研究周边全固支各向同性实心极薄圆板在均匀径向压缩荷载（单位压应力幅值 $\sigma_{11}=\sigma_{22}=1,\ \sigma_{12}=0$，对应式~\eqref{eq:buck-global-eigen} 中 $\bar{\sigma}_{11}=\bar{\sigma}_{22}=-1$）作用下的线性屈曲问题，半径 $R=1$、厚径比取极薄板工况 $h/R=10^{-6}$、弹性模量 $E=1$、泊松比 $\nu=0.3$、剪力修正系数 $\kappa_s=5/6$，且取零稳定化参数 $\alpha^w=0,\ \alpha^\varphi=0$。依据 Hong 等~\cite{hong1993} 与经典薄圆板稳定性理论，周边固支实心圆板之无量纲屈曲荷载系数精确解析解由贝塞尔函数零点特征方程 $J_{n+1}(\sqrt{k_r})=0$ 给出，即 $k_r = N_{\mathrm{cr}}R^2 / D_b = j_{n+1,m}^2$（其中第一阶临界屈曲系数 $k_1 = j_{1,1}^2 = 14.68197$）。计算模型仍采用图~\ref{fig:circle_C_model_mesh} 所示四分之一圆域三区 O 型结构化 $\mathrm{Tri3}$ 网格与表~\ref{tab:circle_C_sym_bc} 所示 $\mathrm{SS}/\mathrm{SA}/\mathrm{AS}/\mathrm{AA}$ 双轴对称分解~\cite{gorman1996free}，对 $n=8,16,32,64$ 四级加密网格展开四种方法的系统对比。
 
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}\par\vspace{4pt}
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}\par\vspace{4pt}
 
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
 \toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
 \midrule
-$8\times 8$ & 14.78981 & 1.17656 & $1.60\times 10^{7}$ & $1.61\times 10^{10}$ \\
-$16\times 16$ & 14.71212 & 1.28436 & $9.83\times 10^{5}$ & $4.03\times 10^{9}$ \\
-$32\times 32$ & \mred{14.6}9061 & 1.23859 & 61091.24218 & $1.01\times 10^{9}$ \\
-$64\times 64$ & \mred{14.68}450 & 1.09684 & 3831.03637 & $2.52\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{14.68197}} \\
+Mode 1 & \textbf{14.68197} & \mred{14.68}450 & 1.09684 & 3831.03637 & $2.52\times 10^{8}$ \\
+Mode 2 & \textbf{26.37462} & \mred{26.3}8028 & 13.30478 & 10217.87380 & $4.15\times 10^{8}$ \\
+Mode 3 & \textbf{26.37462} & \mred{26.3}8028 & 14.68331 & 12966.51407 & $4.15\times 10^{8}$ \\
+Mode 4 & \textbf{40.70647} & \mred{40.7}1564 & 18.37882 & 16826.14412 & $6.92\times 10^{8}$ \\
+Mode 5 & \textbf{40.70647} & \mred{40.7}2433 & 23.67314 & 20157.65246 & $7.43\times 10^{8}$ \\
+Mode 6 & \textbf{49.21846} & \mred{49.2}3394 & 23.67314 & 20441.41462 & $8.57\times 10^{8}$ \\
 \bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 26.63108 & 6.03444 & $4.57\times 10^{7}$ & $2.67\times 10^{10}$ \\
-$16\times 16$ & 26.44964 & 10.55423 & $2.64\times 10^{6}$ & $6.65\times 10^{9}$ \\
-$32\times 32$ & \mred{26.3}9539 & 11.42077 & $1.62\times 10^{5}$ & $1.66\times 10^{9}$ \\
-$64\times 64$ & \mred{26.3}8028 & 13.30478 & 10217.87380 & $4.15\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{26.37462}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 26.63108 & 7.94415 & $6.50\times 10^{7}$ & $2.67\times 10^{10}$ \\
-$16\times 16$ & 26.44964 & 12.67830 & $3.42\times 10^{6}$ & $6.65\times 10^{9}$ \\
-$32\times 32$ & \mred{26.3}9539 & 14.68729 & $2.03\times 10^{5}$ & $1.66\times 10^{9}$ \\
-$64\times 64$ & \mred{26.3}8028 & 14.68331 & 12966.51407 & $4.15\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{26.37462}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
+\end{tabular}}
+\end{center}
 
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 41.10116 & 10.31688 & $8.70\times 10^{7}$ & $4.46\times 10^{10}$ \\
-$16\times 16$ & 40.83265 & 14.70298 & $4.59\times 10^{6}$ & $1.11\times 10^{10}$ \\
-$32\times 32$ & \mred{40.7}4135 & 15.99076 & $2.63\times 10^{5}$ & $2.77\times 10^{9}$ \\
-$64\times 64$ & \mred{40.7}1564 & 18.37882 & 16826.14412 & $6.92\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{40.70647}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 41.53790 & 14.76398 & $8.70\times 10^{7}$ & $4.79\times 10^{10}$ \\
-$16\times 16$ & 40.93338 & 14.81613 & $5.30\times 10^{6}$ & $1.19\times 10^{10}$ \\
-$32\times 32$ & \mred{40.7}6949 & 20.95806 & $3.17\times 10^{5}$ & $2.97\times 10^{9}$ \\
-$64\times 64$ & \mred{40.7}2433 & 23.67314 & 20157.65246 & $7.43\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{40.70647}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 50.05287 & 14.81672 & $9.39\times 10^{7}$ & $5.51\times 10^{10}$ \\
-$16\times 16$ & 49.43546 & 18.11455 & $5.30\times 10^{6}$ & $1.37\times 10^{10}$ \\
-$32\times 32$ & \mred{49.2}7600 & 20.95806 & $3.28\times 10^{5}$ & $3.43\times 10^{9}$ \\
-$64\times 64$ & \mred{49.2}3394 & 23.67314 & 20441.41462 & $8.57\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{49.21846}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -4165,126 +1555,24 @@ $64\times 64$ & \mred{49.2}3394 & 23.67314 & 20441.41462 & $8.57\times 10^{8}$ \
 
 本节进一步考察周边简支（S2 硬简支边界，与斜板 S1 软简支边界相区分：$r=R$ 处强制施加 $w=0$ 与切向转角 $\varphi_s=0$，法向弯矩 $M_n=0$ 自然满足）各向同性实心极薄圆板在均匀径向压缩荷载作用下的线性屈曲问题。几何、材料参数与离散配置与第~\ref{sec:buck_circle}~节完全一致：$R=1$、$h/R=10^{-6}$、$E=1$、$\nu=0.3$、$\kappa_s=5/6$、$\alpha^w=0,\ \alpha^\varphi=0$，同样基于图~\ref{fig:circle_C_model_mesh} 所示四分之一圆域三区 O 型结构化 $\mathrm{Tri3}$ 网格与 $\mathrm{SS}/\mathrm{SA}/\mathrm{AS}/\mathrm{AA}$ 对称分解进行四级加密计算。依据 Hong 等~\cite{hong1993} 与经典薄圆板稳定性理论，简支实心圆板之精确屈曲特征值由特征方程 $\lambda J_n(\lambda) - (1-\nu)J_{n+1}(\lambda)=0$（$k_r = \lambda^2$）确定，当 $\nu=0.3$ 时第一阶临界屈曲系数为 $k_1 = 4.19779$。
 
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}\par\vspace{4pt}
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}\par\vspace{4pt}
 
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
 \toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
 \midrule
-$8\times 8$ & 4.24505 & 1.14039 & 4.05055 & $3.68\times 10^{9}$ \\
-$16\times 16$ & 4.21156 & 1.21601 & 4.77708 & $9.19\times 10^{8}$ \\
-$32\times 32$ & 4.20214 & 1.15073 & 4.81755 & $2.30\times 10^{8}$ \\
-$64\times 64$ & \mred{4.19}921 & 1.00587 & 4.74647 & $5.75\times 10^{7}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{4.19779}} \\
+Mode 1 & \textbf{4.19779} & \mred{4.19}921 & 1.00587 & 4.74647 & $5.75\times 10^{7}$ \\
+Mode 2 & \textbf{13.13808} & \mred{13.1}4055 & 4.19787 & 25.70559 & $3.19\times 10^{8}$ \\
+Mode 3 & \textbf{13.13808} & \mred{13.1}4055 & 8.47361 & 25.70559 & $3.19\times 10^{8}$ \\
+Mode 4 & \textbf{24.85570} & \mred{24.85}876 & 13.12451 & 31.30229 & $4.28\times 10^{8}$ \\
+Mode 5 & \textbf{24.85570} & \mred{24.8}6546 & 13.12451 & 90.68078 & $5.65\times 10^{8}$ \\
+Mode 6 & \textbf{29.04525} & \mred{29.0}5119 & 17.91695 & 191.47201 & $6.69\times 10^{8}$ \\
 \bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 13.22871 & 4.20038 & 22.68072 & $2.05\times 10^{10}$ \\
-$16\times 16$ & \mred{13.1}6575 & 4.19870 & 24.85293 & $5.11\times 10^{9}$ \\
-$32\times 32$ & \mred{13.1}4631 & 4.19810 & 27.61333 & $1.28\times 10^{9}$ \\
-$64\times 64$ & \mred{13.1}4055 & 4.19787 & 25.70559 & $3.19\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{13.13808}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 13.22871 & 5.69062 & 22.68072 & $2.05\times 10^{10}$ \\
-$16\times 16$ & \mred{13.1}6575 & 9.02953 & 24.85293 & $5.11\times 10^{9}$ \\
-$32\times 32$ & \mred{13.1}4631 & 8.06093 & 27.61333 & $1.28\times 10^{9}$ \\
-$64\times 64$ & \mred{13.1}4055 & 8.47361 & 25.70559 & $3.19\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{13.13808}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
+\end{tabular}}
+\end{center}
 
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 24.95115 & 7.34584 & 31.25682 & $2.75\times 10^{10}$ \\
-$16\times 16$ & \mred{24.8}9433 & 11.56319 & 31.34224 & $6.86\times 10^{9}$ \\
-$32\times 32$ & \mred{24.8}6699 & 13.07352 & 31.35012 & $1.71\times 10^{9}$ \\
-$64\times 64$ & \mred{24.85}876 & 13.12451 & 31.30229 & $4.28\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{24.85570}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 25.22342 & 9.19922 & 88.46458 & $3.63\times 10^{10}$ \\
-$16\times 16$ & 24.96259 & 12.81545 & 89.29533 & $9.05\times 10^{9}$ \\
-$32\times 32$ & \mred{24.8}8760 & 13.07352 & 90.19007 & $2.26\times 10^{9}$ \\
-$64\times 64$ & \mred{24.8}6546 & 13.12451 & 90.68078 & $5.65\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{24.85570}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$8\times 8$ & 29.29026 & 11.63833 & 152.19456 & $4.28\times 10^{10}$ \\
-$16\times 16$ & 29.11877 & 12.81545 & 170.51662 & $1.07\times 10^{10}$ \\
-$32\times 32$ & \mred{29.0}6619 & 15.32121 & 230.21928 & $2.68\times 10^{9}$ \\
-$64\times 64$ & \mred{29.0}5119 & 17.91695 & 191.47201 & $6.69\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{29.04525}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -4345,135 +1633,24 @@ $10^{-6}$ (M10) & 56.66024 (+0.762\%) & 21.43941 (-61.87\%) & $4.40\times 10^{6}
 \end{table}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{14.83473} & \mred{14.8}6640 & 11.47290 & $4.12\times 10^{5}$ & $7.93\times 10^{8}$ \\
+Mode 2 & \textbf{24.44445} & 24.53305 & 11.86165 & $1.07\times 10^{6}$ & $1.31\times 10^{9}$ \\
+Mode 3 & \textbf{24.44445} & 24.53332 & 12.84335 & $1.07\times 10^{6}$ & $1.31\times 10^{9}$ \\
+Mode 4 & \textbf{37.93691} & 38.14548 & 14.86703 & $1.41\times 10^{6}$ & $2.04\times 10^{9}$ \\
+Mode 5 & \textbf{38.12604} & 38.33255 & 16.58955 & $2.28\times 10^{6}$ & $2.04\times 10^{9}$ \\
+Mode 6 & \textbf{38.12604} & 38.33391 & 16.61380 & $2.29\times 10^{6}$ & $2.04\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/tri_eq_CCC/conv_h1e-6_m1to6.jpg}
-  \caption{三边固支等边三角形板线性屈曲（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:tri_eq_CCC_buck_hsweep_h1e-6}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 14.94674 & 0.80711 & $3.11\times 10^{9}$ & $5.54\times 10^{10}$ \\
-$n=16$ & 15.25612 & 3.27219 & $1.26\times 10^{8}$ & $1.30\times 10^{10}$ \\
-$n=32$ & 14.95627 & 8.15513 & $6.91\times 10^{6}$ & $3.19\times 10^{9}$ \\
-$n=64$ & \mred{14.8}6640 & 11.47290 & $4.12\times 10^{5}$ & $7.93\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{14.83473}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 21.60653 & 0.82118 & $1.04\times 10^{10}$ & $9.58\times 10^{10}$ \\
-$n=16$ & 25.52929 & 3.30797 & $3.46\times 10^{8}$ & $2.17\times 10^{10}$ \\
-$n=32$ & 24.77989 & 8.35925 & $1.81\times 10^{7}$ & $5.27\times 10^{9}$ \\
-$n=64$ & 24.53305 & 11.86165 & $1.07\times 10^{6}$ & $1.31\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{24.44445}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 21.68949 & 2.05596 & $1.16\times 10^{10}$ & $9.58\times 10^{10}$ \\
-$n=16$ & 25.53036 & 4.88004 & $3.59\times 10^{8}$ & $2.17\times 10^{10}$ \\
-$n=32$ & 24.78043 & 8.46551 & $1.83\times 10^{7}$ & $5.27\times 10^{9}$ \\
-$n=64$ & 24.53332 & 12.84335 & $1.07\times 10^{6}$ & $1.31\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{24.44445}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 27.02870 & 2.25189 & $2.32\times 10^{10}$ & $1.55\times 10^{11}$ \\
-$n=16$ & 40.24936 & 5.16583 & $5.09\times 10^{8}$ & $3.45\times 10^{10}$ \\
-$n=32$ & 38.72682 & 8.53803 & $2.44\times 10^{7}$ & $8.25\times 10^{9}$ \\
-$n=64$ & 38.14548 & 14.86703 & $1.41\times 10^{6}$ & $2.04\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{37.93691}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 27.58438 & 2.46835 & $4.12\times 10^{10}$ & $1.55\times 10^{11}$ \\
-$n=16$ & 40.29276 & 5.23268 & $8.72\times 10^{8}$ & $3.45\times 10^{10}$ \\
-$n=32$ & 38.90019 & 9.02715 & $3.99\times 10^{7}$ & $8.26\times 10^{9}$ \\
-$n=64$ & 38.33255 & 16.58955 & $2.28\times 10^{6}$ & $2.04\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{38.12604}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 27.62021 & 2.48291 & $4.42\times 10^{10}$ & $1.63\times 10^{11}$ \\
-$n=16$ & 40.29945 & 7.08537 & $9.12\times 10^{8}$ & $3.48\times 10^{10}$ \\
-$n=32$ & 38.90297 & 11.89924 & $4.06\times 10^{7}$ & $8.26\times 10^{9}$ \\
-$n=64$ & 38.33391 & 16.61380 & $2.29\times 10^{6}$ & $2.04\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{38.12604}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
@@ -4530,135 +1707,24 @@ $10^{-6}$ (M10) & 37.47639 (+0.383\%) & 14.17872 (-62.02\%) & 494.63205 (13.2$\t
 \end{table}
 
 
+\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}）}\par\vspace{4pt}
 
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+\midrule
+Mode 1 & \textbf{5.33333} & \mred{5.33}686 & \mred{5.3}1579 & \mred{5.3}5004 & $2.85\times 10^{8}$ \\
+Mode 2 & \textbf{12.44444} & \mred{12.4}6249 & 8.51101 & 21.47224 & $6.66\times 10^{8}$ \\
+Mode 3 & \textbf{12.44444} & \mred{12.4}6267 & 8.87748 & 48.70025 & $6.66\times 10^{8}$ \\
+Mode 4 & \textbf{21.33333} & \mred{21.3}9010 & 9.39064 & 87.56681 & $1.14\times 10^{9}$ \\
+Mode 5 & \textbf{23.11111} & \mred{23.1}6829 & 11.87572 & 138.85439 & $1.24\times 10^{9}$ \\
+Mode 6 & \textbf{23.11111} & \mred{23.1}6920 & 11.97974 & 203.62691 & $1.24\times 10^{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/tri_eq_SSS/conv_h1e-6_m1to6.jpg}
-  \caption{三边简支等边三角形板线性屈曲（$h/a=10^{-6}$，前 6 阶网格收敛误差折线图）}
-  \label{fig:tri_eq_SSS_buck_hsweep_h1e-6}
-\end{figure}
-
-\vspace{6pt}\noindent{\sffamily\bfseries 第 1--6 阶网格收敛数据与误差折线图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}）}\par\vspace{4pt}
-
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 1 阶模态（Mode 1）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & \mred{5.3}9608 & 0.56981 & 5.92091 & $1.91\times 10^{10}$ \\
-$n=16$ & \mred{5.3}7370 & 2.60525 & 5.47116 & $4.61\times 10^{9}$ \\
-$n=32$ & \mred{5.3}4610 & 4.81655 & \mred{5.3}6541 & $1.14\times 10^{9}$ \\
-$n=64$ & \mred{5.33}686 & \mred{5.3}1579 & \mred{5.3}5004 & $2.85\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{5.33333}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 2 阶模态（Mode 2）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & \mred{12.4}5132 & 0.57349 & 28.95295 & $4.67\times 10^{10}$ \\
-$n=16$ & 12.63015 & 2.61852 & 23.70206 & $1.09\times 10^{10}$ \\
-$n=32$ & 12.50831 & 5.66809 & 21.88922 & $2.68\times 10^{9}$ \\
-$n=64$ & \mred{12.4}6249 & 8.51101 & 21.47224 & $6.66\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{12.44444}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 3 阶模态（Mode 3）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & \mred{12.4}8395 & 1.38156 & 34.77623 & $4.67\times 10^{10}$ \\
-$n=16$ & 12.63164 & 2.74235 & 61.42090 & $1.09\times 10^{10}$ \\
-$n=32$ & 12.50853 & 5.78826 & 50.89624 & $2.68\times 10^{9}$ \\
-$n=64$ & \mred{12.4}6267 & 8.87748 & 48.70025 & $6.66\times 10^{8}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{12.44444}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
-
-\vspace{8pt}
-\noindent
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 4 阶模态（Mode 4）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 21.13226 & 1.73933 & 93.05819 & $8.63\times 10^{10}$ \\
-$n=16$ & 21.88522 & 3.32793 & 71.15209 & $1.92\times 10^{10}$ \\
-$n=32$ & 21.53402 & 5.91782 & 94.86179 & $4.62\times 10^{9}$ \\
-$n=64$ & \mred{21.3}9010 & 9.39064 & 87.56681 & $1.14\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{21.33333}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 5 阶模态（Mode 5）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 21.82190 & 1.77067 & 198.01802 & $9.11\times 10^{10}$ \\
-$n=16$ & 23.60341 & 3.40524 & 73.96444 & $2.06\times 10^{10}$ \\
-$n=32$ & 23.30898 & 6.91322 & 157.83068 & $4.99\times 10^{9}$ \\
-$n=64$ & \mred{23.1}6829 & 11.87572 & 138.85439 & $1.24\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{23.11111}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\centering
-{\scriptsize\bfseries 第 6 阶模态（Mode 6）}\\[2pt]
-{\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2.2pt}\scriptsize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-\textbf{网格} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM}$} \\
-\midrule
-$n=8$ & 21.85151 & 2.03575 & 654.98005 & $9.11\times 10^{10}$ \\
-$n=16$ & 23.60790 & 4.99717 & 120.15465 & $2.06\times 10^{10}$ \\
-$n=32$ & 23.31087 & 6.95900 & 177.45330 & $4.99\times 10^{9}$ \\
-$n=64$ & \mred{23.1}6920 & 11.97974 & 203.62691 & $1.24\times 10^{9}$ \\
-\midrule
-\rowcolor{softbg}\textbf{参考解} & \multicolumn{4}{c}{\textbf{23.11111}} \\
-\bottomrule
-\end{tabular}%
-}}
-\end{minipage}
 
 \begin{figure}[htbp]
   \centering
