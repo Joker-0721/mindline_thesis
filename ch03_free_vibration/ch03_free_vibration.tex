@@ -162,7 +162,7 @@ w &= W_{mn}\sin\alpha x_1\sin\beta x_2, \\
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/square_CCCC/model_and_mesh.jpg}
+  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/square_CCCC/model_and_mesh.jpg}
   \caption{正方形 Mindlin 板自由振动计算模型与结构化 $\mathrm{Tri3}$ 网格示意图}
   \label{fig:square_vib_model_mesh}
 \end{figure}
@@ -170,12 +170,14 @@ w &= W_{mn}\sin\alpha x_1\sin\beta x_2, \\
 \subsubsection{四边固支方板（CCCC）}
 \label{sec:vib_cccc}
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边固支方板（CCCC） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case01}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{35.985} & 36.012 & 3.781 & 5078.7 & $3.10\times 10^{5}$ \\
 Mode 2 & \textbf{73.394} & \mred{73.}478 & 5.259 & 9219.3 & $5.57\times 10^{5}$ \\
@@ -184,21 +186,21 @@ Mode 4 & \textbf{108.217} & \mred{108.}407 & 32.835 & $1.64\times 10^{4}$ & $8.4
 Mode 5 & \textbf{131.581} & \mred{131.}845 & 36.012 & $2.29\times 10^{4}$ & $1.06\times 10^{6}$ \\
 Mode 6 & \textbf{132.205} & \mred{132.}465 & 60.341 & $2.72\times 10^{4}$ & $1.18\times 10^{6}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/square_CCCC/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/square_CCCC/comparison/conv_2x3_cmame.jpg}
   \caption{四边固支方板（CCCC）前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sq_CCCC_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_CCCC/comparison/CCCC_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{四边固支方板自由振动前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_CCCC/comparison/CCCC_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{四边固支方板第 1--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:cccc_vib_modes_p1}
 \end{figure}
 
@@ -208,12 +210,14 @@ Mode 6 & \textbf{132.205} & \mred{132.}465 & 60.341 & $2.72\times 10^{4}$ & $1.1
 \subsubsection{四边简支方板（SSSS）}
 \label{sec:vib_ssss}
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边简支方板（SSSS） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case02}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{19.739} & \mred{19.7}43 & 3.751 & 42.698 & $1.75\times 10^{5}$ \\
 Mode 2 & \textbf{49.348} & \mred{49.3}72 & 4.899 & 55.858 & $3.75\times 10^{5}$ \\
@@ -222,21 +226,21 @@ Mode 4 & \textbf{78.957} & 79.020 & 19.741 & 224.367 & $6.14\times 10^{5}$ \\
 Mode 5 & \textbf{98.696} & \mred{98.}795 & 25.721 & 440.869 & $8.10\times 10^{5}$ \\
 Mode 6 & \textbf{98.696} & \mred{98.}795 & 48.424 & 507.913 & $8.87\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/square_SSSS/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/square_SSSS/comparison/conv_2x3_cmame.jpg}
   \caption{四边简支方板（SSSS）前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sq_SSSS_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_SSSS/comparison/SSSS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{四边简支方板自由振动前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_SSSS/comparison/SSSS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{四边简支方板第 1--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:ssss_vib_modes}
 \end{figure}
 
@@ -245,12 +249,14 @@ Mode 6 & \textbf{98.696} & \mred{98.}795 & 48.424 & 507.913 & $8.87\times 10^{5}
 \FloatBarrier
 \subsubsection{一边自由一边固支两边简支方板（FSCS）}
 \label{sec:vib_fscs}
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{一边自由一边固支两边简支方板（FSCS） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case03}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{12.687} & \mred{12.6}91 & \mred{12.68}9 & 606.096 & $1.19\times 10^{5}$ \\
 Mode 2 & \textbf{33.065} & \mred{33.0}79 & 19.286 & 770.136 & $2.74\times 10^{5}$ \\
@@ -259,40 +265,42 @@ Mode 4 & \textbf{63.015} & \mred{63.0}67 & 41.723 & 914.713 & $4.98\times 10^{5}
 Mode 5 & \textbf{72.398} & \mred{72.}459 & 50.426 & 993.535 & $6.54\times 10^{5}$ \\
 Mode 6 & \textbf{90.612} & \mred{90.}717 & 63.060 & 1028.7 & $7.51\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/square_FSCS/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/square_FSCS/comparison/conv_2x3_cmame.jpg}
   \caption{一边自由一边固支两边简支方板（FSCS）前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sq_FSCS_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_FSCS/comparison/FSCS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{一边自由一边固支两边简支方板自由振动前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–4 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_FSCS/comparison/FSCS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{一边自由一边固支两边简支方板第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:fscs_vib_modes_1_5}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_FSCS/comparison/FSCS_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{一边自由一边固支两边简支方板自由振动前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 5–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_FSCS/comparison/FSCS_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{一边自由一边固支两边简支方板第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:fscs_vib_modes_1_5_part2}
 \end{figure}
 \vspace{6pt}
 \FloatBarrier
 \subsubsection{一边自由三边简支方板（FSSS）}
 \label{sec:vib_fsss}
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{一边自由三边简支方板（FSSS） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case04}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{11.685} & \mred{11.68}7 & \mred{11.68}6 & 42.098 & $1.07\times 10^{5}$ \\
 Mode 2 & \textbf{27.756} & \mred{27.7}63 & 17.215 & 55.778 & $2.41\times 10^{5}$ \\
@@ -301,28 +309,28 @@ Mode 4 & \textbf{59.066} & \mred{59.}106 & 41.216 & 223.334 & $4.52\times 10^{5}
 Mode 5 & \textbf{61.861} & \mred{61.8}93 & 45.849 & 429.758 & $5.91\times 10^{5}$ \\
 Mode 6 & \textbf{90.294} & \mred{90.}397 & 59.099 & 501.371 & $7.03\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/square_FSSS/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/square_FSSS/comparison/conv_2x3_cmame.jpg}
   \caption{一边自由三边简支方板（FSSS）前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sq_FSSS_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_FSSS/comparison/FSSS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{一边自由三边简支方板自由振动前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–4 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_FSSS/comparison/FSSS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{一边自由三边简支方板第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:fsss_vib_modes_1_5}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_FSSS/comparison/FSSS_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{一边自由三边简支方板自由振动前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 5–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/square_FSSS/comparison/FSSS_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{一边自由三边简支方板第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:fsss_vib_modes_1_5_part2}
 \end{figure}
 \vspace{6pt}
@@ -346,19 +354,21 @@ Mode 6 & \textbf{90.294} & \mred{90.}397 & 59.099 & 501.371 & $7.03\times 10^{5}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b15_CCCC/model_and_mesh.jpg}
-  \caption{四边固支（CCCC）$\beta=15^\circ$ 菱形斜板自由振动计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/skew_b15_CCCC/model_and_mesh.jpg}
+  \caption{四边固支$\beta=15^\circ$ 菱形斜板自由振动计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
   \label{fig:skew_b15_CCCC_vib_model}
 \end{figure}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边固支斜板（CCCC，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case05}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{3.86912} & \mred{3.8}7166 & \mred{3.8}7166 & 538.91355 & 31816.60109 \\
 Mode 2 & \textbf{7.38591} & \mred{7.3}9362 & \mred{7.3}9361 & 974.28454 & 57055.98881 \\
@@ -367,28 +377,31 @@ Mode 4 & \textbf{11.10083} & \mred{11.1}1623 & \mred{11.1}1622 & 1738.63538 & 85
 Mode 5 & \textbf{14.08105} & 14.10669 & 14.10666 & 2427.80061 & $1.13\times 10^{5}$ \\
 Mode 6 & \textbf{14.70696} & \mred{14.7}3575 & \mred{14.7}3572 & 2875.49588 & $1.20\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b15_CCCC/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b15_CCCC/conv_2x3_cmame.jpg}
   \caption{CCCC 菱形斜板（$\beta=15^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CCCC_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_CCCC_vib_modes} 给出了 $\beta=15^\circ$ 四边固支斜板在 $h/a=10^{-6},\ n=64$ 下前 10 阶（重根合并）模态挠度云图五列对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 与基准解吻合度极高；原始 $\mathrm{DSG3}$ 在非对称单向网格下因强各向异性锁死刚度出现明显模态扭曲与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_CCCC/skew_b15_CCCC_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{四边固支斜板（$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_CCCC/skew_b15_CCCC_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{四边固支斜板（$\beta=15^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CCCC_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_CCCC/skew_b15_CCCC_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{四边固支斜板（$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_CCCC/skew_b15_CCCC_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{四边固支斜板（$\beta=15^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CCCC_vib_modes_part2}
 \end{figure}
 
@@ -399,14 +412,13 @@ Mode 6 & \textbf{14.70696} & \mred{14.7}3575 & \mred{14.7}3572 & 2875.49588 & $1
 
 本节考察四边全固支（CCCC：$w=\varphi_x=\varphi_y=0$）各向同性菱形斜板之自由振动问题。斜板几何参数取边长 $a=b=1$、斜角 $\beta=30^\circ$（与 $y$ 轴夹角），材料参数取 $E=1$、$\nu=0.3$、$\rho=1$、剪力修正系数 $\kappa_s=5/6$，并取零稳定化参数 $\alpha^w=0,\ \alpha^\varphi=0$；厚跨比跨越多个量级（$h/a \in \{10^{-3},\,10^{-4},\,10^{-5},\,10^{-6}\}$），四级结构化网格加密取 $n=8,16,32,64$（对应 $\mathrm{Tri3}$ 单元数 $2n^2$、节点数 $(n+1)^2$，而 $\mathrm{RK3}(r_{\mathrm{opt}})$ 挠度场节点采用 $n_w=n-1$ 之最优约束比配置）。无量纲频率参数定义为 $\bar{\lambda}_j = \omega_j a^2 \sqrt{\rho h / D_b} / \pi^2$，薄板极限前 6 阶精确基准解采用 $N=16$ 阶 Pb-2 Rayleigh--Ritz 法计算（对应 Durvasula 1969 与 Liew--Wang 1993 经典斜板振动基准，基频 $\bar{\lambda}_1 = 4.66984$）。
 
-\subblockhead{计算模型、单向对角线网格与网格方向敏感性对比}
 
 为全面检验各方法在非正交斜板中的网格方向敏感性，本文同时对比了结构化“单向短对角线网格（Left，所有单元均为全 $60^\circ$ 正三角形，如图~\ref{fig:skew_b30_CCCC_vib_model} 所示）”与“交错对角线网格（Alternate）”两种拓扑。表~\ref{tab:skew_b30_CCCC_vib_mesh_ablation} 给出了 $n=64,\ h/a=10^{-6}$ 下两种网格之关键对比结果，图~\ref{fig:ch3_sk_CCCC_b30_conv2x3} 展示了单向 Left 网格下分厚度（$h/a=10^{-3},\,10^{-4},\,10^{-5},\,10^{-6}$ 独立绘制）之前 6 阶频率相对误差收敛曲线。
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b30_CCCC/model_and_mesh.jpg}
-  \caption{四边固支（CCCC）$\beta=30^\circ$ 菱形斜板自由振动计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/skew_b30_CCCC/model_and_mesh.jpg}
+  \caption{四边固支$\beta=30^\circ$ 菱形斜板自由振动计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
   \label{fig:skew_b30_CCCC_vib_model}
 \end{figure}
 
@@ -431,13 +443,15 @@ $\mathrm{FEM(Tri3)}$ & 34134.56 / 196890.4 & 34860.97 / 198099.0 & 4.66984 / 26.
 
 对比结果清晰揭示了经典 $\mathrm{DSG3}$ 单元在斜板问题中的网格方向敏感缺陷：在对称交错（Alternate）网格上，相邻三角形单元因对角线交替倾斜产生局部剪切应变误差抵消，从而掩盖了其极薄板锁死；一旦改用工程中常见的单向对角线（Left）网格，原始 $\mathrm{DSG3}$ 随厚度减薄立刻爆发 $\mathcal{O}(1/h)$ 方向性剪切自锁（$n=64$ 时基频由 $h/a=10^{-3}$ 的 $4.7177$ 飙升至 $h/a=10^{-6}$ 的 $600.345$）。与之形成鲜明对比，本文 $\mathrm{RK3}(r_{\mathrm{opt}})$ 在两种网格与全厚度范围内均呈现完全一致的无锁死收敛特性。以下基于单向 Left 网格给出极薄板（$h/a=10^{-6}$）完整第 1--6 阶收敛数据与模态云图。
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边固支斜板（CCCC，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case06}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{4.66984} & \mred{4.6}7269 & \mred{4.6}7269 & 600.34539 & 34134.56095 \\
 Mode 2 & \textbf{8.26787} & \mred{8.2}7615 & \mred{8.2}7614 & 1085.37093 & 60462.90566 \\
@@ -446,28 +460,31 @@ Mode 4 & \textbf{12.08275} & \mred{12.0}9843 & \mred{12.0}9841 & 1937.02664 & 88
 Mode 5 & \textbf{16.71654} & \mred{16.7}4484 & \mred{16.7}4481 & 2704.66621 & $1.22\times 10^{5}$ \\
 Mode 6 & \textbf{16.75023} & \mred{16.7}7962 & \mred{16.7}7960 & 3203.82410 & $1.23\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b30_CCCC/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b30_CCCC/conv_2x3_cmame.jpg}
   \caption{CCCC 菱形斜板（$\beta=30^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CCCC_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_CCCC_vib_modes} 给出了四边固支斜板在 $h/a=10^{-6},\ n=64$ 下前 10 阶（重根合并）模态挠度云图五列对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 与 $\mathrm{RK3}(1{:}1{:}1)$ 在 $n=64$ 时均与 Pb-2 Ritz 薄板基准完全一致（$\mathrm{MAC}\ge 0.9999$）。值得注意的是，原始 $\mathrm{DSG3}$ 虽然频率数值小于 $\mathrm{FEM(Tri3)}$，但其单向对角线离散引入了强各向异性剪切自锁刚度，导致特征向量发生剧烈斜向扭曲与阶次错乱；反观 $\mathrm{FEM(Tri3)}$ 在全 $60^\circ$ 等边正三角形 Left 网格上之剪切自锁刚度近似呈各向同性标量放大（$\mathbf{K}_{\mathrm{FEM}}\approx \alpha\,\mathbf{K}_{\mathrm{exact}}$），因而虽频率特征值放大数千倍，其特征向量形态仍与基准解高度吻合。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b30_CCCC/skew_b30_CCCC_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{四边固支斜板（$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_CCCC/skew_b30_CCCC_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{四边固支斜板（$\beta=30^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CCCC_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b30_CCCC/skew_b30_CCCC_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{四边固支斜板（$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_CCCC/skew_b30_CCCC_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{四边固支斜板（$\beta=30^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CCCC_vib_modes_part2}
 \end{figure}
 
@@ -480,19 +497,21 @@ Mode 6 & \textbf{16.75023} & \mred{16.7}7962 & \mred{16.7}7960 & 3203.82410 & $1
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b60_CCCC/model_and_mesh.jpg}
-  \caption{四边固支（CCCC）$\beta=60^\circ$ 菱形斜板自由振动计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/skew_b60_CCCC/model_and_mesh.jpg}
+  \caption{四边固支$\beta=60^\circ$ 菱形斜板自由振动计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
   \label{fig:skew_b60_CCCC_vib_model}
 \end{figure}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边固支斜板（CCCC，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case07}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{12.32545} & \mred{12.3}3223 & \mred{12.3}3225 & 1033.18684 & 54505.90764 \\
 Mode 2 & \textbf{18.00689} & \mred{18.0}2835 & \mred{18.0}2838 & 1867.90240 & 93199.94553 \\
@@ -501,28 +520,31 @@ Mode 4 & \textbf{29.53735} & \mred{29.5}9623 & \mred{29.5}9628 & 3331.77783 & $1
 Mode 5 & \textbf{30.88315} & 30.91561 & 30.91567 & 4647.53308 & $1.69\times 10^{5}$ \\
 Mode 6 & \textbf{35.93317} & 36.02042 & 36.02050 & 5509.72726 & $2.02\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b60_CCCC/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b60_CCCC/conv_2x3_cmame.jpg}
   \caption{CCCC 菱形斜板（$\beta=60^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CCCC_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_CCCC_vib_modes} 给出了 $\beta=60^\circ$ 四边固支斜板在 $h/a=10^{-6},\ n=64$ 下前 10 阶（重根合并）模态挠度云图五列对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 与基准解吻合度极高；原始 $\mathrm{DSG3}$ 在非对称单向网格下因强各向异性锁死刚度出现明显模态扭曲与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_CCCC/skew_b60_CCCC_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{四边固支斜板（$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_CCCC/skew_b60_CCCC_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{四边固支斜板（$\beta=60^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CCCC_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_CCCC/skew_b60_CCCC_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{四边固支斜板（$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_CCCC/skew_b60_CCCC_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{四边固支斜板（$\beta=60^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CCCC_vib_modes_part2}
 \end{figure}
 
@@ -531,23 +553,19 @@ Mode 6 & \textbf{35.93317} & 36.02042 & 36.02050 & 5509.72726 & $2.02\times 10^{
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:vib_skew_b15_SSSS}
 
-为进一步检验最优约束比混合法在松弛转角约束边界条件下的极薄板稳定性，本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板自由振动问题。四条外边界均施加软简支边界条件，即仅约束横向挠度 $w=0$ 而保持两个转角分量 $\varphi_1,\varphi_2$ 自由，材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，网格同样采用单向短对角线 \texttt{Left} 三角形划分（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_SSSS_vib_model} 给出了计算模型与离散网格示意图，图~\ref{fig:ch3_sk_SSSS_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+为进一步检验最优约束比混合法在松弛转角约束边界条件下的极薄板稳定性，本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板自由振动问题。四条外边界均施加软简支边界条件，即仅约束横向挠度 $w=0$ 而保持两个转角分量 $\varphi_1,\varphi_2$ 自由，材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，网格同样采用单向短对角线 \texttt{Left} 三角形划分（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_vib_model} 给出了计算模型与离散网格示意图，图~\ref{fig:ch3_sk_SSSS_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b15_SSSS/model_and_mesh.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b15_SSSS_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{四边软简支斜板（SSSS，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case08}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{2.11445} & \mred{2.114}18 & \mred{2.11}376 & 3.87733 & 17894.90724 \\
 Mode 2 & \textbf{4.88417} & \mred{4.88}617 & \mred{4.88}599 & 5.07643 & 37585.49835 \\
@@ -556,28 +574,31 @@ Mode 4 & \textbf{8.00875} & \mred{8.0}1298 & \mred{8.0}1201 & 20.38157 & 61364.4
 Mode 5 & \textbf{10.53738} & \mred{10.5}4687 & \mred{10.5}4644 & 40.00607 & 84557.91588 \\
 Mode 6 & \textbf{11.03253} & \mred{11.0}4045 & \mred{11.03}907 & 46.13759 & 90877.03267 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b15_SSSS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b15_SSSS/conv_2x3_cmame.jpg}
   \caption{SSSS 菱形斜板（$\beta=15^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_SSSS_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_SSSS_vib_modes} 给出了 $\beta=15^\circ$ 四边软简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现明显的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_SSSS/skew_b15_SSSS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_SSSS/skew_b15_SSSS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_SSSS_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_SSSS/skew_b15_SSSS_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_SSSS/skew_b15_SSSS_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_SSSS_vib_modes_part2}
 \end{figure}
 
@@ -586,23 +607,19 @@ Mode 6 & \textbf{11.03253} & \mred{11.0}4045 & \mred{11.03}907 & 46.13759 & 9087
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:vib_skew_b30_SSSS}
 
-为进一步检验最优约束比混合法在松弛转角约束边界条件下的极薄板稳定性，本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板自由振动问题。四条外边界均施加软简支边界条件，即仅约束横向挠度 $w=0$ 而保持两个转角分量 $\varphi_1,\varphi_2$ 自由，材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，网格同样采用单向短对角线 \texttt{Left} 三角形划分（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_SSSS_vib_model} 给出了计算模型与离散网格示意图，图~\ref{fig:ch3_sk_SSSS_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+为进一步检验最优约束比混合法在松弛转角约束边界条件下的极薄板稳定性，本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板自由振动问题。四条外边界均施加软简支边界条件，即仅约束横向挠度 $w=0$ 而保持两个转角分量 $\varphi_1,\varphi_2$ 自由，材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，网格同样采用单向短对角线 \texttt{Left} 三角形划分（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_vib_model} 给出了计算模型与离散网格示意图，图~\ref{fig:ch3_sk_SSSS_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b30_SSSS/model_and_mesh.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b30_SSSS_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{四边软简支斜板（SSSS，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case09}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{2.52412} & \mred{2.5}1885 & \mred{2.5}1770 & 4.07091 & 18386.79525 \\
 Mode 2 & \textbf{5.33333} & \mred{5.33}546 & \mred{5.33}526 & \mred{5.33}964 & 39006.44009 \\
@@ -611,28 +628,31 @@ Mode 4 & \textbf{8.49428} & \mred{8.49}663 & \mred{8.49}557 & 21.43642 & 62117.3
 Mode 5 & \textbf{12.44444} & \mred{12.4}5530 & \mred{12.4}5459 & 41.95270 & 91099.67284 \\
 Mode 6 & \textbf{12.44444} & \mred{12.4}5532 & \mred{12.4}5477 & 48.52490 & 91100.49092 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b30_SSSS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b30_SSSS/conv_2x3_cmame.jpg}
   \caption{SSSS 菱形斜板（$\beta=30^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_SSSS_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_SSSS_vib_modes} 给出了 $\beta=30^\circ$ 四边软简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现明显的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_SSSS/skew_b30_SSSS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–3 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_SSSS/skew_b30_SSSS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$）第 1--3 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_SSSS_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_SSSS/skew_b30_SSSS_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 4–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_SSSS/skew_b30_SSSS_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$）第 4--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_SSSS_vib_modes_part2}
 \end{figure}
 
@@ -641,23 +661,19 @@ Mode 6 & \textbf{12.44444} & \mred{12.4}5532 & \mred{12.4}5477 & 48.52490 & 9110
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:vib_skew_b60_SSSS}
 
-为进一步检验最优约束比混合法在松弛转角约束边界条件下的极薄板稳定性，本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板自由振动问题。四条外边界均施加软简支边界条件，即仅约束横向挠度 $w=0$ 而保持两个转角分量 $\varphi_1,\varphi_2$ 自由，材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，网格同样采用单向短对角线 \texttt{Left} 三角形划分（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_SSSS_vib_model} 给出了计算模型与离散网格示意图，图~\ref{fig:ch3_sk_SSSS_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+为进一步检验最优约束比混合法在松弛转角约束边界条件下的极薄板稳定性，本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板自由振动问题。四条外边界均施加软简支边界条件，即仅约束横向挠度 $w=0$ 而保持两个转角分量 $\varphi_1,\varphi_2$ 自由，材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，网格同样采用单向短对角线 \texttt{Left} 三角形划分（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_vib_model} 给出了计算模型与离散网格示意图，图~\ref{fig:ch3_sk_SSSS_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b60_SSSS/model_and_mesh.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b60_SSSS_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{四边软简支斜板（SSSS，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case10}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{6.51616} & 6.24609 & 6.23991 & 10.02232 & 26110.39100 \\
 Mode 2 & \textbf{10.63413} & \mred{10.63}943 & \mred{10.63}891 & 13.29049 & 57731.64116 \\
@@ -666,28 +682,31 @@ Mode 4 & \textbf{19.88862} & 19.90935 & 19.90843 & 53.41851 & 84467.14806 \\
 Mode 5 & \textbf{21.23878} & 20.71906 & 20.71171 & 102.78487 & $1.21\times 10^{5}$ \\
 Mode 6 & \textbf{25.24537} & \mred{25.2}3177 & \mred{25.2}3006 & 120.95348 & $1.48\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b60_SSSS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b60_SSSS/conv_2x3_cmame.jpg}
   \caption{SSSS 菱形斜板（$\beta=60^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_SSSS_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_SSSS_vib_modes} 给出了 $\beta=60^\circ$ 四边软简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现明显的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_SSSS/skew_b60_SSSS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_SSSS/skew_b60_SSSS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_SSSS_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_SSSS/skew_b60_SSSS_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_SSSS/skew_b60_SSSS_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_SSSS_vib_modes_part2}
 \end{figure}
 
@@ -696,23 +715,19 @@ Mode 6 & \textbf{25.24537} & \mred{25.2}3177 & \mred{25.2}3006 & 120.95348 & $1.
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:vib_skew_b15_CFFF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）自由振动问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CFFF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFFF_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）自由振动问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFFF_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b15_CFFF/model_and_mesh.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=15^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b15_CFFF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{悬臂斜板（CFFF，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case11}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{0.36306} & \mred{0.363}11 & \mred{0.3630}7 & \mred{0.3}8513 & 2723.89600 \\
 Mode 2 & \textbf{0.88116} & \mred{0.881}39 & \mred{0.881}33 & 1.47676 & 8560.62993 \\
@@ -721,28 +736,31 @@ Mode 4 & \textbf{2.66798} & \mred{2.66}894 & \mred{2.66}862 & 5.56695 & 21283.66
 Mode 5 & \textbf{3.43087} & \mred{3.43}263 & \mred{3.43}224 & 6.71855 & 32862.17228 \\
 Mode 6 & \textbf{5.27486} & \mred{5.27}789 & \mred{5.27}730 & 12.74900 & 40398.06198 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b15_CFFF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b15_CFFF/conv_2x3_cmame.jpg}
   \caption{CFFF 菱形斜板（$\beta=15^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CFFF_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_CFFF_vib_modes} 给出了 $\beta=15^\circ$ 悬臂斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_CFFF/skew_b15_CFFF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_CFFF/skew_b15_CFFF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=15^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CFFF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_CFFF/skew_b15_CFFF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_CFFF/skew_b15_CFFF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=15^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CFFF_vib_modes_part2}
 \end{figure}
 
@@ -751,23 +769,19 @@ Mode 6 & \textbf{5.27486} & \mred{5.27}789 & \mred{5.27}730 & 12.74900 & 40398.0
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:vib_skew_b30_CFFF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）自由振动问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CFFF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFFF_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）自由振动问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFFF_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b30_CFFF/model_and_mesh.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=30^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b30_CFFF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{悬臂斜板（CFFF，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case12}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{0.39805} & \mred{0.39805} & \mred{0.39}799 & 0.46306 & 2918.55500 \\
 Mode 2 & \textbf{0.95345} & \mred{0.953}74 & \mred{0.953}65 & 1.28843 & 8442.90250 \\
@@ -776,28 +790,31 @@ Mode 4 & \textbf{2.62748} & \mred{2.62}863 & \mred{2.62}810 & 4.71960 & 22134.86
 Mode 5 & \textbf{4.18780} & \mred{4.18}980 & \mred{4.18}924 & 8.35916 & 34870.77970 \\
 Mode 6 & \textbf{5.13035} & \mred{5.13}292 & \mred{5.13}223 & 10.79099 & 39358.95284 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b30_CFFF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b30_CFFF/conv_2x3_cmame.jpg}
   \caption{CFFF 菱形斜板（$\beta=30^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CFFF_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_CFFF_vib_modes} 给出了 $\beta=30^\circ$ 悬臂斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_CFFF/skew_b30_CFFF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_CFFF/skew_b30_CFFF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=30^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CFFF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_CFFF/skew_b30_CFFF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_CFFF/skew_b30_CFFF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=30^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CFFF_vib_modes_part2}
 \end{figure}
 
@@ -806,23 +823,19 @@ Mode 6 & \textbf{5.13035} & \mred{5.13}292 & \mred{5.13}223 & 10.79099 & 39358.9
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:vib_skew_b60_CFFF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）自由振动问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CFFF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFFF_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）自由振动问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFFF_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b60_CFFF/model_and_mesh.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=60^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b60_CFFF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{悬臂斜板（CFFF，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case13}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{0.53197} & \mred{0.53}201 & \mred{0.531}84 & 0.73494 & 4010.29689 \\
 Mode 2 & \textbf{1.62680} & \mred{1.62}299 & \mred{1.62}277 & 1.94310 & 10395.97055 \\
@@ -831,28 +844,31 @@ Mode 4 & \textbf{4.59254} & \mred{4.59}335 & \mred{4.592}49 & 8.38913 & 35519.58
 Mode 5 & \textbf{5.98458} & \mred{5.98}975 & \mred{5.98}760 & 9.58577 & 44167.32693 \\
 Mode 6 & \textbf{8.16825} & \mred{8.1}7449 & \mred{8.1}7220 & 15.62658 & 54811.01608 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b60_CFFF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b60_CFFF/conv_2x3_cmame.jpg}
   \caption{CFFF 菱形斜板（$\beta=60^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CFFF_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_CFFF_vib_modes} 给出了 $\beta=60^\circ$ 悬臂斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_CFFF/skew_b60_CFFF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_CFFF/skew_b60_CFFF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=60^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CFFF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_CFFF/skew_b60_CFFF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_CFFF/skew_b60_CFFF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=60^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CFFF_vib_modes_part2}
 \end{figure}
 
@@ -861,23 +877,19 @@ Mode 6 & \textbf{8.16825} & \mred{8.1}7449 & \mred{8.1}7220 & 15.62658 & 54811.0
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:vib_skew_b15_CFCF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CFCF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFCF_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFCF_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b15_CFCF/model_and_mesh.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b15_CFCF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case14}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{2.36509} & \mred{2.36}654 & \mred{2.36}629 & 2.43182 & 18702.20616 \\
 Mode 2 & \textbf{2.76850} & \mred{2.7}7072 & \mred{2.7}7023 & 6.71138 & 23590.72789 \\
@@ -886,28 +898,31 @@ Mode 4 & \textbf{6.53408} & \mred{6.5}4208 & \mred{6.5}4120 & 21.84333 & 51892.2
 Mode 5 & \textbf{7.12790} & \mred{7.1}3796 & \mred{7.1}3643 & 32.73115 & 59692.26951 \\
 Mode 6 & \textbf{8.02432} & \mred{8.0}3070 & \mred{8.0}3026 & 45.88508 & 63576.89826 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b15_CFCF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b15_CFCF/conv_2x3_cmame.jpg}
   \caption{CFCF 菱形斜板（$\beta=15^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CFCF_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_CFCF_vib_modes} 给出了 $\beta=15^\circ$ 对边固支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_CFCF/skew_b15_CFCF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_CFCF/skew_b15_CFCF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CFCF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_CFCF/skew_b15_CFCF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_CFCF/skew_b15_CFCF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CFCF_vib_modes_part2}
 \end{figure}
 
@@ -916,23 +931,19 @@ Mode 6 & \textbf{8.02432} & \mred{8.0}3070 & \mred{8.0}3026 & 45.88508 & 63576.8
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:vib_skew_b30_CFCF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CFCF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFCF_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFCF_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b30_CFCF/model_and_mesh.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b30_CFCF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case15}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{2.77531} & \mred{2.77}715 & \mred{2.77}671 & 3.02425 & 20677.04381 \\
 Mode 2 & \textbf{3.09397} & \mred{3.09}684 & \mred{3.09}612 & 8.34847 & 24537.98347 \\
@@ -941,28 +952,31 @@ Mode 4 & \textbf{7.48794} & \mred{7.4}9759 & \mred{7.4}9573 & 27.17331 & 56503.1
 Mode 5 & \textbf{8.19499} & 8.20823 & 8.20566 & 40.71797 & 63719.80988 \\
 Mode 6 & \textbf{8.63440} & \mred{8.6}4199 & \mred{8.6}4173 & 57.08175 & 65266.43975 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b30_CFCF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b30_CFCF/conv_2x3_cmame.jpg}
   \caption{CFCF 菱形斜板（$\beta=30^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CFCF_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_CFCF_vib_modes} 给出了 $\beta=30^\circ$ 对边固支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_CFCF/skew_b30_CFCF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_CFCF/skew_b30_CFCF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CFCF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_CFCF/skew_b30_CFCF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_CFCF/skew_b30_CFCF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CFCF_vib_modes_part2}
 \end{figure}
 
@@ -971,23 +985,19 @@ Mode 6 & \textbf{8.63440} & \mred{8.6}4199 & \mred{8.6}4173 & 57.08175 & 65266.4
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:vib_skew_b60_CFCF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CFCF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFCF_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CFCF_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b60_CFCF/model_and_mesh.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b60_CFCF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case16}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{5.77143} & \mred{5.77}340 & \mred{5.77}094 & 9.07460 & 34551.03440 \\
 Mode 2 & \textbf{5.82922} & \mred{5.8}3537 & \mred{5.8}3314 & 25.04555 & 35386.52769 \\
@@ -996,28 +1006,31 @@ Mode 4 & \textbf{11.72275} & \mred{11.7}3533 & \mred{11.7}3157 & 81.51932 & 7935
 Mode 5 & \textbf{14.73028} & \mred{14.7}1588 & \mred{14.7}1237 & 122.15331 & 95871.38269 \\
 Mode 6 & \textbf{19.63597} & \mred{19.6}7234 & \mred{19.6}6557 & 171.24451 & $1.03\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b60_CFCF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b60_CFCF/conv_2x3_cmame.jpg}
   \caption{CFCF 菱形斜板（$\beta=60^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CFCF_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_CFCF_vib_modes} 给出了 $\beta=60^\circ$ 对边固支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_CFCF/skew_b60_CFCF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_CFCF/skew_b60_CFCF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CFCF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_CFCF/skew_b60_CFCF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_CFCF/skew_b60_CFCF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CFCF_vib_modes_part2}
 \end{figure}
 
@@ -1026,23 +1039,19 @@ Mode 6 & \textbf{19.63597} & \mred{19.6}7234 & \mred{19.6}6557 & 171.24451 & $1.
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:vib_skew_b15_SFSF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_SFSF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_SFSF_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_SFSF_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b15_SFSF/model_and_mesh.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b15_SFSF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case17}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{1.03335} & \mred{1.033}50 & \mred{1.0333}6 & \mred{1.0}7065 & 8551.44496 \\
 Mode 2 & \textbf{1.67052} & \mred{1.670}28 & \mred{1.6}6995 & 4.29258 & 15535.50869 \\
@@ -1051,28 +1060,31 @@ Mode 4 & \textbf{4.19867} & 4.20060 & \mred{4.19}996 & 5.41993 & 34666.99408 \\
 Mode 5 & \textbf{5.13387} & \mred{5.13}481 & \mred{5.133}47 & 9.66977 & 47423.22941 \\
 Mode 6 & \textbf{6.71950} & \mred{6.7}2300 & \mred{6.7}2218 & 17.23171 & 51684.85844 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b15_SFSF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b15_SFSF/conv_2x3_cmame.jpg}
   \caption{SFSF 菱形斜板（$\beta=15^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_SFSF_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_SFSF_vib_modes} 给出了 $\beta=15^\circ$ 对边简支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_SFSF/skew_b15_SFSF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_SFSF/skew_b15_SFSF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_SFSF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_SFSF/skew_b15_SFSF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_SFSF/skew_b15_SFSF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_SFSF_vib_modes_part2}
 \end{figure}
 
@@ -1081,23 +1093,19 @@ Mode 6 & \textbf{6.71950} & \mred{6.7}2300 & \mred{6.7}2218 & 17.23171 & 51684.8
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:vib_skew_b30_SFSF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_SFSF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_SFSF_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_SFSF_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b30_SFSF/model_and_mesh.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b30_SFSF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case18}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{1.23070} & \mred{1.230}42 & \mred{1.230}13 & 1.32445 & 9501.69487 \\
 Mode 2 & \textbf{1.79369} & \mred{1.79}180 & \mred{1.79}102 & 5.16842 & 15699.68348 \\
@@ -1106,28 +1114,31 @@ Mode 4 & \textbf{5.00464} & \mred{5.004}85 & \mred{5.00}317 & 5.33934 & 38257.06
 Mode 5 & \textbf{6.21031} & \mred{6.2}0452 & \mred{6.2}0116 & 12.02468 & 50435.96662 \\
 Mode 6 & \textbf{6.64466} & \mred{6.64}772 & \mred{6.64}709 & 20.74873 & 51181.05443 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b30_SFSF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b30_SFSF/conv_2x3_cmame.jpg}
   \caption{SFSF 菱形斜板（$\beta=30^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_SFSF_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_SFSF_vib_modes} 给出了 $\beta=30^\circ$ 对边简支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_SFSF/skew_b30_SFSF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_SFSF/skew_b30_SFSF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_SFSF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_SFSF/skew_b30_SFSF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_SFSF/skew_b30_SFSF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_SFSF_vib_modes_part2}
 \end{figure}
 
@@ -1136,23 +1147,19 @@ Mode 6 & \textbf{6.64466} & \mred{6.64}772 & \mred{6.64}709 & 20.74873 & 51181.0
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:vib_skew_b60_SFSF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_SFSF_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_SFSF_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_SFSF_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b60_SFSF/model_and_mesh.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b60_SFSF_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case19}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{2.54803} & \mred{2.5}2955 & \mred{2.5}2612 & 3.74881 & 16265.59492 \\
 Mode 2 & \textbf{2.67976} & \mred{2.6}5363 & \mred{2.6}4856 & 9.89272 & 21342.28156 \\
@@ -1161,28 +1168,31 @@ Mode 4 & \textbf{7.31024} & 7.27469 & 7.26527 & 16.01636 & 58646.12303 \\
 Mode 5 & \textbf{10.13465} & \mred{10.13}075 & \mred{10.1}2680 & 35.80560 & 70493.25678 \\
 Mode 6 & \textbf{13.67806} & \mred{13.6}0699 & 13.58798 & 41.15036 & 76876.75721 \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b60_SFSF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b60_SFSF/conv_2x3_cmame.jpg}
   \caption{SFSF 菱形斜板（$\beta=60^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_SFSF_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_SFSF_vib_modes} 给出了 $\beta=60^\circ$ 对边简支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_SFSF/skew_b60_SFSF_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_SFSF/skew_b60_SFSF_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_SFSF_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_SFSF/skew_b60_SFSF_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_SFSF/skew_b60_SFSF_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_SFSF_vib_modes_part2}
 \end{figure}
 
@@ -1191,23 +1201,19 @@ Mode 6 & \textbf{13.67806} & \mred{13.6}0699 & 13.58798 & 41.15036 & 76876.75721
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:vib_skew_b15_CSCS}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$）。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CSCS_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CSCS_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$）。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CSCS_b15_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b15_CSCS/model_and_mesh.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b15_CSCS_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case20}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{3.11023} & \mred{3.11}185 & \mred{3.11}174 & 267.69749 & 25734.99252 \\
 Mode 2 & \textbf{5.74520} & \mred{5.74}884 & \mred{5.74}875 & 584.76818 & 45457.68315 \\
@@ -1216,28 +1222,31 @@ Mode 4 & \textbf{9.52889} & \mred{9.5}3857 & \mred{9.5}3823 & 1166.54281 & 72631
 Mode 5 & \textbf{11.34735} & \mred{11.3}6039 & \mred{11.3}5984 & 1262.90580 & 94797.71005 \\
 Mode 6 & \textbf{13.91229} & \mred{13.9}3067 & \mred{13.9}3028 & 1879.00283 & $1.04\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b15_CSCS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b15_CSCS/conv_2x3_cmame.jpg}
   \caption{CSCS 菱形斜板（$\beta=15^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CSCS_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_CSCS_vib_modes} 给出了 $\beta=15^\circ$ 对边固支对边简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_CSCS/skew_b15_CSCS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_CSCS/skew_b15_CSCS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CSCS_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch03_free_vibration/figures/skew_b15_CSCS/skew_b15_CSCS_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b15_CSCS/skew_b15_CSCS_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CSCS_vib_modes_part2}
 \end{figure}
 
@@ -1246,23 +1255,19 @@ Mode 6 & \textbf{13.91229} & \mred{13.9}3067 & \mred{13.9}3028 & 1879.00283 & $1
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:vib_skew_b30_CSCS}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$）。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CSCS_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CSCS_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$）。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CSCS_b30_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b30_CSCS/model_and_mesh.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b30_CSCS_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case21}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{3.74424} & \mred{3.74}612 & \mred{3.74}594 & 298.35619 & 27369.59729 \\
 Mode 2 & \textbf{6.51131} & \mred{6.51}529 & \mred{6.51}520 & 650.98218 & 47616.31080 \\
@@ -1271,28 +1276,31 @@ Mode 4 & \textbf{10.21091} & \mred{10.2}2057 & \mred{10.2}2026 & 1299.80943 & 74
 Mode 5 & \textbf{13.95029} & \mred{13.9}6581 & \mred{13.9}6507 & 1407.32346 & $1.02\times 10^{5}$ \\
 Mode 6 & \textbf{14.45829} & \mred{14.4}7640 & \mred{14.4}7602 & 2093.09536 & $1.06\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b30_CSCS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b30_CSCS/conv_2x3_cmame.jpg}
   \caption{CSCS 菱形斜板（$\beta=30^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CSCS_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_CSCS_vib_modes} 给出了 $\beta=30^\circ$ 对边固支对边简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_CSCS/skew_b30_CSCS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_CSCS/skew_b30_CSCS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CSCS_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch03_free_vibration/figures/skew_b30_CSCS/skew_b30_CSCS_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b30_CSCS/skew_b30_CSCS_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CSCS_vib_modes_part2}
 \end{figure}
 
@@ -1301,23 +1309,19 @@ Mode 6 & \textbf{14.45829} & \mred{14.4}7640 & \mred{14.4}7602 & 2093.09536 & $1
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:vib_skew_b60_CSCS}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$）。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CSCS_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CSCS_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）自由振动问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$）。材料参数取 $E=1.0$、$\nu=0.3$、$\rho=1.0$、$\kappa_s=5/6$，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_vib_model} 给出了几何模型与离散网格示意图，图~\ref{fig:ch3_sk_CSCS_b60_conv2x3} 展示了 $n=64$ 下四种方法在 $h/a=10^{-3}$ 至 $10^{-6}$ 跨厚度扫描中的频率演变规律。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch03_free_vibration/figures/skew_b60_CSCS/model_and_mesh.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$，单向 Left 网格）自由振动几何模型与计算网格}
-  \label{fig:skew_b60_CSCS_vib_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case22}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{9.76490} & \mred{9.7}5529 & \mred{9.7}5403 & 514.25914 & 42989.06560 \\
 Mode 2 & \textbf{13.90801} & \mred{13.9}1502 & \mred{13.9}1485 & 1117.87464 & 71550.40016 \\
@@ -1326,28 +1330,31 @@ Mode 4 & \textbf{24.09949} & 24.12192 & 24.12123 & 2238.95132 & $1.13\times 10^{
 Mode 5 & \textbf{27.17618} & \mred{27.17}291 & \mred{27.17}148 & 2422.81888 & $1.44\times 10^{5}$ \\
 Mode 6 & \textbf{30.30321} & \mred{30.3}5821 & \mred{30.3}5685 & 3600.55726 & $1.65\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch03_free_vibration/figures/skew_b60_CSCS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/skew_b60_CSCS/conv_2x3_cmame.jpg}
   \caption{CSCS 菱形斜板（$\beta=60^\circ$）自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_sk_CSCS_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_CSCS_vib_modes} 给出了 $\beta=60^\circ$ 对边固支对边简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表自由振动模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 所得各阶振型节线与 Pb-2 Ritz 参考振型高度一致，而 $\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 在中高阶模态中均出现显著的振型畸变与阶次错位。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_CSCS/skew_b60_CSCS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_CSCS/skew_b60_CSCS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$）第 1--4 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CSCS_vib_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch03_free_vibration/figures/skew_b60_CSCS/skew_b60_CSCS_vib_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$，单向 Left 网格）自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/skew_b60_CSCS/skew_b60_CSCS_vib_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$）第 5--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CSCS_vib_modes_part2}
 \end{figure}
 
@@ -1369,14 +1376,13 @@ Mode 6 & \textbf{30.30321} & \mred{30.3}5821 & \mred{30.3}5685 & 3600.55726 & $1
 
 本节研究周边全固支各向同性实心薄圆板之自由振动问题，半径 $R=1$、厚径比 $h/R=10^{-6}$、弹性模量 $E=1$、泊松比 $\nu=0.3$、质量密度 $\rho=1$、剪力修正系数 $\kappa_s=5/6$，并取稳定化参数 $\alpha^w=0,\ \alpha^\varphi=0$。薄圆板自由振动精确解析特征值 $\lambda^2 = \omega R^2 \sqrt{\rho h / D_b}$ 由 Leissa~\cite{leissa1969vibration} 特征方程 $J_n(\lambda)I_{n+1}(\lambda)+I_n(\lambda)J_{n+1}(\lambda)=0$ 给出，本文所有数值结果均直接以该精确解析解作为基准进行收敛性验证。
 
-\subblockhead{计算模型、对称边界条件与网格离散}
 
 因固支实心圆板相对于 $x$ 轴与 $y$ 轴均具有双轴几何对称性，取第一象限四分之一圆域 $\Omega_{1/4}=\{(x,y)\mid x\ge 0,\ y\ge 0,\ x^2+y^2\le R^2\}$ 建立三区 O 型结构化 $\mathrm{Tri3}$ 网格（内核正方形边长 $a_0=0.45R$ 与两个外围环扇区，彻底避免圆心极点处退化三角形单元），如图~\ref{fig:circle_C_model_mesh} 所示。外圆弧边界 $r=R$ 施加全固支约束 $w=\varphi_x=\varphi_y=0$；沿两条对称轴 $\Gamma_x\ (y=0)$ 与 $\Gamma_y\ (x=0)$，依 Mindlin 板双轴对称分解理论~\cite{gorman1996free} 分别施加对称条件（强制法向转角 $\varphi_n=0$，剪力与扭矩自然为零）或反对称条件（强制挠度 $w=0$ 及切向转角 $\varphi_s=0$，法向弯矩自然为零），由此组合成双对称（SS）、对称—反对称（SA）、反对称—对称（AS）及双反对称（AA）四组子问题，经镜像还原后即可无遗漏地覆盖全圆前 6 阶固有模态。具体边界组合与四级网格加密规模（$n=8,16,32,64$，单元数 $6n^2$、节点数 $3n^2+4n+1$）列于表~\ref{tab:circle_C_sym_bc}。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch03_free_vibration/figures/circle_C/model_and_mesh.jpg}
-  \caption{固支实心圆板四分之一计算模型与三区结构化网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/circle_C/model_and_mesh.jpg}
+  \caption{实心圆板四分之一计算模型与三区结构化网格示意图}
   \label{fig:circle_C_model_mesh}
 \end{figure}
 
@@ -1398,13 +1404,15 @@ Mode 6 & \textbf{30.30321} & \mred{30.3}5821 & \mred{30.3}5685 & 3600.55726 & $1
 }
 \end{table}
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{固支实心圆板 $64\times 64$ 网格前 6 阶无量纲频率对比（$h/R=10^{-6}$）}
+  \label{tab:ch3_n64_case23}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{10.21583} & \mred{10.21}686 & \mred{10.21}647 & 185.84258 & $4.20\times 10^{4}$ \\
 Mode 2 & \textbf{21.26040} & \mred{21.26}342 & \mred{21.26}284 & 592.64580 & $8.76\times 10^{4}$ \\
@@ -1413,24 +1421,24 @@ Mode 4 & \textbf{34.87704} & \mred{34.8}8224 & \mred{34.8}8219 & 609.95151 & $1.
 Mode 5 & \textbf{34.87704} & \mred{34.8}8568 & \mred{34.8}8300 & 836.04291 & $1.64\times 10^{5}$ \\
 Mode 6 & \textbf{39.77115} & \mred{39.77}816 & \mred{39.77}702 & 909.62390 & $1.66\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/circle_C/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/circle_C/conv_2x3_cmame.jpg}
   \caption{固支实心圆板自由振动前 6 阶双对数网格收敛曲线对比（$h/R=10^{-6}$）}
   \label{fig:ch3_circ_C_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）}
 
 对重根模态各取一阶代表并将四分之一计算域还原为全圆板，在 $n=64$ 网格下所得四种方法之前 6 阶（含重根）模态挠度云图与解析解对比如图~\ref{fig:circle_C_modes} 所示。各子图下方标注对应无量纲特征值 $\lambda^2$，图中可见在极薄圆板（$h/R=10^{-6}$）下，$\mathrm{RK3}(r_{\mathrm{opt}})$ 仍能精确重现各阶节线与节圆分布且无剪切自锁；$\mathrm{DSG3}$ 与常规 $\mathrm{FEM(Tri3)}$ 均出现显著剪切自锁（第 1 阶频率分别偏高至 $185.84$ 与 $4.20\times 10^{4}$）并伴随高阶模态顺序错位。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch03_free_vibration/figures/circle_C/circle_C_vib_n64_modes_6rows_v5.jpg}
-  \caption{固支实心圆板自由振动代表模态挠度云图对比}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/circle_C/circle_C_vib_n64_modes_6rows_v5.jpg}
+  \caption{固支实心圆板前 6 阶自由振动模态挠度云图对比（$h/R=10^{-6},\ n=64$）}
   \label{fig:circle_C_modes}
 \end{figure}
 
@@ -1438,23 +1446,19 @@ Mode 6 & \textbf{39.77115} & \mred{39.77}816 & \mred{39.77}702 & 909.62390 & $1.
 \subsubsection{简支实心圆板}
 \label{sec:vib_circle_S1}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/circle_S1/model_and_mesh.jpg}
-  \caption{硬简支实心圆板自由振动计算模型与 $\mathrm{Tri3}$ 网格示意图}
-  \label{fig:circle_S1_vib_model_mesh}
-\end{figure}
 
 
 本节进一步考察周边简支（S2 硬简支边界，与斜板 S1 软简支边界相区分：$r=R$ 处强制施加 $w=0$ 与切向转角 $\varphi_s=0$，法向弯矩 $M_n=0$ 自然满足）各向同性实心极薄圆板之自由振动问题。几何、材料参数与离散配置与第~\ref{sec:vib_circle}~节一致：$R=1$、$E=1$、$\nu=0.3$、$\rho=1$、$\kappa_s=5/6$、$\alpha^w=0,\ \alpha^\varphi=0$，并将厚径比推进至极薄板极限 $h/R=10^{-6}$ 以严格检验各方法之抗剪切自锁能力；计算域同样采用图~\ref{fig:circle_C_model_mesh} 所示四分之一圆域三区 O 型结构化 $\mathrm{Tri3}$ 网格与 $\mathrm{SS}/\mathrm{SA}/\mathrm{AS}/\mathrm{AA}$ 对称分解进行四级网格加密（$n=8,16,32,64$）。依据 Leissa~\cite{leissa1969vibration} 经典薄圆板振动理论，简支实心圆板之精确频率特征值 $\lambda^2 = \omega R^2 \sqrt{\rho h / D_b}$ 由超越方程 $J_{n+1}(\lambda)/J_n(\lambda) + I_{n+1}(\lambda)/I_n(\lambda) = 2\lambda/(1-\nu)$ 给出，当 $\nu=0.3$ 时基频特征值为 $\lambda^2_1 = 4.93515$。
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{简支实心圆板 $64\times 64$ 网格前 6 阶无量纲频率对比（$h/R=10^{-6}$）}
+  \label{tab:ch3_n64_case24}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{4.93515} & \mred{4.93}607 & \mred{4.935}41 & 5.39959 & 18430.72 \\
 Mode 2 & \textbf{13.89817} & \mred{13.89}976 & \mred{13.89}905 & 21.18427 & 69604.53 \\
@@ -1463,24 +1467,24 @@ Mode 4 & \textbf{25.61330} & \mred{25.61}547 & \mred{25.61}540 & 29.81012 & $1.0
 Mode 5 & \textbf{25.61330} & \mred{25.61}881 & \mred{25.61}591 & 79.10525 & $1.32\times 10^{5}$ \\
 Mode 6 & \textbf{29.72000} & \mred{29.72}354 & \mred{29.72}272 & 123.10422 & $1.36\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/circle_S1/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/circle_S1/conv_2x3_cmame.jpg}
   \caption{硬简支实心圆板自由振动前 6 阶双对数网格收敛曲线对比（$h/R=10^{-6}$）}
   \label{fig:ch3_circ_S1_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--10 阶模态挠度云图（五列对比，重根合并）（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}
 
 图~\ref{fig:circle_S1_vib_modes} 给出了简支实心圆板在 $h/R=10^{-6},\ n=64$ 下前 6 阶（含重根）代表模态的全圆还原挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 与 $\mathrm{RK3}(1{:}1{:}1)$ 在全部代表模态上均达到 $\mathrm{MAC}=1.0000$，节线与节圆分布与贝塞尔解析解高度一致；原始 $\mathrm{DSG3}$ 在高阶模态中因极薄板剪切自锁出现明显振型畸变与阶次混叠，而常规 $\mathrm{FEM(Tri3)}$ 的模态形态亦受锁死效应严重破坏。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch03_free_vibration/figures/circle_S1/circle_S1_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{简支实心圆板自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/R=10^{-6},\ n=64$，极性对齐解析解）——第 1–10 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/circle_S1/circle_S1_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{简支实心圆板第 1--10 阶自由振动模态挠度云图对比（$h/R=10^{-6},\ n=64$）}
   \label{fig:circle_S1_vib_modes}
 \end{figure}
 
@@ -1506,12 +1510,11 @@ Mode 6 & \textbf{29.72000} & \mred{29.72}354 & \mred{29.72}272 & 123.10422 & $1.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/tri_eq_CCC/model_and_mesh.jpg}
-  \caption{三边固支等边三角形板自由振动计算模型与全等正三角形 $\mathrm{Tri3}$ 网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/tri_eq_CCC/model_and_mesh.jpg}
+  \caption{等边三角形板自由振动计算模型与全等正三角形 $\mathrm{Tri3}$ 网格示意图}
   \label{fig:tri_eq_CCC_vib_model_mesh}
 \end{figure}
 
-\subblockhead{跨厚度抗剪切自锁对比（\texorpdfstring{$h/a = 10^{-3} \to 10^{-6},\ n=64$}{h/a = 1e-3 to 1e-6, n=64}）}
 
 \begin{table}[htbp]
 \centering
@@ -1534,13 +1537,15 @@ $10^{-6}$ (M10) & 48.56431 (+0.440\%) & 48.56430 (+0.440\%) & 17301.64 (357.8$\t
 \end{table}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{三边固支等边三角形板 $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case25}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{10.03282} & \mred{10.0}4639 & \mred{10.0}4639 & 1648.41459 & 73362.54 \\
 Mode 2 & \textbf{19.15028} & \mred{19.1}9244 & \mred{19.1}9244 & 4044.41109 & $1.40\times 10^{5}$ \\
@@ -1549,24 +1554,24 @@ Mode 4 & \textbf{29.91489} & 30.01025 & 30.01024 & 5877.57013 & $2.19\times 10^{
 Mode 5 & \textbf{31.93435} & 32.03713 & 32.03712 & 8723.22762 & $2.34\times 10^{5}$ \\
 Mode 6 & \textbf{31.93435} & 32.03713 & 32.03713 & 8726.57553 & $2.34\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/tri_eq_CCC/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/tri_eq_CCC/conv_2x3_cmame.jpg}
   \caption{三边固支等边三角形板自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_tri_CCC_conv2x3}
 \end{figure}
 
-\subblockhead{代表模态挠度云图对比（\texorpdfstring{$h/a = 10^{-6},\ n=64$}{h/a = 1e-6, n=64}）}
 
 图~\ref{fig:tri_eq_CCC_vib_modes} 给出了三边固支等边三角形板在 $h/a=10^{-6},\ n=64$ 下前 6 阶代表模态的挠度云图对比（二重简并模态对已投影对齐至参考特征子空间）。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 在全部代表模态上均取得 $\mathrm{MAC}=1.0000$，与 $pb\text{-}2$ Ritz 参考振型完全吻合；$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 虽在部分低阶振型上仍保留宏观对称轮廓，但其频率已因极薄板剪切自锁严重失真。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch03_free_vibration/figures/tri_eq_CCC/tri_eq_CCC_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{三边固支等边三角形板自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐参考解）——第 1–10 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/tri_eq_CCC/tri_eq_CCC_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{三边固支等边三角形板第 1--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:tri_eq_CCC_vib_modes}
 \end{figure}
 
@@ -1575,16 +1580,9 @@ Mode 6 & \textbf{31.93435} & 32.03713 & 32.03713 & 8726.57553 & $2.34\times 10^{
 \subsubsection{三边简支等边三角形板}
 \label{sec:tri_eq_SSS_vib}
 
-本节进一步考察三边软简支（$\mathrm{SSS}$，即 S1 简支边界：三条外边 $\Gamma^1\text{--}\Gamma^3$ 仅约束 $w=0$，法向弯矩与切向扭矩自然为零）等边三角形极薄板的自由振动问题。几何尺寸、材料参数、厚度扫描范围（$h/a=10^{-3}\to 10^{-6}$）及全等正三角形 $\mathrm{Tri3}$ 网格加密序列（$n=8,16,32,64$）与三边固支工况一致，计算模型与网格如图~\ref{fig:tri_eq_SSS_vib_model_mesh} 所示。该算例存在经典的 Lamé 闭式解析谱~\cite{leissa1969vibration}：$\bar{\lambda}_{m,n}=\frac{16}{9}(m^2+mn+n^2)\ (m,n\ge 1)$，对应前 6 阶精确基准依次为 $16/3=5.33333$（M1）、$112/9=12.44444$（M2--M3 二重简并）、$64/3=21.33333$（M4）、$208/9=23.11111$（M5--M6）、$304/9=33.77778$（M7--M8）与 $112/3=37.33333$（M9--M10），非常适合精确检验各数值方法在 $D_3$ 对称群简并谱下的保真度与抗剪切自锁能力。
+本节进一步考察三边软简支（$\mathrm{SSS}$，即 S1 简支边界：三条外边 $\Gamma^1\text{--}\Gamma^3$ 仅约束 $w=0$，法向弯矩与切向扭矩自然为零）等边三角形极薄板的自由振动问题。几何尺寸、材料参数、厚度扫描范围（$h/a=10^{-3}\to 10^{-6}$）及全等正三角形 $\mathrm{Tri3}$ 网格加密序列（$n=8,16,32,64$）与三边固支工况一致，计算模型与网格如图~\ref{fig:tri_eq_CCC_vib_model_mesh} 所示。该算例存在经典的 Lamé 闭式解析谱~\cite{leissa1969vibration}：$\bar{\lambda}_{m,n}=\frac{16}{9}(m^2+mn+n^2)\ (m,n\ge 1)$，对应前 6 阶精确基准依次为 $16/3=5.33333$（M1）、$112/9=12.44444$（M2--M3 二重简并）、$64/3=21.33333$（M4）、$208/9=23.11111$（M5--M6）、$304/9=33.77778$（M7--M8）与 $112/3=37.33333$（M9--M10），非常适合精确检验各数值方法在 $D_3$ 对称群简并谱下的保真度与抗剪切自锁能力。
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/tri_eq_SSS/model_and_mesh.jpg}
-  \caption{三边简支等边三角形板自由振动计算模型与全等正三角形 $\mathrm{Tri3}$ 网格示意图}
-  \label{fig:tri_eq_SSS_vib_model_mesh}
-\end{figure}
 
-\subblockhead{跨厚度抗剪切自锁对比（\texorpdfstring{$h/a = 10^{-3} \to 10^{-6},\ n=64$}{h/a = 1e-3 to 1e-6, n=64}）}
 
 \begin{table}[htbp]
 \centering
@@ -1607,13 +1605,15 @@ $10^{-6}$ (M10) & 37.42100 (+0.235\%) & 37.41786 (+0.226\%) & 272.07503 (+628.77
 \end{table}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{三边简支等边三角形板 $64\times 64$ 网格前 6 阶无量纲频率对比（$h/a=10^{-6}$）}
+  \label{tab:ch3_n64_case26}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{5.33333} & \mred{5.33}544 & \mred{5.33}535 & \mred{5.3}4388 & 39006.20 \\
 Mode 2 & \textbf{12.44444} & \mred{12.4}5521 & \mred{12.4}5456 & 21.43714 & 91098.82 \\
@@ -1622,24 +1622,24 @@ Mode 4 & \textbf{21.33333} & \mred{21.3}6708 & \mred{21.3}6486 & 86.99950 & $1.5
 Mode 5 & \textbf{23.11111} & \mred{23.1}4599 & \mred{23.1}4483 & 137.43628 & $1.69\times 10^{5}$ \\
 Mode 6 & \textbf{23.11111} & \mred{23.1}4599 & \mred{23.1}4487 & 200.59840 & $1.69\times 10^{5}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch03_free_vibration/figures/tri_eq_SSS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch03_free_vibration/figures/tri_eq_SSS/conv_2x3_cmame.jpg}
   \caption{三边简支等边三角形板自由振动前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch3_tri_SSS_conv2x3}
 \end{figure}
 
-\subblockhead{代表模态挠度云图对比（\texorpdfstring{$h/a = 10^{-6},\ n=64$}{h/a = 1e-6, n=64}）}
 
 图~\ref{fig:tri_eq_SSS_vib_modes} 给出了三边简支等边三角形板在 $h/a=10^{-6},\ n=64$ 下前 6 阶代表模态挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 与 $\mathrm{RK3}(1{:}1{:}1)$ 在所有代表模态上均与 Lamé 解析振型高度一致（$\mathrm{MAC}=1.0000$）；而 $\mathrm{DSG3}$ 在较高阶模态（第 5、6 阶）因剪切自锁出现明显的节线偏移与振型畸变。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch03_free_vibration/figures/tri_eq_SSS/tri_eq_SSS_vib_h1e-6_n64_modes_part1.jpg}
-  \caption{三边简支等边三角形板自由振动第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐参考解）——第 1–10 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch03_free_vibration/figures/tri_eq_SSS/tri_eq_SSS_vib_h1e-6_n64_modes_part1.jpg}
+  \caption{三边简支等边三角形板第 1--10 阶自由振动模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:tri_eq_SSS_vib_modes}
 \end{figure}
 

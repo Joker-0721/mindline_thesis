@@ -200,7 +200,7 @@ k_r = \frac{N_{\mathrm{cr}} R^2}{D_b},
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/square_CCCC/model_and_mesh.jpg}
+  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/square_CCCC/model_and_mesh.jpg}
   \caption{正方形 Mindlin 板单轴压缩屈曲计算模型与结构化 $\mathrm{Tri3}$ 网格示意图}
   \label{fig:square_buck_model_mesh}
 \end{figure}
@@ -208,12 +208,14 @@ k_r = \frac{N_{\mathrm{cr}} R^2}{D_b},
 \subsubsection{四边固支方板（CCCC）}
 \label{sec:buck_cccc}
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边固支方板（CCCC） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case01}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{10.0739} & \mred{10.}1030 & $3.68\times 10^{-5}$ & $1.63\times 10^{5}$ & $6.76\times 10^{8}$ \\
 Mode 2 & \textbf{11.6101} & \mred{11.61}30 & $7.11\times 10^{-5}$ & $2.14\times 10^{5}$ & $7.53\times 10^{8}$ \\
@@ -222,29 +224,29 @@ Mode 4 & \textbf{24.8906} & \mred{24.}9269 & $2.76\times 10^{-3}$ & $6.95\times 
 Mode 5 & \textbf{26.3732} & \mred{26.}4919 & $9.35\times 10^{-3}$ & $7.34\times 10^{5}$ & $1.76\times 10^{9}$ \\
 Mode 6 & \textbf{26.8326} & \mred{26.}9600 & 0.0249 & $7.73\times 10^{5}$ & $1.87\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/square_CCCC/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/square_CCCC/comparison/conv_2x3_cmame.jpg}
   \caption{四边固支方板（CCCC）单轴屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sq_CCCC_conv2x3}
 \end{figure}
 
 \vspace{4pt}
-\subblockhead{第 1--10 阶屈曲模态挠度云图}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_CCCC/comparison/CCCC_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{四边固支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–4 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_CCCC/comparison/CCCC_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{四边固支方板第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:cccc_buck_modes_1_7}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_CCCC/comparison/CCCC_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{四边固支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 5–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_CCCC/comparison/CCCC_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{四边固支方板第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:cccc_buck_modes_1_7_part2}
 \end{figure}
 \vspace{6pt}
@@ -252,12 +254,14 @@ Mode 6 & \textbf{26.8326} & \mred{26.}9600 & 0.0249 & $7.73\times 10^{5}$ & $1.8
 \subsubsection{四边简支方板（SSSS）}
 \label{sec:buck_ssss}
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边简支方板（SSSS） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case02}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{4.0000} & \mred{4.00}19 & $3.62\times 10^{-5}$ & 11.9298 & $2.98\times 10^{8}$ \\
 Mode 2 & \textbf{6.2500} & \mred{6.2}459 & $6.17\times 10^{-5}$ & 12.0088 & $4.22\times 10^{8}$ \\
@@ -266,41 +270,43 @@ Mode 4 & \textbf{16.0000} & 15.9973 & $1.69\times 10^{-3}$ & 48.3054 & $9.81\tim
 Mode 5 & \textbf{18.0625} & \mred{18.}1062 & $6.02\times 10^{-3}$ & 108.9624 & $1.19\times 10^{9}$ \\
 Mode 6 & \textbf{18.7778} & \mred{18.}8276 & 0.0170 & 109.5694 & $1.33\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/square_SSSS/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/square_SSSS/comparison/conv_2x3_cmame.jpg}
   \caption{四边简支方板（SSSS）单轴屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sq_SSSS_conv2x3}
 \end{figure}
 
 \vspace{4pt}
-\subblockhead{第 1--10 阶屈曲模态挠度云图}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_SSSS/comparison/SSSS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{四边简支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–3 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_SSSS/comparison/SSSS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{四边简支方板第 1--3 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:ssss_buck_modes_1_7}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_SSSS/comparison/SSSS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{四边简支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 4–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_SSSS/comparison/SSSS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{四边简支方板第 4--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:ssss_buck_modes_1_7_part2}
 \end{figure}
 \vspace{6pt}
 \FloatBarrier
 \subsubsection{对边简支对边固支方板（CSCS）}
 \label{sec:buck_cscs}
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{对边简支对边固支方板（CSCS） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case03}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{7.6913} & \mred{7.6}899 & $3.65\times 10^{-5}$ & 3004.3 & $5.36\times 10^{8}$ \\
 Mode 2 & \textbf{8.6045} & \mred{8.6}142 & $6.65\times 10^{-5}$ & $1.14\times 10^{4}$ & $6.09\times 10^{8}$ \\
@@ -309,41 +315,43 @@ Mode 4 & \textbf{18.6186} & \mred{18.6}676 & $2.23\times 10^{-3}$ & $5.68\times 
 Mode 5 & \textbf{22.4224} & \mred{22.}5013 & $7.70\times 10^{-3}$ & $9.65\times 10^{4}$ & $1.47\times 10^{9}$ \\
 Mode 6 & \textbf{22.9608} & \mred{22.9}806 & 0.0210 & $9.82\times 10^{4}$ & $1.66\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/square_CSCS/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/square_CSCS/comparison/conv_2x3_cmame.jpg}
   \caption{对边简支对边固支方板（CSCS）单轴屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sq_CSCS_conv2x3}
 \end{figure}
 
 \vspace{4pt}
-\subblockhead{第 1--10 阶屈曲模态挠度云图}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_CSCS/comparison/CSCS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边简支对边固支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–3 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_CSCS/comparison/CSCS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边简支对边固支方板第 1--3 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:cscs_buck_modes_1_5}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_CSCS/comparison/CSCS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边简支对边固支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 4–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_CSCS/comparison/CSCS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边简支对边固支方板第 4--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:cscs_buck_modes_1_5_part2}
 \end{figure}
 \vspace{6pt}
 \FloatBarrier
 \subsubsection{一边自由一边固支两边简支方板（FSCS）}
 \label{sec:buck_fscs}
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{一边自由一边固支两边简支方板（FSCS） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case04}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{1.6525} & \mred{1.65}36 & $9.52\times 10^{-4}$ & 538.1981 & $1.39\times 10^{8}$ \\
 Mode 2 & \textbf{4.4633} & \mred{4.46}16 & $6.52\times 10^{-3}$ & 557.1099 & $2.83\times 10^{8}$ \\
@@ -352,41 +360,43 @@ Mode 4 & \textbf{10.1912} & \mred{10.19}08 & 0.1713 & 703.6295 & $7.78\times 10^
 Mode 5 & \textbf{11.2238} & \mred{11.2}329 & 0.5256 & 826.8661 & $8.52\times 10^{8}$ \\
 Mode 6 & \textbf{14.2820} & \mred{14.}3233 & 0.6376 & 865.3277 & $9.99\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/square_FSCS/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/square_FSCS/comparison/conv_2x3_cmame.jpg}
   \caption{一边自由一边固支两边简支方板（FSCS）单轴屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sq_FSCS_conv2x3}
 \end{figure}
 
 \vspace{4pt}
-\subblockhead{第 1--10 阶屈曲模态挠度云图}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_FSCS/comparison/FSCS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{一边自由一边固支两边简支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–4 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_FSCS/comparison/FSCS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{一边自由一边固支两边简支方板第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:fscs_buck_modes_1_5}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_FSCS/comparison/FSCS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{一边自由一边固支两边简支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 5–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_FSCS/comparison/FSCS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{一边自由一边固支两边简支方板第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:fscs_buck_modes_1_5_part2}
 \end{figure}
 \vspace{6pt}
 \FloatBarrier
 \subsubsection{一边自由三边简支方板（FSSS）}
 \label{sec:buck_fsss}
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线}
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{一边自由三边简支方板（FSSS） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case05}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{1.4016} & \mred{1.40}24 & $7.59\times 10^{-4}$ & 11.6949 & $1.14\times 10^{8}$ \\
 Mode 2 & \textbf{4.3558} & \mred{4.35}38 & $5.39\times 10^{-3}$ & 11.9961 & $2.61\times 10^{8}$ \\
@@ -395,29 +405,29 @@ Mode 4 & \textbf{8.9538} & \mred{8.95}10 & 0.1507 & 48.0782 & $6.84\times 10^{8}
 Mode 5 & \textbf{9.2999} & 9.3225 & 0.4748 & 104.2684 & $7.54\times 10^{8}$ \\
 Mode 6 & \textbf{13.5320} & \mred{13.5}678 & 0.6285 & 106.5431 & $8.47\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/square_FSSS/comparison/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/square_FSSS/comparison/conv_2x3_cmame.jpg}
   \caption{一边自由三边简支方板（FSSS）单轴屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sq_FSSS_conv2x3}
 \end{figure}
 
 \vspace{4pt}
-\subblockhead{第 1--10 阶屈曲模态挠度云图}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_FSSS/comparison/FSSS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{一边自由三边简支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 1–4 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_FSSS/comparison/FSSS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{一边自由三边简支方板第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:fsss_buck_modes_1_5}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_FSSS/comparison/FSSS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{一边自由三边简支方板单轴屈曲前十阶模态挠度云图五方法对比（$h/a = 10^{-6}$，$n = 64$，第 5–10 阶）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/square_FSSS/comparison/FSSS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{一边自由三边简支方板第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:fsss_buck_modes_1_5_part2}
 \end{figure}
 \vspace{6pt}
@@ -432,19 +442,21 @@ Mode 6 & \textbf{13.5320} & \mred{13.5}678 & 0.6285 & 106.5431 & $8.47\times 10^
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b15_CCCC/model_and_mesh.jpg}
-  \caption{四边固支（CCCC）$\beta=15^\circ$ 菱形斜板单向受压屈曲计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/skew_b15_CCCC/model_and_mesh.jpg}
+  \caption{四边固支$\beta=15^\circ$ 菱形斜板单向受压屈曲计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
   \label{fig:skew_b15_CCCC_buck_model}
 \end{figure}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边固支斜板（CCCC，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case06}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{10.8347} & \mred{10.8}578 & 0.3186 & $1.77\times 10^{5}$ & $6.63\times 10^{8}$ \\
 Mode 2 & \textbf{12.4007} & \mred{12.40}80 & 0.3198 & $2.32\times 10^{5}$ & $7.40\times 10^{8}$ \\
@@ -453,28 +465,31 @@ Mode 4 & \textbf{25.9411} & 26.0174 & 3.3064 & $7.55\times 10^{5}$ & $1.46\times
 Mode 5 & \textbf{27.0335} & \mred{27.0}929 & 4.7815 & $8.02\times 10^{5}$ & $1.71\times 10^{9}$ \\
 Mode 6 & \textbf{30.4202} & 30.5450 & 4.7849 & $8.41\times 10^{5}$ & $1.86\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b15_CCCC/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_CCCC/conv_2x3_cmame.jpg}
   \caption{CCCC 菱形斜板（$\beta=15^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CCCC_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_CCCC_buck_modes} 给出了 $\beta=15^\circ$ 四边固支斜板在 $h/a=10^{-6},\ n=64$ 下前 6 阶代表屈曲模态之挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 在所有代表模态上均达到 $\mathrm{MAC}\ge 0.9986$，与 Pb-2 Ritz 基准解高度一致；$\mathrm{RK3}(1{:}1{:}1)$ 呈现满域高频棋盘伪振荡（$\mathrm{MAC}=0.0000$）；$\mathrm{DSG3}$ 因单向网格方向性锁死出现严重模态扭曲与阶次混叠（$\mathrm{MAC}\le 0.1134$）；$\mathrm{FEM(Tri3)}$ 虽在 $\beta=15^\circ$ 尚保留部分低阶振型轮廓（$\mathrm{MAC}=0.81\text{--}0.95$），但特征值已锁死放大逾七个量级。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_CCCC/skew_b15_CCCC_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{四边固支斜板（$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_CCCC/skew_b15_CCCC_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{四边固支斜板（$\beta=15^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CCCC_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_CCCC/skew_b15_CCCC_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{四边固支斜板（$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_CCCC/skew_b15_CCCC_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{四边固支斜板（$\beta=15^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CCCC_buck_modes_part2}
 \end{figure}
 
@@ -485,25 +500,26 @@ Mode 6 & \textbf{30.4202} & 30.5450 & 4.7849 & $8.41\times 10^{5}$ & $1.86\times
 
 本节考察四边全固支（CCCC：$w=\varphi_x=\varphi_y=0$）各向同性菱形斜板在 $x$ 向均匀单轴预压荷载（单位压应力幅值 $\sigma_{11}=1,\ \sigma_{22}=\sigma_{12}=0$，对应式~\eqref{eq:buck-global-eigen} 中 $\bar{\sigma}_{11}=-1$）作用下的线性分岔屈曲问题。斜板边长 $a=b=1$、斜角 $\beta=30^\circ$、材料参数 $E=1$、$\nu=0.3$、剪力修正系数 $\kappa_s=5/6$、稳定化参数 $\alpha^w=0,\ \alpha^\varphi=0$；厚跨比覆盖 $h/a \in \{10^{-3},\,10^{-4},\,10^{-5},\,10^{-6}\}$，结构化单向短对角线（Left，全 $60^\circ$ 正三角形）网格按 $n=8,16,32,64$ 四级加密（图~\ref{fig:skew_b30_CCCC_buck_model}）。无量纲临界屈曲系数定义为 $k_j = N_{\mathrm{cr},j} a^2 / (\pi^2 D_b)$，薄板极限前 6 阶基准解采用 $N=16$ 阶 Pb-2 Rayleigh--Ritz 法计算（对应 Durvasula 1970、Wang--Liew--Alwis 1992 及 Kitipornchai 等 1993 经典斜板屈曲基准，首阶临界屈曲系数 $k_1 = 13.5380$）。
 
-\subblockhead{计算模型与不同厚跨比下的收敛特性对比}
 
 图~\ref{fig:skew_b30_CCCC_buck_model} 给出了四边固支菱形斜板单向受压屈曲计算模型及单向 Left 网格离散示意；图~\ref{fig:ch4_sk_CCCC_b30_conv2x3} 给出了 $n=64$ 时四种方法第 1 阶与第 10 阶无量纲屈曲系数相对误差随厚跨比由 $h/a=10^{-3}$ 减薄至 $10^{-6}$ 之演变曲线。由于屈曲临界载荷系数 $k_j \propto \lambda_j$（不像自由振动频率取平方根），剪切自锁在单向网格屈曲问题中呈现更剧烈的 $\mathcal{O}(1/h^2)$ 发散；与此同时，几何刚度矩阵放大了等阶混合法之 LBB 不稳定性，使得 $\mathrm{RK3}(1{:}1{:}1)$ 在全部四级网格与全部厚度下均被低能伪模态彻底淹没。
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b30_CCCC/model_and_mesh.jpg}
-  \caption{四边固支（CCCC）$\beta=30^\circ$ 菱形斜板单向受压屈曲计算模型（$\sigma_{11}=1$）与单向对角线（Left）离散网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/skew_b30_CCCC/model_and_mesh.jpg}
+  \caption{四边固支$\beta=30^\circ$ 菱形斜板单向受压屈曲计算模型（$\sigma_{11}=1$）与单向对角线（Left）离散网格示意图}
   \label{fig:skew_b30_CCCC_buck_model}
 \end{figure}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边固支斜板（CCCC，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case07}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{13.5380} & \mred{13.5}614 & 1.2870 & $2.20\times 10^{5}$ & $7.24\times 10^{8}$ \\
 Mode 2 & \textbf{15.2062} & \mred{15.2}255 & 1.2918 & $2.88\times 10^{5}$ & $8.13\times 10^{8}$ \\
@@ -512,28 +528,31 @@ Mode 4 & \textbf{28.8080} & \mred{28.8}904 & 5.0977 & $9.37\times 10^{5}$ & $1.5
 Mode 5 & \textbf{34.2100} & 34.3137 & 9.1895 & $9.97\times 10^{5}$ & $1.83\times 10^{9}$ \\
 Mode 6 & \textbf{38.5785} & 38.7287 & 9.2061 & $1.04\times 10^{6}$ & $2.07\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b30_CCCC/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_CCCC/conv_2x3_cmame.jpg}
   \caption{CCCC 菱形斜板（$\beta=30^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CCCC_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_CCCC_buck_modes} 给出了四边固支斜板在 $h/a=10^{-6},\ n=64$ 下前 6 阶代表屈曲模态挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 在所有代表模态上均达到 $\mathrm{MAC}\ge 0.9999$，与 Pb-2 Ritz 基准解高度一致；$\mathrm{RK3}(1{:}1{:}1)$ 呈现满域高频棋盘伪振荡（$\mathrm{MAC}=0.0000$）；$\mathrm{DSG3}$ 因单向网格各向异性锁死出现严重模态扭曲与阶次混叠（第 4、6、10 阶 $\mathrm{MAC}\le 0.245$）；$\mathrm{FEM(Tri3)}$ 虽特征值锁死放大逾七个量级，但在全 $60^\circ$ 等边正三角形网格上因各向同性刚度缩放而保留了与基准解一致之振型形态。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b30_CCCC/skew_b30_CCCC_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{四边固支斜板（$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_CCCC/skew_b30_CCCC_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{四边固支斜板（$\beta=30^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CCCC_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b30_CCCC/skew_b30_CCCC_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{四边固支斜板（$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_CCCC/skew_b30_CCCC_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{四边固支斜板（$\beta=30^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CCCC_buck_modes_part2}
 \end{figure}
 
@@ -546,19 +565,21 @@ Mode 6 & \textbf{38.5785} & 38.7287 & 9.2061 & $1.04\times 10^{6}$ & $2.07\times
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b60_CCCC/model_and_mesh.jpg}
-  \caption{四边固支（CCCC）$\beta=60^\circ$ 菱形斜板单向受压屈曲计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/skew_b60_CCCC/model_and_mesh.jpg}
+  \caption{四边固支$\beta=60^\circ$ 菱形斜板单向受压屈曲计算模型与单向对角线（Left）$\mathrm{Tri3}$ / $\mathrm{RK3}(r_{\mathrm{opt}})$ 离散网格示意图}
   \label{fig:skew_b60_CCCC_buck_model}
 \end{figure}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{四边固支斜板（CCCC，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case08}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{38.5615} & \mred{38.5}898 & 7.7106 & $6.57\times 10^{5}$ & $1.49\times 10^{9}$ \\
 Mode 2 & \textbf{40.8504} & \mred{40.8}327 & 8.6158 & $8.55\times 10^{5}$ & $1.69\times 10^{9}$ \\
@@ -567,28 +588,31 @@ Mode 4 & \textbf{62.6293} & 63.2316 & 11.8775 & $2.78\times 10^{6}$ & $2.70\time
 Mode 5 & \textbf{81.4055} & 82.0828 & 17.6731 & $2.97\times 10^{6}$ & $3.49\times 10^{9}$ \\
 Mode 6 & \textbf{84.0631} & 83.8603 & 21.2620 & $3.11\times 10^{6}$ & $3.79\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b60_CCCC/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_CCCC/conv_2x3_cmame.jpg}
   \caption{CCCC 菱形斜板（$\beta=60^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CCCC_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_CCCC_buck_modes} 给出了 $\beta=60^\circ$ 四边固支斜板在 $h/a=10^{-6},\ n=64$ 下前 6 阶代表屈曲模态之挠度云图对比。尤为关键的是，在大斜角 $\beta=60^\circ$ 下单向 Left 网格由非等边 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 三角形构成，不再具备 $\beta=30^\circ$ 全等边正三角形之各向同性锁死刚度对称性，导致常规 $\mathrm{FEM(Tri3)}$ 连屈曲振型亦在高阶完全崩坏（第 4、6、10 阶 $\mathrm{MAC}$ 仅 $0.3666 / 0.1530 / 0.0000$）；原始 $\mathrm{DSG3}$ 振型严重失真（$\mathrm{MAC}\le 0.0687$）；$\mathrm{RK3}(1{:}1{:}1)$ 全面伪模态崩塌（$\mathrm{MAC}=0.0000$）。本文 $\mathrm{RK3}(r_{\mathrm{opt}})$ 成为全场唯一同时保持高精度特征值与高保真屈曲振型（$\mathrm{MAC}\ge 0.9915$）的方法。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_CCCC/skew_b60_CCCC_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{四边固支斜板（$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_CCCC/skew_b60_CCCC_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{四边固支斜板（$\beta=60^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CCCC_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_CCCC/skew_b60_CCCC_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{四边固支斜板（$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 基准解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_CCCC/skew_b60_CCCC_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{四边固支斜板（$\beta=60^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CCCC_buck_modes_part2}
 \end{figure}
 
@@ -597,23 +621,19 @@ Mode 6 & \textbf{84.0631} & 83.8603 & 21.2620 & $3.11\times 10^{6}$ & $3.79\time
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_SSSS}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_SSSS_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b15_SSSS/model_and_mesh.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b15_SSSS_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{四边软简支斜板（SSSS，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case09}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{4.3925} & \mred{4.39}13 & 0.2682 & 9.5838 & $3.01\times 10^{8}$ \\
 Mode 2 & \textbf{6.7182} & \mred{6.71}43 & 0.2688 & 9.6592 & $4.17\times 10^{8}$ \\
@@ -622,28 +642,31 @@ Mode 4 & \textbf{17.2681} & \mred{17.2}969 & 3.0952 & 38.8221 & $9.57\times 10^{
 Mode 5 & \textbf{17.8888} & \mred{17.8}901 & 4.3909 & 87.4361 & $1.21\times 10^{9}$ \\
 Mode 6 & \textbf{21.9862} & 22.0347 & 4.6775 & 88.0566 & $1.29\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b15_SSSS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_SSSS/conv_2x3_cmame.jpg}
   \caption{SSSS 菱形斜板（$\beta=15^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_SSSS_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_SSSS_buck_modes} 给出了 $\beta=15^\circ$ 四边软简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_SSSS/skew_b15_SSSS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_SSSS/skew_b15_SSSS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_SSSS_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_SSSS/skew_b15_SSSS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_SSSS/skew_b15_SSSS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=15^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_SSSS_buck_modes_part2}
 \end{figure}
 
@@ -652,23 +675,19 @@ Mode 6 & \textbf{21.9862} & 22.0347 & 4.6775 & 88.0566 & $1.29\times 10^{9}$ \\
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_SSSS}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_SSSS_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b30_SSSS/model_and_mesh.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b30_SSSS_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{四边软简支斜板（SSSS，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case10}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{5.8679} & \mred{5.8}392 & 1.0379 & 10.5784 & $3.11\times 10^{8}$ \\
 Mode 2 & \textbf{8.4051} & 8.3971 & 1.0399 & 10.6830 & $4.48\times 10^{8}$ \\
@@ -677,28 +696,31 @@ Mode 4 & \textbf{18.6878} & 18.7150 & 4.6598 & 42.9371 & $1.00\times 10^{9}$ \\
 Mode 5 & \textbf{23.9272} & \mred{23.9}155 & 5.8357 & 96.3709 & $1.28\times 10^{9}$ \\
 Mode 6 & \textbf{25.1819} & 25.2178 & 8.1874 & 97.3925 & $1.35\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b30_SSSS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_SSSS/conv_2x3_cmame.jpg}
   \caption{SSSS 菱形斜板（$\beta=30^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_SSSS_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_SSSS_buck_modes} 给出了 $\beta=30^\circ$ 四边软简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_SSSS/skew_b30_SSSS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_SSSS/skew_b30_SSSS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_SSSS_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_SSSS/skew_b30_SSSS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_SSSS/skew_b30_SSSS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=30^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_SSSS_buck_modes_part2}
 \end{figure}
 
@@ -707,23 +729,19 @@ Mode 6 & \textbf{25.1819} & 25.2178 & 8.1874 & 97.3925 & $1.35\times 10^{9}$ \\
 \subsubsection{四边软简支斜板（SSSS，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_SSSS}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_SSSS_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的四边软简支菱形斜板在 $x$ 方向单向均布压力作用下的线性屈曲问题。四条边界均施加 S1 软简支条件，即 $w=0$ 且转角自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_buck_model} 与图~\ref{fig:ch4_sk_SSSS_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b60_SSSS/model_and_mesh.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b60_SSSS_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{四边软简支斜板（SSSS，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case11}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{22.3056} & 20.4231 & 6.8958 & 64.6787 & $5.63\times 10^{8}$ \\
 Mode 2 & \textbf{24.1644} & 24.0825 & 7.1782 & 66.1226 & $9.32\times 10^{8}$ \\
@@ -732,28 +750,31 @@ Mode 4 & \textbf{40.0706} & 39.9974 & 8.2379 & 266.3883 & $1.74\times 10^{9}$ \\
 Mode 5 & \textbf{51.3650} & 50.4182 & 15.9429 & 586.3704 & $2.15\times 10^{9}$ \\
 Mode 6 & \textbf{56.5653} & 56.7240 & 15.9584 & 604.7349 & $2.61\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b60_SSSS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_SSSS/conv_2x3_cmame.jpg}
   \caption{SSSS 菱形斜板（$\beta=60^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_SSSS_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_SSSS_buck_modes} 给出了 $\beta=60^\circ$ 四边软简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_SSSS/skew_b60_SSSS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_SSSS/skew_b60_SSSS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_SSSS_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_SSSS/skew_b60_SSSS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_SSSS/skew_b60_SSSS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{四边软简支斜板（SSSS，S1，$\beta=60^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_SSSS_buck_modes_part2}
 \end{figure}
 
@@ -762,23 +783,19 @@ Mode 6 & \textbf{56.5653} & 56.7240 & 15.9584 & 604.7349 & $2.61\times 10^{9}$ \
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_CFFF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CFFF_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFFF/model_and_mesh.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b15_CFFF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{悬臂斜板（CFFF，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case12}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{0.2512} & \mred{0.251}3 & \mred{0.2512} & \mred{0.2}894 & $1.37\times 10^{7}$ \\
 Mode 2 & \textbf{1.6805} & \mred{1.68}10 & \mred{1.680}6 & 2.5065 & $1.03\times 10^{8}$ \\
@@ -787,28 +804,31 @@ Mode 4 & \textbf{3.7195} & \mred{3.7}235 & \mred{3.7}211 & 7.1788 & $2.73\times 
 Mode 5 & \textbf{6.6762} & \mred{6.6}822 & 5.3813 & 9.2073 & $4.00\times 10^{8}$ \\
 Mode 6 & \textbf{7.0236} & \mred{7.0}325 & 6.6818 & 14.1251 & $4.57\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFFF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFFF/conv_2x3_cmame.jpg}
   \caption{CFFF 菱形斜板（$\beta=15^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CFFF_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_CFFF_buck_modes} 给出了 $\beta=15^\circ$ 悬臂斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFFF/skew_b15_CFFF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_CFFF/skew_b15_CFFF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=15^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CFFF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFFF/skew_b15_CFFF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_CFFF/skew_b15_CFFF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=15^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CFFF_buck_modes_part2}
 \end{figure}
 
@@ -817,23 +837,19 @@ Mode 6 & \textbf{7.0236} & \mred{7.0}325 & 6.6818 & 14.1251 & $4.57\times 10^{8}
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_CFFF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CFFF_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFFF/model_and_mesh.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b30_CFFF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{悬臂斜板（CFFF，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case13}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{0.2838} & \mred{0.2838} & \mred{0.283}7 & 0.3999 & $1.53\times 10^{7}$ \\
 Mode 2 & \textbf{1.6179} & \mred{1.61}85 & \mred{1.61}80 & 2.1258 & $1.03\times 10^{8}$ \\
@@ -842,28 +858,31 @@ Mode 4 & \textbf{3.7325} & \mred{3.73}66 & \mred{3.73}49 & 6.4768 & $2.82\times 
 Mode 5 & \textbf{6.4651} & \mred{6.4}738 & \mred{6.4}701 & 11.2418 & $3.94\times 10^{8}$ \\
 Mode 6 & \textbf{8.4511} & \mred{8.4}632 & \mred{8.4}604 & 14.6185 & $5.12\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFFF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFFF/conv_2x3_cmame.jpg}
   \caption{CFFF 菱形斜板（$\beta=30^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CFFF_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_CFFF_buck_modes} 给出了 $\beta=30^\circ$ 悬臂斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFFF/skew_b30_CFFF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_CFFF/skew_b30_CFFF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=30^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CFFF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFFF/skew_b30_CFFF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_CFFF/skew_b30_CFFF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=30^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CFFF_buck_modes_part2}
 \end{figure}
 
@@ -872,23 +891,19 @@ Mode 6 & \textbf{8.4511} & \mred{8.4}632 & \mred{8.4}604 & 14.6185 & $5.12\times
 \subsubsection{悬臂斜板（CFFF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_CFFF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CFFF_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的悬臂斜板（CFFF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中左斜边 $\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），其余三边 $\Gamma^1,\Gamma^2,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CFFF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFFF/model_and_mesh.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b60_CFFF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{悬臂斜板（CFFF，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case14}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{0.4044} & \mred{0.4044} & \mred{0.404}1 & 0.6407 & $2.51\times 10^{7}$ \\
 Mode 2 & \textbf{2.0743} & \mred{2.07}50 & \mred{2.07}27 & 3.3009 & $1.31\times 10^{8}$ \\
@@ -897,28 +912,31 @@ Mode 4 & \textbf{8.0863} & \mred{8.0}691 & 7.2331 & 11.5967 & $4.78\times 10^{8}
 Mode 5 & \textbf{11.2495} & \mred{11.2}665 & 8.0653 & 17.4994 & $6.39\times 10^{8}$ \\
 Mode 6 & \textbf{12.6299} & \mred{12.6}519 & 11.2490 & 26.8860 & $7.67\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFFF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFFF/conv_2x3_cmame.jpg}
   \caption{CFFF 菱形斜板（$\beta=60^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CFFF_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_CFFF_buck_modes} 给出了 $\beta=60^\circ$ 悬臂斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFFF/skew_b60_CFFF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_CFFF/skew_b60_CFFF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=60^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CFFF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFFF/skew_b60_CFFF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{悬臂斜板（CFFF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_CFFF/skew_b60_CFFF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{悬臂斜板（CFFF，$\beta=60^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CFFF_buck_modes_part2}
 \end{figure}
 
@@ -927,23 +945,19 @@ Mode 6 & \textbf{12.6299} & \mred{12.6}519 & 11.2490 & 26.8860 & $7.67\times 10^
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_CFCF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CFCF_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFCF/model_and_mesh.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b15_CFCF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case15}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{4.2808} & \mred{4.28}86 & 0.8013 & 4.6047 & $2.56\times 10^{8}$ \\
 Mode 2 & \textbf{5.6751} & \mred{5.6}859 & 3.1187 & 9.4334 & $3.54\times 10^{8}$ \\
@@ -952,28 +966,31 @@ Mode 4 & \textbf{9.4978} & 9.5076 & 5.6793 & 28.0620 & $5.86\times 10^{8}$ \\
 Mode 5 & \textbf{15.5507} & \mred{15.5}673 & 6.5423 & 41.9605 & $8.96\times 10^{8}$ \\
 Mode 6 & \textbf{16.1295} & \mred{16.1}607 & 8.5207 & 56.4548 & $9.88\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFCF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFCF/conv_2x3_cmame.jpg}
   \caption{CFCF 菱形斜板（$\beta=15^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CFCF_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_CFCF_buck_modes} 给出了 $\beta=15^\circ$ 对边固支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFCF/skew_b15_CFCF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_CFCF/skew_b15_CFCF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CFCF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_CFCF/skew_b15_CFCF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_CFCF/skew_b15_CFCF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=15^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CFCF_buck_modes_part2}
 \end{figure}
 
@@ -982,23 +999,19 @@ Mode 6 & \textbf{16.1295} & \mred{16.1}607 & 8.5207 & 56.4548 & $9.88\times 10^{
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_CFCF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CFCF_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFCF/model_and_mesh.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b30_CFCF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case16}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{5.6123} & \mred{5.6}205 & 1.2603 & 7.1200 & $3.08\times 10^{8}$ \\
 Mode 2 & \textbf{6.2316} & \mred{6.2}418 & 4.8660 & 14.5970 & $3.74\times 10^{8}$ \\
@@ -1007,28 +1020,31 @@ Mode 4 & \textbf{11.4689} & \mred{11.4}909 & 6.2375 & 43.4275 & $6.60\times 10^{
 Mode 5 & \textbf{17.2735} & 17.3030 & 9.7139 & 64.9365 & $9.78\times 10^{8}$ \\
 Mode 6 & \textbf{17.7534} & \mred{17.7}858 & 9.9703 & 87.3681 & $1.04\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFCF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFCF/conv_2x3_cmame.jpg}
   \caption{CFCF 菱形斜板（$\beta=30^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CFCF_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_CFCF_buck_modes} 给出了 $\beta=30^\circ$ 对边固支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFCF/skew_b30_CFCF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_CFCF/skew_b30_CFCF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CFCF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_CFCF/skew_b30_CFCF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_CFCF/skew_b30_CFCF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=30^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CFCF_buck_modes_part2}
 \end{figure}
 
@@ -1037,23 +1053,19 @@ Mode 6 & \textbf{17.7534} & \mred{17.7}858 & 9.9703 & 87.3681 & $1.04\times 10^{
 \subsubsection{对边固支对边自由斜板（CFCF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_CFCF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CFCF_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边自由斜板（CFCF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CFCF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFCF/model_and_mesh.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b60_CFCF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case17}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{13.5713} & \mred{13.5}558 & 7.3792 & 64.1062 & $6.80\times 10^{8}$ \\
 Mode 2 & \textbf{15.9106} & 15.8793 & 9.9980 & 131.3738 & $7.96\times 10^{8}$ \\
@@ -1062,28 +1074,31 @@ Mode 4 & \textbf{20.6967} & 20.7451 & 15.9046 & 390.8422 & $1.15\times 10^{9}$ \
 Mode 5 & \textbf{31.9194} & 32.0333 & 17.1314 & 584.4237 & $1.58\times 10^{9}$ \\
 Mode 6 & \textbf{33.4036} & 33.3957 & 19.4564 & 786.3058 & $1.89\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFCF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFCF/conv_2x3_cmame.jpg}
   \caption{CFCF 菱形斜板（$\beta=60^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CFCF_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_CFCF_buck_modes} 给出了 $\beta=60^\circ$ 对边固支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFCF/skew_b60_CFCF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_CFCF/skew_b60_CFCF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CFCF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_CFCF/skew_b60_CFCF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_CFCF/skew_b60_CFCF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边自由斜板（CFCF，$\beta=60^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CFCF_buck_modes_part2}
 \end{figure}
 
@@ -1092,23 +1107,19 @@ Mode 6 & \textbf{33.4036} & 33.3957 & 19.4564 & 786.3058 & $1.89\times 10^{9}$ \
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_SFSF}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_SFSF_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b15_SFSF/model_and_mesh.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b15_SFSF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case18}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{1.0674} & \mred{1.067}7 & 0.7844 & 1.1459 & $7.26\times 10^{7}$ \\
 Mode 2 & \textbf{2.5315} & \mred{2.5315} & 1.0693 & 4.6029 & $1.68\times 10^{8}$ \\
@@ -1117,28 +1128,31 @@ Mode 4 & \textbf{5.2667} & \mred{5.26}72 & 3.0626 & 14.1901 & $4.09\times 10^{8}
 Mode 5 & \textbf{9.3304} & \mred{9.33}98 & 4.8082 & 14.6974 & $5.06\times 10^{8}$ \\
 Mode 6 & \textbf{9.9619} & \mred{9.9}818 & 5.2657 & 18.4988 & $6.22\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b15_SFSF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_SFSF/conv_2x3_cmame.jpg}
   \caption{SFSF 菱形斜板（$\beta=15^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_SFSF_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_SFSF_buck_modes} 给出了 $\beta=15^\circ$ 对边简支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_SFSF/skew_b15_SFSF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_SFSF/skew_b15_SFSF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_SFSF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_SFSF/skew_b15_SFSF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_SFSF/skew_b15_SFSF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=15^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_SFSF_buck_modes_part2}
 \end{figure}
 
@@ -1147,23 +1161,19 @@ Mode 6 & \textbf{9.9619} & \mred{9.9}818 & 5.2657 & 18.4988 & $6.22\times 10^{8}
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_SFSF}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_SFSF_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b30_SFSF/model_and_mesh.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b30_SFSF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case19}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{1.5121} & \mred{1.51}14 & 1.2291 & 1.7546 & $8.94\times 10^{7}$ \\
 Mode 2 & \textbf{2.5637} & \mred{2.56}09 & 1.5138 & 7.1215 & $1.78\times 10^{8}$ \\
@@ -1172,28 +1182,31 @@ Mode 4 & \textbf{7.1527} & \mred{7.1}437 & 4.7600 & 14.2275 & $4.58\times 10^{8}
 Mode 5 & \textbf{9.2988} & \mred{9.29}94 & 5.0341 & 16.0436 & $5.36\times 10^{8}$ \\
 Mode 6 & \textbf{11.5151} & \mred{11.5}351 & 7.1396 & 28.6267 & $6.75\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b30_SFSF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_SFSF/conv_2x3_cmame.jpg}
   \caption{SFSF 菱形斜板（$\beta=30^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_SFSF_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_SFSF_buck_modes} 给出了 $\beta=30^\circ$ 对边简支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_SFSF/skew_b30_SFSF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_SFSF/skew_b30_SFSF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_SFSF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_SFSF/skew_b30_SFSF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_SFSF/skew_b30_SFSF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=30^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_SFSF_buck_modes_part2}
 \end{figure}
 
@@ -1202,23 +1215,19 @@ Mode 6 & \textbf{11.5151} & \mred{11.5}351 & 7.1396 & 28.6267 & $6.75\times 10^{
 \subsubsection{对边简支对边自由斜板（SFSF，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_SFSF}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_SFSF_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边简支对边自由斜板（SFSF）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 施加 S1 软简支（$w=0$，转角自由），上下水平边 $\Gamma^1,\Gamma^3$ 完全自由，采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_buck_model} 与图~\ref{fig:ch4_sk_SFSF_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b60_SFSF/model_and_mesh.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b60_SFSF_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case20}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{4.8792} & \mred{4.8}097 & 4.7944 & 13.8146 & $2.58\times 10^{8}$ \\
 Mode 2 & \textbf{5.6930} & \mred{5.6}487 & \mred{5.6}366 & 46.9428 & $3.35\times 10^{8}$ \\
@@ -1227,28 +1236,31 @@ Mode 4 & \textbf{10.7880} & \mred{10.7}067 & 9.6206 & 67.7622 & $7.50\times 10^{
 Mode 5 & \textbf{15.4805} & \mred{15.4}151 & 9.7823 & 142.6405 & $1.01\times 10^{9}$ \\
 Mode 6 & \textbf{18.8974} & \mred{18.8}254 & 10.6969 & 199.9266 & $1.25\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b60_SFSF/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_SFSF/conv_2x3_cmame.jpg}
   \caption{SFSF 菱形斜板（$\beta=60^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_SFSF_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_SFSF_buck_modes} 给出了 $\beta=60^\circ$ 对边简支对边自由斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_SFSF/skew_b60_SFSF_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_SFSF/skew_b60_SFSF_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_SFSF_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_SFSF/skew_b60_SFSF_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_SFSF/skew_b60_SFSF_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边简支对边自由斜板（SFSF，$\beta=60^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_SFSF_buck_modes_part2}
 \end{figure}
 
@@ -1257,23 +1269,19 @@ Mode 6 & \textbf{18.8974} & \mred{18.8}254 & 10.6969 & 199.9266 & $1.25\times 10
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=15^\circ$}{beta=15 deg}）}
 \label{sec:buck_skew_b15_CSCS}
 
-本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CSCS_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=15^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 $75^\circ\text{--}52.5^\circ\text{--}52.5^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b15_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b15_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b15_CSCS/model_and_mesh.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b15_CSCS_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case21}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{7.3298} & \mred{7.3}419 & 0.2975 & 45675.0448 & $4.65\times 10^{8}$ \\
 Mode 2 & \textbf{11.0155} & \mred{11.0}205 & 0.2985 & 78709.5822 & $6.47\times 10^{8}$ \\
@@ -1282,28 +1290,31 @@ Mode 4 & \textbf{21.8699} & 21.9204 & 3.1849 & $1.90\times 10^{5}$ & $1.28\times
 Mode 5 & \textbf{22.3117} & \mred{22.3}583 & 4.7381 & $2.96\times 10^{5}$ & $1.45\times 10^{9}$ \\
 Mode 6 & \textbf{26.5812} & 26.6578 & 4.7415 & $3.17\times 10^{5}$ & $1.52\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b15_CSCS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b15_CSCS/conv_2x3_cmame.jpg}
   \caption{CSCS 菱形斜板（$\beta=15^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CSCS_b15_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b15_CSCS_buck_modes} 给出了 $\beta=15^\circ$ 对边固支对边简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_CSCS/skew_b15_CSCS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_CSCS/skew_b15_CSCS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CSCS_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.69\textwidth]{ch04_buckling_analysis/figures/skew_b15_CSCS/skew_b15_CSCS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b15_CSCS/skew_b15_CSCS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=15^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b15_CSCS_buck_modes_part2}
 \end{figure}
 
@@ -1312,23 +1323,19 @@ Mode 6 & \textbf{26.5812} & 26.6578 & 4.7415 & $3.17\times 10^{5}$ & $1.52\times
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=30^\circ$}{beta=30 deg}）}
 \label{sec:buck_skew_b30_CSCS}
 
-本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CSCS_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=30^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 全 $60^\circ$ 正三角形）。图~\ref{fig:skew_b30_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b30_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b30_CSCS/model_and_mesh.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b30_CSCS_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case22}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{9.4755} & \mred{9.4}878 & 1.1769 & 56752.7286 & $5.06\times 10^{8}$ \\
 Mode 2 & \textbf{13.2401} & \mred{13.2}550 & 1.1802 & 97692.5369 & $7.08\times 10^{8}$ \\
@@ -1337,28 +1344,31 @@ Mode 4 & \textbf{24.6267} & \mred{24.6}752 & 4.7947 & $2.36\times 10^{5}$ & $1.3
 Mode 5 & \textbf{29.9483} & 30.0301 & 8.9193 & $3.68\times 10^{5}$ & $1.60\times 10^{9}$ \\
 Mode 6 & \textbf{31.3899} & 31.4767 & 8.9813 & $3.94\times 10^{5}$ & $1.68\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b30_CSCS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b30_CSCS/conv_2x3_cmame.jpg}
   \caption{CSCS 菱形斜板（$\beta=30^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CSCS_b30_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b30_CSCS_buck_modes} 给出了 $\beta=30^\circ$ 对边固支对边简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_CSCS/skew_b30_CSCS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_CSCS/skew_b30_CSCS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CSCS_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.74\textwidth]{ch04_buckling_analysis/figures/skew_b30_CSCS/skew_b30_CSCS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b30_CSCS/skew_b30_CSCS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=30^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b30_CSCS_buck_modes_part2}
 \end{figure}
 
@@ -1367,23 +1377,19 @@ Mode 6 & \textbf{31.3899} & 31.4767 & 8.9813 & $3.94\times 10^{5}$ & $1.68\times
 \subsubsection{对边固支对边简支斜板（CSCS，\texorpdfstring{$\beta=60^\circ$}{beta=60 deg}）}
 \label{sec:buck_skew_b60_CSCS}
 
-本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CSCS_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
+本节考察斜角 $\beta=60^\circ$、边长 $a=b=1$ 的对边固支对边简支斜板（CSCS）在 $x$ 方向单向均布压力作用下的线性屈曲问题，其中两斜边 $\Gamma^2,\Gamma^4$ 固支（$w=\varphi_1=\varphi_2=0$），上下水平边 $\Gamma^1,\Gamma^3$ 施加 S1 软简支（$w=0$），采用单向短对角线 \texttt{Left} 三角形网格（单元为 $30^\circ\text{--}75^\circ\text{--}75^\circ$ 锐角等腰三角形）。图~\ref{fig:skew_b60_CCCC_buck_model} 与图~\ref{fig:ch4_sk_CSCS_b60_conv2x3} 分别给出了几何受载模型与 $n=64$ 下的跨厚度扫描屈曲载荷演变曲线。
 
-\begin{figure}[H]
+
+
+
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{ch04_buckling_analysis/figures/skew_b60_CSCS/model_and_mesh.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲几何模型与计算网格}
-  \label{fig:skew_b60_CSCS_buck_model}
-\end{figure}
-
-
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
-
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$） $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case23}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{30.7142} & 30.6288 & 7.2504 & $1.69\times 10^{5}$ & $1.08\times 10^{9}$ \\
 Mode 2 & \textbf{33.5230} & \mred{33.52}46 & 7.4280 & $2.90\times 10^{5}$ & $1.45\times 10^{9}$ \\
@@ -1392,28 +1398,31 @@ Mode 4 & \textbf{51.9777} & 52.2663 & 9.1968 & $7.02\times 10^{5}$ & $2.25\times
 Mode 5 & \textbf{66.9679} & 67.0594 & 17.1224 & $1.10\times 10^{6}$ & $2.91\times 10^{9}$ \\
 Mode 6 & \textbf{71.7615} & 71.6254 & 17.9572 & $1.17\times 10^{6}$ & $3.28\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{ch04_buckling_analysis/figures/skew_b60_CSCS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/skew_b60_CSCS/conv_2x3_cmame.jpg}
   \caption{CSCS 菱形斜板（$\beta=60^\circ$）线性屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_sk_CSCS_b60_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}，单向 Left 网格）}
 
 图~\ref{fig:skew_b60_CSCS_buck_modes} 给出了 $\beta=60^\circ$ 对边固支对边简支斜板在 $h/a=10^{-6}$、$n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 准确再现了各阶屈曲失稳波纹形态，而 $\mathrm{RK3}(1{:}1{:}1)$ 呈现大量局部棋盘格伪振荡模态，$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则因剪切自锁导致波纹严重失真。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_CSCS/skew_b60_CSCS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 1–4 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_CSCS/skew_b60_CSCS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$）第 1--4 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CSCS_buck_modes}
-  \vspace{3pt}
-  \includegraphics[width=0.79\textwidth]{ch04_buckling_analysis/figures/skew_b60_CSCS/skew_b60_CSCS_buck_h1e-6_n64_modes_part2.jpg}
-  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$，单向 Left 网格）单向受压屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐 Pb-2 Ritz 参考解）——第 5–10 阶（第 2/2 页）}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/skew_b60_CSCS/skew_b60_CSCS_buck_h1e-6_n64_modes_part2.jpg}
+  \caption{对边固支对边简支斜板（CSCS，$\beta=60^\circ$）第 5--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:skew_b60_CSCS_buck_modes_part2}
 \end{figure}
 
@@ -1426,13 +1435,15 @@ Mode 6 & \textbf{71.7615} & 71.6254 & 17.9572 & $1.17\times 10^{6}$ & $3.28\time
 
 本节研究周边全固支各向同性实心极薄圆板在均匀径向压缩荷载（单位压应力幅值 $\sigma_{11}=\sigma_{22}=1,\ \sigma_{12}=0$，对应式~\eqref{eq:buck-global-eigen} 中 $\bar{\sigma}_{11}=\bar{\sigma}_{22}=-1$）作用下的线性屈曲问题，半径 $R=1$、厚径比取极薄板工况 $h/R=10^{-6}$、弹性模量 $E=1$、泊松比 $\nu=0.3$、剪力修正系数 $\kappa_s=5/6$，且取零稳定化参数 $\alpha^w=0,\ \alpha^\varphi=0$。依据 Hong 等~\cite{hong1993} 与经典薄圆板稳定性理论，周边固支实心圆板之无量纲屈曲荷载系数精确解析解由贝塞尔函数零点特征方程 $J_{n+1}(\sqrt{k_r})=0$ 给出，即 $k_r = N_{\mathrm{cr}}R^2 / D_b = j_{n+1,m}^2$（其中第一阶临界屈曲系数 $k_1 = j_{1,1}^2 = 14.68197$）。计算模型仍采用图~\ref{fig:circle_C_model_mesh} 所示四分之一圆域三区 O 型结构化 $\mathrm{Tri3}$ 网格与表~\ref{tab:circle_C_sym_bc} 所示 $\mathrm{SS}/\mathrm{SA}/\mathrm{AS}/\mathrm{AA}$ 双轴对称分解~\cite{gorman1996free}，对 $n=8,16,32,64$ 四级加密网格展开四种方法的系统对比。
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{固支实心圆板 $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/R=10^{-6}$）}
+  \label{tab:ch4_n64_case24}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{14.68197} & \mred{14.68}450 & 1.09684 & 3831.03637 & $2.52\times 10^{8}$ \\
 Mode 2 & \textbf{26.37462} & \mred{26.3}8028 & 13.30478 & 10217.87380 & $4.15\times 10^{8}$ \\
@@ -1441,24 +1452,24 @@ Mode 4 & \textbf{40.70647} & \mred{40.7}1564 & 18.37882 & 16826.14412 & $6.92\ti
 Mode 5 & \textbf{40.70647} & \mred{40.7}2433 & 23.67314 & 20157.65246 & $7.43\times 10^{8}$ \\
 Mode 6 & \textbf{49.21846} & \mred{49.2}3394 & 23.67314 & 20441.41462 & $8.57\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/circle_C/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/circle_C/conv_2x3_cmame.jpg}
   \caption{固支实心圆板屈曲前 6 阶双对数网格收敛曲线对比（$h/R=10^{-6}$）}
   \label{fig:ch4_circ_C_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}
 
 对重根模态各取一阶代表并将四分之一计算域还原为全圆板，在 $h/R=10^{-6},\ n=64$ 网格下所得四种方法之前 6 阶（含重根）屈曲模态挠度云图与解析解 $w_{n,m}(r,\theta)=[J_n(\alpha r)-J_n(\alpha)r^n]\cos(n\theta)$ 对比如图~\ref{fig:circle_C_buck_modes} 所示。可见在极薄板条件下，$\mathrm{RK3}(r_{\mathrm{opt}})$ 在全部 6 组代表物理模态上均保持 $\mathrm{MAC}=1.0000$，节线与节圆分布与解析解完全吻合；$\mathrm{RK3}(1{:}1{:}1)$ 呈现明显伪模态振荡，而 $\mathrm{DSG3}$ 与常规 $\mathrm{FEM(Tri3)}$ 则因严重剪切自锁在高阶出现明显模态失真与错位。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch04_buckling_analysis/figures/circle_C/circle_C_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{固支实心圆板线性屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/R=10^{-6},\ n=64$，极性对齐解析解）——第 1–10 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/circle_C/circle_C_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{固支实心圆板第 1--10 阶线性屈曲模态挠度云图对比（$h/R=10^{-6},\ n=64$）}
   \label{fig:circle_C_buck_modes}
 \end{figure}
 
@@ -1469,21 +1480,23 @@ Mode 6 & \textbf{49.21846} & \mred{49.2}3394 & 23.67314 & 20441.41462 & $8.57\ti
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/circle_S1/model_and_mesh.jpg}
-  \caption{硬简支实心圆板均匀径向受压屈曲计算模型与 $\mathrm{Tri3}$ 网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/circle_S1/model_and_mesh.jpg}
+  \caption{硬实心圆板均匀径向受压屈曲计算模型与 $\mathrm{Tri3}$ 网格示意图}
   \label{fig:circle_S1_buck_model_mesh}
 \end{figure}
 
 
 本节进一步考察周边简支（S2 硬简支边界，与斜板 S1 软简支边界相区分：$r=R$ 处强制施加 $w=0$ 与切向转角 $\varphi_s=0$，法向弯矩 $M_n=0$ 自然满足）各向同性实心极薄圆板在均匀径向压缩荷载作用下的线性屈曲问题。几何、材料参数与离散配置与第~\ref{sec:buck_circle}~节完全一致：$R=1$、$h/R=10^{-6}$、$E=1$、$\nu=0.3$、$\kappa_s=5/6$、$\alpha^w=0,\ \alpha^\varphi=0$，同样基于图~\ref{fig:circle_C_model_mesh} 所示四分之一圆域三区 O 型结构化 $\mathrm{Tri3}$ 网格与 $\mathrm{SS}/\mathrm{SA}/\mathrm{AS}/\mathrm{AA}$ 对称分解进行四级加密计算。依据 Hong 等~\cite{hong1993} 与经典薄圆板稳定性理论，简支实心圆板之精确屈曲特征值由特征方程 $\lambda J_n(\lambda) - (1-\nu)J_{n+1}(\lambda)=0$（$k_r = \lambda^2$）确定，当 $\nu=0.3$ 时第一阶临界屈曲系数为 $k_1 = 4.19779$。
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{简支实心圆板 $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/R=10^{-6}$）}
+  \label{tab:ch4_n64_case25}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{4.19779} & \mred{4.19}921 & 1.00587 & 4.74647 & $5.75\times 10^{7}$ \\
 Mode 2 & \textbf{13.13808} & \mred{13.1}4055 & 4.19787 & 25.70559 & $3.19\times 10^{8}$ \\
@@ -1492,24 +1505,24 @@ Mode 4 & \textbf{24.85570} & \mred{24.85}876 & 13.12451 & 31.30229 & $4.28\times
 Mode 5 & \textbf{24.85570} & \mred{24.8}6546 & 13.12451 & 90.68078 & $5.65\times 10^{8}$ \\
 Mode 6 & \textbf{29.04525} & \mred{29.0}5119 & 17.91695 & 191.47201 & $6.69\times 10^{8}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/circle_S1/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/circle_S1/conv_2x3_cmame.jpg}
   \caption{硬简支实心圆板屈曲前 6 阶双对数网格收敛曲线对比（$h/R=10^{-6}$）}
   \label{fig:ch4_circ_S1_conv2x3}
 \end{figure}
 
-\subblockhead{第 1--6 阶屈曲模态挠度云图（\texorpdfstring{$h/R = 10^{-6}$}{h/R = 1e-6}）}
 
 图~\ref{fig:circle_S1_buck_modes} 给出了简支实心圆板在 $h/R=10^{-6},\ n=64$ 下前 6 阶（含重根）代表模态的全圆还原挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 在全部代表模态上均达到 $\mathrm{MAC}=1.0000$，与贝塞尔解析解完全吻合；$\mathrm{RK3}(1{:}1{:}1)$ 出现明显伪模态错位；$\mathrm{DSG3}$ 与 $\mathrm{FEM(Tri3)}$ 则在 $h/R=10^{-6}$ 下因剪切自锁在非轴对称与高阶模态上发生明显振型畸变。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch04_buckling_analysis/figures/circle_S1/circle_S1_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{简支实心圆板线性屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/R=10^{-6},\ n=64$，极性对齐解析解）——第 1–10 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/circle_S1/circle_S1_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{简支实心圆板第 1--10 阶线性屈曲模态挠度云图对比（$h/R=10^{-6},\ n=64$）}
   \label{fig:circle_S1_buck_modes}
 \end{figure}
 
@@ -1526,12 +1539,11 @@ Mode 6 & \textbf{29.04525} & \mred{29.0}5119 & 17.91695 & 191.47201 & $6.69\time
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/tri_eq_CCC/model_and_mesh.jpg}
-  \caption{三边固支等边三角形板线性屈曲计算模型与全等正三角形 $\mathrm{Tri3}$ 网格示意图}
+  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/tri_eq_CCC/model_and_mesh.jpg}
+  \caption{等边三角形板线性屈曲计算模型与全等正三角形 $\mathrm{Tri3}$ 网格示意图}
   \label{fig:tri_eq_CCC_buck_model_mesh}
 \end{figure}
 
-\subblockhead{跨厚度抗剪切自锁对比（\texorpdfstring{$h/a = 10^{-3} \to 10^{-6},\ n=64$}{h/a = 1e-3 to 1e-6, n=64}）}
 
 \begin{table}[htbp]
 \centering
@@ -1554,13 +1566,15 @@ $10^{-6}$ (M10) & 56.66024 (+0.762\%) & 21.43941 (-61.87\%) & $4.40\times 10^{6}
 \end{table}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{三边固支等边三角形板 $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case26}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{14.83473} & \mred{14.8}6640 & 11.47290 & $4.12\times 10^{5}$ & $7.93\times 10^{8}$ \\
 Mode 2 & \textbf{24.44445} & 24.53305 & 11.86165 & $1.07\times 10^{6}$ & $1.31\times 10^{9}$ \\
@@ -1569,24 +1583,24 @@ Mode 4 & \textbf{37.93691} & 38.14548 & 14.86703 & $1.41\times 10^{6}$ & $2.04\t
 Mode 5 & \textbf{38.12604} & 38.33255 & 16.58955 & $2.28\times 10^{6}$ & $2.04\times 10^{9}$ \\
 Mode 6 & \textbf{38.12604} & 38.33391 & 16.61380 & $2.29\times 10^{6}$ & $2.04\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/tri_eq_CCC/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/tri_eq_CCC/conv_2x3_cmame.jpg}
   \caption{三边固支等边三角形板屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_tri_CCC_conv2x3}
 \end{figure}
 
-\subblockhead{代表模态挠度云图对比（\texorpdfstring{$h/a = 10^{-6},\ n=64$}{h/a = 1e-6, n=64}）}
 
 图~\ref{fig:tri_eq_CCC_buck_modes} 给出了三边固支等边三角形板在 $h/a=10^{-6},\ n=64$ 下前 6 阶代表屈曲模态的挠度云图对比。可见 $\mathrm{RK3}(r_{\mathrm{opt}})$ 在全部代表模态均达到 $\mathrm{MAC}=1.0000$，精准捕捉单波峰及各阶对称／反对称屈曲形态；而 $\mathrm{RK3}(1{:}1{:}1)$ 在全部低阶与高阶屈曲模态中均呈现高频网格尺度棋盘格伪振荡（$\mathrm{MAC}<0.01$），直观验证了采用最优约束比 $r_{\mathrm{opt}}$ 消除混合格式屈曲伪模态的必要性。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch04_buckling_analysis/figures/tri_eq_CCC/tri_eq_CCC_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{三边固支等边三角形板线性屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐参考解）——第 1–10 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/tri_eq_CCC/tri_eq_CCC_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{三边固支等边三角形板第 1--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:tri_eq_CCC_buck_modes}
 \end{figure}
 
@@ -1595,16 +1609,9 @@ Mode 6 & \textbf{38.12604} & 38.33391 & 16.61380 & $2.29\times 10^{6}$ & $2.04\t
 \subsubsection{三边简支等边三角形板}
 \label{sec:tri_eq_SSS_buck}
 
-本节考察三边软简支（$\mathrm{SSS}$，S1 边界 $w=0$）等边三角形极薄板在均匀双向静水压缩（$\sigma_{11}=\sigma_{22}=1,\ \sigma_{12}=0$）下的线性屈曲问题。几何、材料参数、厚度扫描范围与全等正三角形 $\mathrm{Tri3}$ 网格配置同前，计算模型与载荷示意如图~\ref{fig:tri_eq_SSS_buck_model_mesh} 所示。在均匀静水压缩下，三边简支等边三角形板的线性屈曲特征值与自由振动同享 Lamé 精确闭式解析谱~\cite{wang1994}：$k_{m,n}=\frac{16}{9}(m^2+mn+n^2)$，即 $k_1=16/3=5.33333$、$k_{10}=112/3=37.33333$。
+本节考察三边软简支（$\mathrm{SSS}$，S1 边界 $w=0$）等边三角形极薄板在均匀双向静水压缩（$\sigma_{11}=\sigma_{22}=1,\ \sigma_{12}=0$）下的线性屈曲问题。几何、材料参数、厚度扫描范围与全等正三角形 $\mathrm{Tri3}$ 网格配置同前，计算模型与载荷示意如图~\ref{fig:tri_eq_CCC_buck_model_mesh} 所示。在均匀静水压缩下，三边简支等边三角形板的线性屈曲特征值与自由振动同享 Lamé 精确闭式解析谱~\cite{wang1994}：$k_{m,n}=\frac{16}{9}(m^2+mn+n^2)$，即 $k_1=16/3=5.33333$、$k_{10}=112/3=37.33333$。
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/tri_eq_SSS/model_and_mesh.jpg}
-  \caption{三边简支等边三角形板线性屈曲计算模型与全等正三角形 $\mathrm{Tri3}$ 网格示意图}
-  \label{fig:tri_eq_SSS_buck_model_mesh}
-\end{figure}
 
-\subblockhead{跨厚度抗剪切自锁对比（\texorpdfstring{$h/a = 10^{-3} \to 10^{-6},\ n=64$}{h/a = 1e-3 to 1e-6, n=64}）}
 
 \begin{table}[htbp]
 \centering
@@ -1627,13 +1634,15 @@ $10^{-6}$ (M10) & 37.47639 (+0.383\%) & 14.17872 (-62.02\%) & 494.63205 (13.2$\t
 \end{table}
 
 
-\subblockhead{第 1--6 阶 $64\times 64$ 网格结果与双对数收敛曲线（\texorpdfstring{$h/a = 10^{-6}$}{h/a = 1e-6}）}
 
-\par\vspace{2pt}{\centering
-{\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{7pt}\small
+\begin{table}[H]
+  \centering
+  \caption{三边简支等边三角形板 $64\times 64$ 网格前 6 阶临界屈曲系数对比（$h/a=10^{-6}$）}
+  \label{tab:ch4_n64_case27}
+  {\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}\small
 \begin{tabular}{cccccc}
 \toprule
-\textbf{模态} & \textbf{参考解} & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & \textbf{$\mathrm{RK3}(1{:}1{:}1)$} & \textbf{$\mathrm{DSG3}$} & \textbf{$\mathrm{FEM(Tri3)}$} \\
+模态 & 参考解 & \textbf{$\mathrm{RK3}(r_{\mathrm{opt}})$} & $\mathrm{RK3}(1{:}1{:}1)$ & $\mathrm{DSG3}$ & $\mathrm{FEM(Tri3)}$ \\
 \midrule
 Mode 1 & \textbf{5.33333} & \mred{5.33}686 & \mred{5.3}1579 & \mred{5.3}5004 & $2.85\times 10^{8}$ \\
 Mode 2 & \textbf{12.44444} & \mred{12.4}6249 & 8.51101 & 21.47224 & $6.66\times 10^{8}$ \\
@@ -1642,24 +1651,24 @@ Mode 4 & \textbf{21.33333} & \mred{21.3}9010 & 9.39064 & 87.56681 & $1.14\times 
 Mode 5 & \textbf{23.11111} & \mred{23.1}6829 & 11.87572 & 138.85439 & $1.24\times 10^{9}$ \\
 Mode 6 & \textbf{23.11111} & \mred{23.1}6920 & 11.97974 & 203.62691 & $1.24\times 10^{9}$ \\
 \bottomrule
-\end{tabular}}\par}\vspace{2pt}
+\end{tabular}}
+\end{table}
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{ch04_buckling_analysis/figures/tri_eq_SSS/conv_2x3_cmame.jpg}
+  \includegraphics[width=0.96\textwidth]{ch04_buckling_analysis/figures/tri_eq_SSS/conv_2x3_cmame.jpg}
   \caption{三边简支等边三角形板屈曲前 6 阶双对数网格收敛曲线对比（$h/a=10^{-6}$）}
   \label{fig:ch4_tri_SSS_conv2x3}
 \end{figure}
 
-\subblockhead{代表模态挠度云图对比（\texorpdfstring{$h/a = 10^{-6},\ n=64$}{h/a = 1e-6, n=64}）}
 
 图~\ref{fig:tri_eq_SSS_buck_modes} 给出了三边简支等边三角形板在 $h/a=10^{-6},\ n=64$ 下前 6 阶代表屈曲模态挠度云图对比。$\mathrm{RK3}(r_{\mathrm{opt}})$ 在全部代表模态均保持 $\mathrm{MAC}=1.0000$；$\mathrm{RK3}(1{:}1{:}1)$ 在高阶模态出现明显的伪振荡模式，$\mathrm{DSG3}$ 在高阶模态因剪切自锁产生振型畸变。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{ch04_buckling_analysis/figures/tri_eq_SSS/tri_eq_SSS_buck_h1e-6_n64_modes_part1.jpg}
-  \caption{三边简支等边三角形板线性屈曲第 1--10 阶模态挠度云图五列对比（重根合并）（$h/a=10^{-6},\ n=64$，极性对齐参考解）——第 1–10 阶（第 1/2 页）}
+  \includegraphics[width=0.98\textwidth,height=0.84\textheight,keepaspectratio]{ch04_buckling_analysis/figures/tri_eq_SSS/tri_eq_SSS_buck_h1e-6_n64_modes_part1.jpg}
+  \caption{三边简支等边三角形板第 1--10 阶线性屈曲模态挠度云图对比（$h/a=10^{-6},\ n=64$）}
   \label{fig:tri_eq_SSS_buck_modes}
 \end{figure}
 
